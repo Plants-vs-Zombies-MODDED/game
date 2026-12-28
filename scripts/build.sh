@@ -14,11 +14,14 @@ oxfmt --write . "**/*.{js,md,html,css,yml}"
 esbuild game/js/CPlants.js \
   --bundle --minify --sourcemap \
   --outfile=game/js/CPlants.js --allow-overwrite
+esbuild game/js/CZombie.js \
+  --bundle --minify --sourcemap \
+  --outfile=game/js/CZombie.js --allow-overwrite
 
 # minify remaining js & css
 find . -type f \( -name "*.js" -o -name "*.css" \) \
   -not -path "./node_modules/*" \
-  -not -name "CPlants.js" | \
+  -not -name "CPlants.js" -not -name "CZombie.js" | \
   xargs -P4 -I{} esbuild {} \
     --minify --sourcemap \
     --outfile={} --allow-overwrite &
