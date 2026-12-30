@@ -47,9 +47,11 @@ export var oSeedPumpkinHead = InheritO(CPlants, {
 				break;
 			case d.HP < 2667:
 				d.HurtStatus < 1 &&
-					((d.HurtStatus = 1),
-					(a.childNodes[1].src = "images/Plants/PumpkinHead/Pumpkin_damage1.gif"),
-					($(f + "_2").src = "images/Plants/PumpkinHead/Pumpkin_back.gif"));
+					(
+						(d.HurtStatus = 1),
+						(a.childNodes[1].src = "images/Plants/PumpkinHead/Pumpkin_damage1.gif"),
+						($(f + "_2").src = "images/Plants/PumpkinHead/Pumpkin_back.gif")
+					);
 		}
 	},
 	InitTrigger() {},

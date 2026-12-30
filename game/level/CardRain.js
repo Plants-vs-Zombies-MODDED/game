@@ -245,25 +245,29 @@ oS.Init(
 			var o = f.Kind;
 			var s = k.name === "Plants";
 			k.CanGrow(l, e, b) &&
-				(PlaySound2(g !== 2 ? "plant" + Math.floor(1 + Math.random() * 2) : "plant_water"),
-				s
-					? new h().Birth(d, c, e, b, l)
-					: asyncInnerHTML(
-							(a = new h()).CustomBirth(e, b, 0, "auto"),
-							(n, m) => {
-								(EDPZ.appendChild(n), m.Birth());
-							},
-							a
-						),
-				o ? (delete ArCard[j], ClearChild($(j))) : (innerText(ESSunNum, (oS.SunNum -= k.SunNum)), i && ((f.CDReady = 0), DoCoolTimer(j, k.coolTime))),
-				oSym.addTask(20, SetHidden, [
-					SetStyle(g !== 2 ? $("imgGrowSoil") : $("imgGrowSpray"), {
-						left: d - 30 + "px",
-						top: c - 30 + "px",
-						zIndex: 3 * e + 1,
-						visibility: "visible",
-					}),
-				]));
+				(
+					PlaySound2(g !== 2 ? "plant" + Math.floor(1 + Math.random() * 2) : "plant_water"),
+					s
+						? new h().Birth(d, c, e, b, l)
+						: asyncInnerHTML(
+								(a = new h()).CustomBirth(e, b, 0, "auto"),
+								(n, m) => {
+									(EDPZ.appendChild(n), m.Birth());
+								},
+								a
+							),
+					o
+						? (delete ArCard[j], ClearChild($(j)))
+						: (innerText(ESSunNum, (oS.SunNum -= k.SunNum)), i && ((f.CDReady = 0), DoCoolTimer(j, k.coolTime))),
+					oSym.addTask(20, SetHidden, [
+						SetStyle(g !== 2 ? $("imgGrowSoil") : $("imgGrowSpray"), {
+							left: d - 30 + "px",
+							top: c - 30 + "px",
+							zIndex: 3 * e + 1,
+							visibility: "visible",
+						}),
+					])
+				);
 			CancelPlant();
 		},
 	}

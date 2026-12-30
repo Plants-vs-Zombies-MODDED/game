@@ -37,17 +37,19 @@ export var oSquash = InheritO(CPlants, {
 			h.Altitude > -1 &&
 			h.Altitude < 2 &&
 			(f || (!f && c - this.AttackedRX < 71)) &&
-			(PlaySound2("squash_hmm"),
-			oT.$[this.R].splice(e, 1),
-			(a.src = c > this.AttackedRX ? "images/Plants/Squash/SquashR.png" : "images/Plants/Squash/SquashL.png"),
-			oSym.addTask(
-				100,
-				(d, j, i) => {
-					var k = $P[d];
-					k && k.NormalAttack(k, h.id, i);
-				},
-				[b, h.id, h.ZX + h.Speed * 4 * (!h.WalkDirection ? -1 : 1) - 50]
-			));
+			(
+				PlaySound2("squash_hmm"),
+				oT.$[this.R].splice(e, 1),
+				(a.src = c > this.AttackedRX ? "images/Plants/Squash/SquashR.png" : "images/Plants/Squash/SquashL.png"),
+				oSym.addTask(
+					100,
+					(d, j, i) => {
+						var k = $P[d];
+						k && k.NormalAttack(k, h.id, i);
+					},
+					[b, h.id, h.ZX + h.Speed * 4 * (!h.WalkDirection ? -1 : 1) - 50]
+				)
+			);
 	},
 	NormalAttack(d, c, b) {
 		var a = $(d.id);

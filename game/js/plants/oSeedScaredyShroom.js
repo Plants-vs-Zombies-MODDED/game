@@ -74,11 +74,13 @@ export var oSeedScaredyShroom = InheritO(oFumeShroom, {
 				var j = GetC(f);
 				var i = oZ.getZ0(f, g);
 				i && i.Altitude === 1
-					? (i.getPea(i, 20, 0),
-						(SetStyle(e, {
-							left: h + 38 + "px",
-						}).src = "images/Plants/ShroomBulletHit.gif"),
-						oSym.addTask(10, ClearChild, [e]))
+					? (
+							i.getPea(i, 20, 0),
+							(SetStyle(e, {
+								left: h + 38 + "px",
+							}).src = "images/Plants/ShroomBulletHit.gif"),
+							oSym.addTask(10, ClearChild, [e])
+						)
 					: (f += 5) < oS.W
 						? ((e.style.left = (h += 5) + "px"), oSym.addTask(1, moveShroom, [k, e, f, g, h]))
 						: ClearChild(e);

@@ -38,19 +38,21 @@ export var oSeedRepeater2 = InheritO(oRepeater, {
 				var d = oZ["getZ" + c](n, i);
 				m === 0 && g[i + "_" + e] && k !== e && (PlaySound2("firepea"), (m = 1), (h = 40), (k = e), (j.src = "images/Plants/PB" + m + c + ".png"));
 				d && d.Altitude === 1
-					? (d[
-							{
-								"-1": "getSnowPea",
-								0: "getPea",
-								1: "getFirePea",
-							}[m]
-						](d, h, c),
-						(SetStyle(j, {
-							left: o + 28 + "px",
-							width: "52px",
-							height: "46px",
-						}).src = "images/Plants/PeaBulletHit.gif"),
-						oSym.addTask(10, ClearChild, [j]))
+					? (
+							d[
+								{
+									"-1": "getSnowPea",
+									0: "getPea",
+									1: "getFirePea",
+								}[m]
+							](d, h, c),
+							(SetStyle(j, {
+								left: o + 28 + "px",
+								width: "52px",
+								height: "46px",
+							}).src = "images/Plants/PeaBulletHit.gif"),
+							oSym.addTask(10, ClearChild, [j])
+						)
 					: (n += l = !c ? 5 : -5) < oS.W && n > 100
 						? ((j.style.left = (o += l) + "px"), oSym.addTask(1, moveItem1, [f, j, h, c, n, i, m, k, o, g]))
 						: ClearChild(j);

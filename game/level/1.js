@@ -61,74 +61,82 @@ oS.Init(
 				});
 				e < 990
 					? oSym.addTask(3, arguments.callee, [e, h, b, d, c, g, a, f])
-					: (ClearChild($("SodRoll_1"), $("SodRollCap_1")),
-						(function () {
-							NewEle("DivTeachBar", "div", 0, 0, EDAll);
-							oS.InitLawnMower();
-							oP.Monitor({
-								ar: [0],
-								f(k) {
-									var l = oS.C + 1;
-									var i = oS.Chose;
-									switch (k) {
-										case 0:
-											innerText($("DivTeachBar"), "Click on a seed packet to pick it up!");
-											NewImg("PointerUD", "images/interface/PointerUP.gif", "top:60px;left:50px", EDAll);
-											oSym.addTask(10, arguments.callee, [++k]);
-											break;
-										case 1:
-											i > 0 &&
-												(innerText($("DivTeachBar"), "Click on the grass to plant your seed!"),
-												EditImg($("PointerUD"), "", "images/interface/PointerDown.gif", {
-													left: "170px",
-													top: "270px",
-												}),
-												++k);
-											oSym.addTask(10, arguments.callee, [k]);
-											break;
-										case 2:
-											var h = oGd.$;
-											while (--l) {
-												if (h["3_" + l + "_1"]) {
-													SetHidden($("PointerUD"));
-													innerText($("DivTeachBar"), "Click on falling sun to collect it!");
-													AutoProduceSun(25);
-													oSym.addTask(10, arguments.callee, [++k]);
-													return;
+					: (
+							ClearChild($("SodRoll_1"), $("SodRollCap_1")),
+							(function () {
+								NewEle("DivTeachBar", "div", 0, 0, EDAll);
+								oS.InitLawnMower();
+								oP.Monitor({
+									ar: [0],
+									f(k) {
+										var l = oS.C + 1;
+										var i = oS.Chose;
+										switch (k) {
+											case 0:
+												innerText($("DivTeachBar"), "Click on a seed packet to pick it up!");
+												NewImg("PointerUD", "images/interface/PointerUP.gif", "top:60px;left:50px", EDAll);
+												oSym.addTask(10, arguments.callee, [++k]);
+												break;
+											case 1:
+												i > 0 &&
+													(
+														innerText($("DivTeachBar"), "Click on the grass to plant your seed!"),
+														EditImg($("PointerUD"), "", "images/interface/PointerDown.gif", {
+															left: "170px",
+															top: "270px",
+														}),
+														++k
+													);
+												oSym.addTask(10, arguments.callee, [k]);
+												break;
+											case 2:
+												var h = oGd.$;
+												while (--l) {
+													if (h["3_" + l + "_1"]) {
+														SetHidden($("PointerUD"));
+														innerText($("DivTeachBar"), "Click on falling sun to collect it!");
+														AutoProduceSun(25);
+														oSym.addTask(10, arguments.callee, [++k]);
+														return;
+													}
 												}
-											}
-											!i && (ClearChild($("PointerUD")), (k = 0));
-											oSym.addTask(10, arguments.callee, [k]);
-											break;
-										case 3:
-											oS.SunNum > 99 &&
-												(innerText($("DivTeachBar"), "Click on the peashooter to plant  one!"),
-												EditImg($("PointerUD"), "", "images/interface/PointerUP.gif", {
-													left: "50px",
-													top: "60px",
-													visibility: "visible",
-												}),
-												++k);
-											oSym.addTask(10, arguments.callee, [k]);
-											break;
-										default:
-											var j = 0;
-											var h = oGd.$;
-											while (--l) {
-												h["3_" + l + "_1"] && ++j;
-											}
-											j > 0
-												? (SetHidden($("PointerUD")),
-													innerText($("DivTeachBar"), "Don't let the zombies reach your house!"),
-													oP.AddZombiesFlag(),
-													oSym.addTask(500, SetNone, [$("DivTeachBar")]))
-												: oSym.addTask(10, arguments.callee, [4]);
-									}
-								},
-							});
-							BeginCool();
-							SetVisible($("dFlagMeter"), $("dTop"));
-						})());
+												!i && (ClearChild($("PointerUD")), (k = 0));
+												oSym.addTask(10, arguments.callee, [k]);
+												break;
+											case 3:
+												oS.SunNum > 99 &&
+													(
+														innerText($("DivTeachBar"), "Click on the peashooter to plant  one!"),
+														EditImg($("PointerUD"), "", "images/interface/PointerUP.gif", {
+															left: "50px",
+															top: "60px",
+															visibility: "visible",
+														}),
+														++k
+													);
+												oSym.addTask(10, arguments.callee, [k]);
+												break;
+											default:
+												var j = 0;
+												var h = oGd.$;
+												while (--l) {
+													h["3_" + l + "_1"] && ++j;
+												}
+												j > 0
+													? (
+															SetHidden($("PointerUD")),
+															innerText($("DivTeachBar"), "Don't let the zombies reach your house!"),
+															oP.AddZombiesFlag(),
+															oSym.addTask(500, SetNone, [$("DivTeachBar")])
+														)
+													: oSym.addTask(10, arguments.callee, [4]);
+										}
+									},
+								});
+								BeginCool();
+								SetVisible($("dFlagMeter"), $("dTop"));
+							})()
+						);
 			})(283, 122, 68, 118, 73, 71, 322, 511);
 		},
 	},

@@ -44,12 +44,14 @@ export var oGraveBuster = InheritO(CPlants, {
 				var d;
 				var f;
 				e &&
-					((d = e.R),
-					(f = e.C),
-					delete oGd.$Tombstones[(c = d + "_" + f)],
-					e.Die(),
-					ClearChild($("dTombstones" + c)),
-					oS.StaticCard && AppearSun(Math.floor(GetX(f) + Math.random() * 41), GetY(d), 25, 0));
+					(
+						(d = e.R),
+						(f = e.C),
+						delete oGd.$Tombstones[(c = d + "_" + f)],
+						e.Die(),
+						ClearChild($("dTombstones" + c)),
+						oS.StaticCard && AppearSun(Math.floor(GetX(f) + Math.random() * 41), GetY(d), 25, 0)
+					);
 			},
 			[a.id]
 		);

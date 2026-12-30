@@ -191,23 +191,29 @@ var CZombies = (function (b, a) {
 				var c;
 				var g;
 				!(h.FreeFreezeTime || h.FreeSetbodyTime)
-					? (h.beAttacked && !h.isAttacking && h.JudgeAttack(),
-						!h.isAttacking
-							? (c = h.AttackedRX -= d = h.Speed) < -50
-								? (j.splice(e, 1), h.DisappearDie(), (g = 0))
-								: (c < 100 &&
-										!h.PointZombie &&
-										((h.PointZombie = 1),
-										!oS.CardKind && (StopMusic(), PlaySound2("losemusic", false)),
-										h.ChangeR({
-											R: f,
-											ar: [oS.R - 1],
-											CustomTop: 400 - h.height + h.GetDY(),
-										})),
-									(h.ZX = h.AttackedLX -= d),
-									(h.Ele.style.left = Math.floor((h.X -= d)) + "px"),
-									(g = 1))
-							: (g = 1))
+					? (
+							h.beAttacked && !h.isAttacking && h.JudgeAttack(),
+							!h.isAttacking
+								? (c = h.AttackedRX -= d = h.Speed) < -50
+									? (j.splice(e, 1), h.DisappearDie(), (g = 0))
+									: (
+											c < 100 &&
+												!h.PointZombie &&
+												(
+													(h.PointZombie = 1),
+													!oS.CardKind && (StopMusic(), PlaySound2("losemusic", false)),
+													h.ChangeR({
+														R: f,
+														ar: [oS.R - 1],
+														CustomTop: 400 - h.height + h.GetDY(),
+													})
+												),
+											(h.ZX = h.AttackedLX -= d),
+											(h.Ele.style.left = Math.floor((h.X -= d)) + "px"),
+											(g = 1)
+										)
+								: (g = 1)
+						)
 					: (g = 1);
 				return g;
 			},
@@ -215,12 +221,14 @@ var CZombies = (function (b, a) {
 				var c;
 				var f;
 				!(g.FreeFreezeTime || g.FreeSetbodyTime)
-					? (g.beAttacked && !g.isAttacking && g.JudgeAttack(),
-						!g.isAttacking
-							? (g.AttackedLX += c = g.Speed) > oS.W
-								? (h.splice(d, 1), g.DisappearDie(), (f = 0))
-								: ((g.ZX = g.AttackedRX += c), (g.Ele.style.left = Math.ceil((g.X += c)) + "px"), (f = 1))
-							: (f = 1))
+					? (
+							g.beAttacked && !g.isAttacking && g.JudgeAttack(),
+							!g.isAttacking
+								? (g.AttackedLX += c = g.Speed) > oS.W
+									? (h.splice(d, 1), g.DisappearDie(), (f = 0))
+									: ((g.ZX = g.AttackedRX += c), (g.Ele.style.left = Math.ceil((g.X += c)) + "px"), (f = 1))
+								: (f = 1)
+						)
 					: (f = 1);
 				return f;
 			},
@@ -246,19 +254,21 @@ var CZombies = (function (b, a) {
 				var c;
 				!g.length && (d.CanPass(q, i[q]) && (g[++m] = q), d.CanPass((q += 2), i[q]) && (g[++m] = q));
 				g.length
-					? ((l = !d.WalkDirection ? -5 : 5),
-						(d.ZX += l),
-						(d.AttackedLX += l),
-						(d.AttackedRX += l),
-						(d.X += l),
-						(q = g[Math.floor(Math.random() * g.length)]),
-						SetStyle(f, {
-							left: d.X + "px",
-							top: (d.pixelTop = j === undefined ? GetY(q) - d.height + d.GetDY() : j) + "px",
-							zIndex: (d.zIndex = 3 * q + 1),
-						}),
-						d.isAttacking && (n.src = d.PicArr[d.NormalGif]),
-						oZ.moveTo(k, h, q))
+					? (
+							(l = !d.WalkDirection ? -5 : 5),
+							(d.ZX += l),
+							(d.AttackedLX += l),
+							(d.AttackedRX += l),
+							(d.X += l),
+							(q = g[Math.floor(Math.random() * g.length)]),
+							SetStyle(f, {
+								left: d.X + "px",
+								top: (d.pixelTop = j === undefined ? GetY(q) - d.height + d.GetDY() : j) + "px",
+								zIndex: (d.zIndex = 3 * q + 1),
+							}),
+							d.isAttacking && (n.src = d.PicArr[d.NormalGif]),
+							oZ.moveTo(k, h, q)
+						)
 					: (n.src = d.PicArr[d.NormalGif]);
 				d.isAttacking = 0;
 			},
@@ -445,17 +455,19 @@ var CZombies = (function (b, a) {
 						var h = $Z[g];
 						h &&
 							h.FreeFreezeTime === f &&
-							((h.FreeFreezeTime = 0),
-							(h.Attack = 50),
-							!h.FreeSetbodyTime && ((h.Speed = 0.5 * h.OSpeed), h.isAttacking && h.JudgeAttack()),
-							oSym.addTask(
-								1500,
-								(j, i) => {
-									var k = $Z[j];
-									k && k.FreeSlowTime === i && ((k.FreeSlowTime = 0), (k.Attack = 100), !k.FreeSetbodyTime && (k.Speed = k.OSpeed));
-								},
-								[g, (h.FreeSlowTime = oSym.Now + 1500)]
-							));
+							(
+								(h.FreeFreezeTime = 0),
+								(h.Attack = 50),
+								!h.FreeSetbodyTime && ((h.Speed = 0.5 * h.OSpeed), h.isAttacking && h.JudgeAttack()),
+								oSym.addTask(
+									1500,
+									(j, i) => {
+										var k = $Z[j];
+										k && k.FreeSlowTime === i && ((k.FreeSlowTime = 0), (k.Attack = 100), !k.FreeSetbodyTime && (k.Speed = k.OSpeed));
+									},
+									[g, (h.FreeSlowTime = oSym.Now + 1500)]
+								)
+							);
 					},
 					[c, (d.FreeFreezeTime = oSym.Now + 400), NewImg("icetrap_" + Math.random(), "images/Plants/IceShroom/icetrap.gif", d.getShadow(d), d.Ele)]
 				);
@@ -568,10 +580,12 @@ var CZombies = (function (b, a) {
 				var c;
 				d && d.beAttacked && d.AttackedLX < oS.W && d.Altitude === 1
 					? !e.isAttacking
-						? ((e.isAttacking = 1),
-							(e.EleBody.src = e.PicArr[e.AttackGif]),
-							e.AttackZombie(f, (c = d.id)),
-							!d.isAttacking && d.AttackZombie2(d, c, f))
+						? (
+								(e.isAttacking = 1),
+								(e.EleBody.src = e.PicArr[e.AttackGif]),
+								e.AttackZombie(f, (c = d.id)),
+								!d.isAttacking && d.AttackZombie2(d, c, f)
+							)
 						: e.AttackZombie(f, d.id, 1)
 					: e.isAttacking && ((e.isAttacking = 0), (e.EleBody.src = e.PicArr[e.NormalGif]));
 			},
@@ -711,15 +725,17 @@ var OrnNoneZombies = (function () {
 			var b = oSym.Now + 1e3;
 			e === 0 ? (f.PlaySlowballAudio(), (f.Speed = 0.5 * f.OSpeed), (f.Attack = 50)) : f.PlayNormalballAudio();
 			e < b &&
-				((f.FreeSlowTime = b),
-				oSym.addTask(
-					1e3,
-					(h, d) => {
-						var i = $Z[h];
-						i && i.FreeSlowTime === d && ((i.FreeSlowTime = 0), (i.Attack = 100), i.Speed && (i.Speed = i.OSpeed));
-					},
-					[f.id, b]
-				));
+				(
+					(f.FreeSlowTime = b),
+					oSym.addTask(
+						1e3,
+						(h, d) => {
+							var i = $Z[h];
+							i && i.FreeSlowTime === d && ((i.FreeSlowTime = 0), (i.Attack = 100), i.Speed && (i.Speed = i.OSpeed));
+						},
+						[f.id, b]
+					)
+				);
 			f.getHit0(f, c, g);
 		},
 	});
@@ -802,17 +818,19 @@ var oBackupDancer = InheritO(OrnNoneZombies, {
 				var f = $Z[e];
 				f &&
 					f.FreeFreezeTime === d &&
-					((f.FreeFreezeTime = 0),
-					(f.Attack = 50),
-					!f.FreeSetbodyTime && f.isAttacking && f.JudgeAttack(),
-					oSym.addTask(
-						1500,
-						(h, g) => {
-							var i = $Z[h];
-							i && i.FreeSlowTime === g && ((i.FreeSlowTime = 0), (i.Attack = 100));
-						},
-						[e, (f.FreeSlowTime = oSym.Now + 1500)]
-					));
+					(
+						(f.FreeFreezeTime = 0),
+						(f.Attack = 50),
+						!f.FreeSetbodyTime && f.isAttacking && f.JudgeAttack(),
+						oSym.addTask(
+							1500,
+							(h, g) => {
+								var i = $Z[h];
+								i && i.FreeSlowTime === g && ((i.FreeSlowTime = 0), (i.Attack = 100));
+							},
+							[e, (f.FreeSlowTime = oSym.Now + 1500)]
+						)
+					);
 			},
 			[a, (b.FreeFreezeTime = oSym.Now + 400), NewImg("icetrap_" + Math.random(), "images/Plants/IceShroom/icetrap.gif", b.getShadow(b), b.Ele)]
 		);
@@ -884,24 +902,30 @@ var oBackupDancer = InheritO(OrnNoneZombies, {
 		var a;
 		var f;
 		!(g.FreeFreezeTime || g.FreeSetbodyTime)
-			? (g.beAttacked && !g.isAttacking && g.JudgeAttack(),
-				(e = g.id),
-				!g.isAttacking
-					? (a = g.AttackedRX -= b = g.Speed) < -50
-						? (h.splice(c, 1), g.DisappearDie(), (f = 0))
-						: (a < 100 &&
-								!g.PointZombie &&
-								((g.PointZombie = 1),
-								!oS.CardKind && (StopMusic(), PlaySound2("losemusic", false)),
-								g.ChangeR({
-									R: d,
-									ar: [oS.R - 1],
-									CustomTop: 400 - g.height + g.GetDY(),
-								})),
-							(g.ZX = g.AttackedLX -= b),
-							(g.Ele.style.left = Math.floor((g.X -= b)) + "px"),
-							(f = 1))
-					: (f = 1))
+			? (
+					g.beAttacked && !g.isAttacking && g.JudgeAttack(),
+					(e = g.id),
+					!g.isAttacking
+						? (a = g.AttackedRX -= b = g.Speed) < -50
+							? (h.splice(c, 1), g.DisappearDie(), (f = 0))
+							: (
+									a < 100 &&
+										!g.PointZombie &&
+										(
+											(g.PointZombie = 1),
+											!oS.CardKind && (StopMusic(), PlaySound2("losemusic", false)),
+											g.ChangeR({
+												R: d,
+												ar: [oS.R - 1],
+												CustomTop: 400 - g.height + g.GetDY(),
+											})
+										),
+									(g.ZX = g.AttackedLX -= b),
+									(g.Ele.style.left = Math.floor((g.X -= b)) + "px"),
+									(f = 1)
+								)
+						: (f = 1)
+				)
 			: (f = 1);
 		g.ChkSpeed(g);
 		return f;
@@ -1179,13 +1203,15 @@ var oDancingZombie = InheritO(OrnNoneZombies, {
 		var c;
 		var d;
 		!(e.FreeFreezeTime || e.FreeSetbodyTime)
-			? (e.beAttacked && !e.isAttacking && e.JudgeAttack(),
-				(c = e.id),
-				!e.isAttacking
-					? (e.AttackedLX += 3.5) > oS.W
-						? (f.splice(a, 1), e.DisappearDie(), (d = 0))
-						: ((e.ZX = e.AttackedRX += 3.5), (e.Ele.style.left = Math.ceil((e.X += 3.5)) + "px"), (d = 1))
-					: (d = 1))
+			? (
+					e.beAttacked && !e.isAttacking && e.JudgeAttack(),
+					(c = e.id),
+					!e.isAttacking
+						? (e.AttackedLX += 3.5) > oS.W
+							? (f.splice(a, 1), e.DisappearDie(), (d = 0))
+							: ((e.ZX = e.AttackedRX += 3.5), (e.Ele.style.left = Math.ceil((e.X += 3.5)) + "px"), (d = 1))
+						: (d = 1)
+				)
 			: (d = 1);
 		return d;
 	},
@@ -1199,24 +1225,30 @@ var oDancingZombie = InheritO(OrnNoneZombies, {
 		var a;
 		var f;
 		!(g.FreeFreezeTime || g.FreeSetbodyTime)
-			? (g.beAttacked && !g.isAttacking && g.JudgeAttack(),
-				(e = g.id),
-				!g.isAttacking
-					? (a = g.AttackedRX -= b = g.Speed) < -50
-						? (h.splice(c, 1), g.DisappearDie(), (f = 0))
-						: (a < 100 &&
-								!g.PointZombie &&
-								((g.PointZombie = 1),
-								!oS.CardKind && (StopMusic(), PlaySound2("losemusic", false)),
-								g.ChangeR({
-									R: d,
-									ar: [oS.R - 1],
-									CustomTop: 400 - g.height + g.GetDY(),
-								})),
-							(g.ZX = g.AttackedLX -= b),
-							(g.Ele.style.left = Math.floor((g.X -= b)) + "px"),
-							(f = 1))
-					: (f = 1))
+			? (
+					g.beAttacked && !g.isAttacking && g.JudgeAttack(),
+					(e = g.id),
+					!g.isAttacking
+						? (a = g.AttackedRX -= b = g.Speed) < -50
+							? (h.splice(c, 1), g.DisappearDie(), (f = 0))
+							: (
+									a < 100 &&
+										!g.PointZombie &&
+										(
+											(g.PointZombie = 1),
+											!oS.CardKind && (StopMusic(), PlaySound2("losemusic", false)),
+											g.ChangeR({
+												R: d,
+												ar: [oS.R - 1],
+												CustomTop: 400 - g.height + g.GetDY(),
+											})
+										),
+									(g.ZX = g.AttackedLX -= b),
+									(g.Ele.style.left = Math.floor((g.X -= b)) + "px"),
+									(f = 1)
+								)
+						: (f = 1)
+				)
 			: (f = 1);
 		g.ChkSpeed(g);
 		return f;
@@ -1370,30 +1402,34 @@ var oDancingZombie = InheritO(OrnNoneZombies, {
 			(d, e) => {
 				$Z[d] &&
 					e.beAttacked &&
-					(e.addSpotlight(d, e, e.Ele),
-					oSym.addTask(
-						200,
-						function (g, f, i, h, k) {
-							var j = $Z[g];
-							j &&
-								(h > -736 ? (h -= 184) : (h = 0),
-								(f.style.left = h + "px"),
-								k > -736 ? (k -= 184) : (k = 0),
-								(i.style.left = k + "px"),
-								oSym.addTask(100, arguments.callee, [g, f, i, h, k]));
-						},
-						[d, e.spotlight, e.spotlight2, 0, 0]
-					),
-					oSym.addTask(
-						200,
-						(h, g) => {
-							var f;
-							$Z[g] &&
-								h.beAttacked &&
-								((f = h.EleBody), !h.isAttacking ? (f.src = h.PicArr[10]) : (h.isAttacking = 0), h.ChangeChkActsTo0(h, g, f));
-						},
-						[e, d]
-					));
+					(
+						e.addSpotlight(d, e, e.Ele),
+						oSym.addTask(
+							200,
+							function (g, f, i, h, k) {
+								var j = $Z[g];
+								j &&
+									(
+										h > -736 ? (h -= 184) : (h = 0),
+										(f.style.left = h + "px"),
+										k > -736 ? (k -= 184) : (k = 0),
+										(i.style.left = k + "px"),
+										oSym.addTask(100, arguments.callee, [g, f, i, h, k])
+									);
+							},
+							[d, e.spotlight, e.spotlight2, 0, 0]
+						),
+						oSym.addTask(
+							200,
+							(h, g) => {
+								var f;
+								$Z[g] &&
+									h.beAttacked &&
+									((f = h.EleBody), !h.isAttacking ? (f.src = h.PicArr[10]) : (h.isAttacking = 0), h.ChangeChkActsTo0(h, g, f));
+							},
+							[e, d]
+						)
+					);
 			},
 			[b, c]
 		);
@@ -1418,82 +1454,88 @@ var oDancingZombie = InheritO(OrnNoneZombies, {
 				var g = $Z[f];
 				g &&
 					g.beAttacked &&
-					((e.src = "images/Zombies/DancingZombie/Summon2.gif"),
-					oSym.addTask(
-						// zombie existed here
-						10,
-						(t, s, x) => {
-							var h = $Z[t];
-							if (!h) {
-								return;
-							}
-							var v = h.ZX;
-							var m = h.ArDZ;
-							var n = [];
-							var k = "images/Zombies/BackupDancer/Mound.gif" + $Random + Math.random();
-							var r = 4;
-							var w = [];
-							var u = [];
-							var o = 0;
-							var q;
-							var l;
-							if (h.beAttacked) {
-								s.src = "images/Zombies/DancingZombie/Summon3.gif";
-								while (r--) {
-									(q = m[r]) &&
-										(!(l = q[0]) || !$Z[l]) &&
-										((u[o] = (w[o] = new oBackupDancer()).CustomBirth(q[1], q[2](v), 100, (q[0] = "Z_" + Math.random()))),
-										n.push(NewImg("", k, "z-index:" + q[3] + ";left:" + q[4](v) + "px;top:" + q[5] + "px", EDPZ)),
-										++o);
+					(
+						(e.src = "images/Zombies/DancingZombie/Summon2.gif"),
+						oSym.addTask(
+							// zombie existed here
+							10,
+							(t, s, x) => {
+								var h = $Z[t];
+								if (!h) {
+									return;
 								}
-								oSym.addTask(
-									220,
-									function () {
-										var i = arguments.length;
-										while (i--) {
-											ClearChild(arguments[i]);
-										}
-									},
-									n
-								);
-								oSym.addTask(
-									110,
-									(A, y, z, i) => {
-										var B = $Z[A];
-										B &&
-											B.beAttacked &&
-											(oP.AppearUP(y, z, i),
-											oSym.addTask(
-												100,
-												(D, C) => {
-													var E = $Z[D];
-													if (E && E.beAttacked) {
-														return;
-													}
-													var j = C.length;
-													var E;
-													while (j--) {
-														(E = C[j]).ChangeChkActsTo0(E, E.id, E.EleBody);
-													}
-												},
-												[A, z]
-											));
-									},
-									[t, u, w, o]
-								);
-								oSym.addTask(
-									200,
-									(y, i) => {
-										var z = $Z[y];
-										var j;
-										z && z.beAttacked && ((j = z.ChkActs), (z.ChkActs = z.ChkTmp), (z.ChkTmp = j));
-									},
-									[t, s]
-								);
-							}
-						},
-						[f, e]
-					));
+								var v = h.ZX;
+								var m = h.ArDZ;
+								var n = [];
+								var k = "images/Zombies/BackupDancer/Mound.gif" + $Random + Math.random();
+								var r = 4;
+								var w = [];
+								var u = [];
+								var o = 0;
+								var q;
+								var l;
+								if (h.beAttacked) {
+									s.src = "images/Zombies/DancingZombie/Summon3.gif";
+									while (r--) {
+										(q = m[r]) &&
+											(!(l = q[0]) || !$Z[l]) &&
+											(
+												(u[o] = (w[o] = new oBackupDancer()).CustomBirth(q[1], q[2](v), 100, (q[0] = "Z_" + Math.random()))),
+												n.push(NewImg("", k, "z-index:" + q[3] + ";left:" + q[4](v) + "px;top:" + q[5] + "px", EDPZ)),
+												++o
+											);
+									}
+									oSym.addTask(
+										220,
+										function () {
+											var i = arguments.length;
+											while (i--) {
+												ClearChild(arguments[i]);
+											}
+										},
+										n
+									);
+									oSym.addTask(
+										110,
+										(A, y, z, i) => {
+											var B = $Z[A];
+											B &&
+												B.beAttacked &&
+												(
+													oP.AppearUP(y, z, i),
+													oSym.addTask(
+														100,
+														(D, C) => {
+															var E = $Z[D];
+															if (E && E.beAttacked) {
+																return;
+															}
+															var j = C.length;
+															var E;
+															while (j--) {
+																(E = C[j]).ChangeChkActsTo0(E, E.id, E.EleBody);
+															}
+														},
+														[A, z]
+													)
+												);
+										},
+										[t, u, w, o]
+									);
+									oSym.addTask(
+										200,
+										(y, i) => {
+											var z = $Z[y];
+											var j;
+											z && z.beAttacked && ((j = z.ChkActs), (z.ChkActs = z.ChkTmp), (z.ChkTmp = j));
+										},
+										[t, s]
+									);
+								}
+							},
+							[f, e]
+						)
+					);
 			},
 			[c, a]
 		);
@@ -1755,13 +1797,15 @@ var oIDancingZombie = InheritO(OrnNoneZombies, {
 		var c;
 		var d;
 		!(e.FreeFreezeTime || e.FreeSetbodyTime)
-			? (e.beAttacked && !e.isAttacking && e.JudgeAttack(),
-				(c = e.id),
-				!e.isAttacking
-					? (e.AttackedLX += 3.5) > oS.W
-						? (f.splice(a, 1), e.DisappearDie(), (d = 0))
-						: ((e.ZX = e.AttackedRX += 3.5), (e.Ele.style.left = Math.ceil((e.X += 3.5)) + "px"), (d = 1))
-					: (d = 1))
+			? (
+					e.beAttacked && !e.isAttacking && e.JudgeAttack(),
+					(c = e.id),
+					!e.isAttacking
+						? (e.AttackedLX += 3.5) > oS.W
+							? (f.splice(a, 1), e.DisappearDie(), (d = 0))
+							: ((e.ZX = e.AttackedRX += 3.5), (e.Ele.style.left = Math.ceil((e.X += 3.5)) + "px"), (d = 1))
+						: (d = 1)
+				)
 			: (d = 1);
 		return d;
 	},
@@ -1775,24 +1819,30 @@ var oIDancingZombie = InheritO(OrnNoneZombies, {
 		var a;
 		var f;
 		!(g.FreeFreezeTime || g.FreeSetbodyTime)
-			? (g.beAttacked && !g.isAttacking && g.JudgeAttack(),
-				(e = g.id),
-				!g.isAttacking
-					? (a = g.AttackedRX -= b = g.Speed) < -50
-						? (h.splice(c, 1), g.DisappearDie(), (f = 0))
-						: (a < 100 &&
-								!g.PointZombie &&
-								((g.PointZombie = 1),
-								!oS.CardKind && (StopMusic(), PlaySound2("losemusic", false)),
-								g.ChangeR({
-									R: d,
-									ar: [oS.R - 1],
-									CustomTop: 400 - g.height + g.GetDY(),
-								})),
-							(g.ZX = g.AttackedLX -= b),
-							(g.Ele.style.left = Math.floor((g.X -= b)) + "px"),
-							(f = 1))
-					: (f = 1))
+			? (
+					g.beAttacked && !g.isAttacking && g.JudgeAttack(),
+					(e = g.id),
+					!g.isAttacking
+						? (a = g.AttackedRX -= b = g.Speed) < -50
+							? (h.splice(c, 1), g.DisappearDie(), (f = 0))
+							: (
+									a < 100 &&
+										!g.PointZombie &&
+										(
+											(g.PointZombie = 1),
+											!oS.CardKind && (StopMusic(), PlaySound2("losemusic", false)),
+											g.ChangeR({
+												R: d,
+												ar: [oS.R - 1],
+												CustomTop: 400 - g.height + g.GetDY(),
+											})
+										),
+									(g.ZX = g.AttackedLX -= b),
+									(g.Ele.style.left = Math.floor((g.X -= b)) + "px"),
+									(f = 1)
+								)
+						: (f = 1)
+				)
 			: (f = 1);
 		g.ChkSpeed(g);
 		return f;
@@ -1946,30 +1996,34 @@ var oIDancingZombie = InheritO(OrnNoneZombies, {
 			(d, e) => {
 				$Z[d] &&
 					e.beAttacked &&
-					(e.addSpotlight(d, e, e.Ele),
-					oSym.addTask(
-						200,
-						function (g, f, i, h, k) {
-							var j = $Z[g];
-							j &&
-								(h > -736 ? (h -= 184) : (h = 0),
-								(f.style.left = h + "px"),
-								k > -736 ? (k -= 184) : (k = 0),
-								(i.style.left = k + "px"),
-								oSym.addTask(100, arguments.callee, [g, f, i, h, k]));
-						},
-						[d, e.spotlight, e.spotlight2, 0, 0]
-					),
-					oSym.addTask(
-						200,
-						(h, g) => {
-							var f;
-							$Z[g] &&
-								h.beAttacked &&
-								((f = h.EleBody), !h.isAttacking ? (f.src = h.PicArr[10]) : (h.isAttacking = 0), h.ChangeChkActsTo0(h, g, f));
-						},
-						[e, d]
-					));
+					(
+						e.addSpotlight(d, e, e.Ele),
+						oSym.addTask(
+							200,
+							function (g, f, i, h, k) {
+								var j = $Z[g];
+								j &&
+									(
+										h > -736 ? (h -= 184) : (h = 0),
+										(f.style.left = h + "px"),
+										k > -736 ? (k -= 184) : (k = 0),
+										(i.style.left = k + "px"),
+										oSym.addTask(100, arguments.callee, [g, f, i, h, k])
+									);
+							},
+							[d, e.spotlight, e.spotlight2, 0, 0]
+						),
+						oSym.addTask(
+							200,
+							(h, g) => {
+								var f;
+								$Z[g] &&
+									h.beAttacked &&
+									((f = h.EleBody), !h.isAttacking ? (f.src = h.PicArr[10]) : (h.isAttacking = 0), h.ChangeChkActsTo0(h, g, f));
+							},
+							[e, d]
+						)
+					);
 			},
 			[b, c]
 		);
@@ -1994,78 +2048,84 @@ var oIDancingZombie = InheritO(OrnNoneZombies, {
 				var g = $Z[f];
 				g &&
 					g.beAttacked &&
-					((e.src = "images/Zombies/DancingZombie/Summon2.gif"),
-					oSym.addTask(
-						10,
-						(t, s, x) => {
-							var h = $Z[t];
-							var v = h.ZX;
-							var m = h.ArDZ;
-							var n = [];
-							var k = "images/Zombies/BackupDancer/Mound.gif" + $Random + Math.random();
-							var r = 4;
-							var w = [];
-							var u = [];
-							var o = 0;
-							var q;
-							var l;
-							if (h && h.beAttacked) {
-								s.src = "images/Zombies/DancingZombie/Summon3.gif";
-								while (r--) {
-									(q = m[r]) &&
-										(!(l = q[0]) || !$Z[l]) &&
-										((u[o] = (w[o] = new oBackupDancer()).CustomBirth(q[1], q[2](v), 100, (q[0] = "Z_" + Math.random()))),
-										n.push(NewImg("", k, "z-index:" + q[3] + ";left:" + q[4](v) + "px;top:" + q[5] + "px", EDPZ)),
-										++o);
+					(
+						(e.src = "images/Zombies/DancingZombie/Summon2.gif"),
+						oSym.addTask(
+							10,
+							(t, s, x) => {
+								var h = $Z[t];
+								var v = h.ZX;
+								var m = h.ArDZ;
+								var n = [];
+								var k = "images/Zombies/BackupDancer/Mound.gif" + $Random + Math.random();
+								var r = 4;
+								var w = [];
+								var u = [];
+								var o = 0;
+								var q;
+								var l;
+								if (h && h.beAttacked) {
+									s.src = "images/Zombies/DancingZombie/Summon3.gif";
+									while (r--) {
+										(q = m[r]) &&
+											(!(l = q[0]) || !$Z[l]) &&
+											(
+												(u[o] = (w[o] = new oBackupDancer()).CustomBirth(q[1], q[2](v), 100, (q[0] = "Z_" + Math.random()))),
+												n.push(NewImg("", k, "z-index:" + q[3] + ";left:" + q[4](v) + "px;top:" + q[5] + "px", EDPZ)),
+												++o
+											);
+									}
+									oSym.addTask(
+										220,
+										function () {
+											var i = arguments.length;
+											while (i--) {
+												ClearChild(arguments[i]);
+											}
+										},
+										n
+									);
+									oSym.addTask(
+										110,
+										(A, y, z, i) => {
+											var B = $Z[A];
+											B &&
+												B.beAttacked &&
+												(
+													oP.AppearUP(y, z, i),
+													oSym.addTask(
+														100,
+														(D, C) => {
+															var E = $Z[D];
+															if (E && E.beAttacked) {
+																return;
+															}
+															var j = C.length;
+															var E;
+															while (j--) {
+																(E = C[j]).ChangeChkActsTo0(E, E.id, E.EleBody);
+															}
+														},
+														[A, z]
+													)
+												);
+										},
+										[t, u, w, o]
+									);
+									oSym.addTask(
+										200,
+										(y, i) => {
+											var z = $Z[y];
+											var j;
+											z && z.beAttacked && ((j = z.ChkActs), (z.ChkActs = z.ChkTmp), (z.ChkTmp = j));
+										},
+										[t, s]
+									);
 								}
-								oSym.addTask(
-									220,
-									function () {
-										var i = arguments.length;
-										while (i--) {
-											ClearChild(arguments[i]);
-										}
-									},
-									n
-								);
-								oSym.addTask(
-									110,
-									(A, y, z, i) => {
-										var B = $Z[A];
-										B &&
-											B.beAttacked &&
-											(oP.AppearUP(y, z, i),
-											oSym.addTask(
-												100,
-												(D, C) => {
-													var E = $Z[D];
-													if (E && E.beAttacked) {
-														return;
-													}
-													var j = C.length;
-													var E;
-													while (j--) {
-														(E = C[j]).ChangeChkActsTo0(E, E.id, E.EleBody);
-													}
-												},
-												[A, z]
-											));
-									},
-									[t, u, w, o]
-								);
-								oSym.addTask(
-									200,
-									(y, i) => {
-										var z = $Z[y];
-										var j;
-										z && z.beAttacked && ((j = z.ChkActs), (z.ChkActs = z.ChkTmp), (z.ChkTmp = j));
-									},
-									[t, s]
-								);
-							}
-						},
-						[f, e]
-					));
+							},
+							[f, e]
+						)
+					);
 			},
 			[c, a]
 		);
@@ -2186,13 +2246,15 @@ var OrnIZombies = (function () {
 		var c = f.HP;
 		var e = OrnNoneZombies.prototype;
 		(d = f.OrnHP -= b) < 1 &&
-			((f.HP += d),
-			(f.Ornaments = 0),
-			(f.EleBody.src = f.PicArr[[(f.NormalGif = f.OrnLostNormalGif), (f.AttackGif = f.OrnLostAttackGif)][f.isAttacking]]),
-			(f.PlayNormalballAudio = e.PlayNormalballAudio),
-			(f.PlayFireballAudio = e.PlayFireballAudio),
-			(f.PlaySlowballAudio = e.PlaySlowballAudio),
-			(f.getHit = f.getHit0 = f.getHit1 = f.getHit2 = f.getHit3 = e.getHit));
+			(
+				(f.HP += d),
+				(f.Ornaments = 0),
+				(f.EleBody.src = f.PicArr[[(f.NormalGif = f.OrnLostNormalGif), (f.AttackGif = f.OrnLostAttackGif)][f.isAttacking]]),
+				(f.PlayNormalballAudio = e.PlayNormalballAudio),
+				(f.PlayFireballAudio = e.PlayFireballAudio),
+				(f.PlaySlowballAudio = e.PlaySlowballAudio),
+				(f.getHit = f.getHit0 = f.getHit1 = f.getHit2 = f.getHit3 = e.getHit)
+			);
 		f.SetAlpha(f, f.EleBody, 50, 0.5);
 		oSym.addTask(
 			10,
@@ -2662,42 +2724,48 @@ var oPoleVaultingZombie = InheritO(OrnNoneZombies, {
 				var r;
 				h &&
 					((k = $P[j]) && k.Stature > 0
-						? ((h.AttackedRX = (h.X = (h.AttackedLX = h.ZX = q = k.AttackedRX) - h.beAttackedPointL) + h.beAttackedPointR),
-							SetStyle(i, { left: h.X + "px" }),
-							(n.src = "images/Zombies/PoleVaultingZombie/PoleVaultingZombieWalk.gif"),
-							SetVisible(l),
-							(h.isAttacking = 0),
-							(h.Altitude = 1),
-							(h.OSpeed = h.Speed = 1.6),
-							(h.NormalGif = 9),
-							(h.LostHeadGif = 10),
-							(h.NormalAttack = (r = CZombies.prototype).NormalAttack),
-							(h.getCrushed = r.getCrushed),
-							(h.getFreeze = r.getFreeze),
-							(h.getRaven = r.getRaven))
-						: ((h.ZX = h.AttackedLX = (h.X = (h.AttackedRX = g) - h.beAttackedPointR) + h.beAttackedPointL),
-							SetStyle(i, { left: h.X + "px" }),
-							(n.src = "images/Zombies/PoleVaultingZombie/PoleVaultingZombieJump2.gif" + $Random + Math.random()),
-							SetVisible(l),
-							oSym.addTask(
-								80,
-								(s, v) => {
-									var u = $Z[s];
-									var t;
-									u &&
-										((v.src = "images/Zombies/PoleVaultingZombie/PoleVaultingZombieWalk.gif"),
-										(u.isAttacking = 0),
-										(u.Altitude = 1),
-										(u.OSpeed = u.Speed = 1.6),
-										(u.NormalGif = 9),
-										(u.LostHeadGif = 10),
-										(u.NormalAttack = (t = CZombies.prototype).NormalAttack),
-										(u.getCrushed = t.getCrushed),
-										(u.getFreeze = t.getFreeze),
-										(u.getRaven = t.getRaven));
-								},
-								[m, n]
-							)));
+						? (
+								(h.AttackedRX = (h.X = (h.AttackedLX = h.ZX = q = k.AttackedRX) - h.beAttackedPointL) + h.beAttackedPointR),
+								SetStyle(i, { left: h.X + "px" }),
+								(n.src = "images/Zombies/PoleVaultingZombie/PoleVaultingZombieWalk.gif"),
+								SetVisible(l),
+								(h.isAttacking = 0),
+								(h.Altitude = 1),
+								(h.OSpeed = h.Speed = 1.6),
+								(h.NormalGif = 9),
+								(h.LostHeadGif = 10),
+								(h.NormalAttack = (r = CZombies.prototype).NormalAttack),
+								(h.getCrushed = r.getCrushed),
+								(h.getFreeze = r.getFreeze),
+								(h.getRaven = r.getRaven)
+							)
+						: (
+								(h.ZX = h.AttackedLX = (h.X = (h.AttackedRX = g) - h.beAttackedPointR) + h.beAttackedPointL),
+								SetStyle(i, { left: h.X + "px" }),
+								(n.src = "images/Zombies/PoleVaultingZombie/PoleVaultingZombieJump2.gif" + $Random + Math.random()),
+								SetVisible(l),
+								oSym.addTask(
+									80,
+									(s, v) => {
+										var u = $Z[s];
+										var t;
+										u &&
+											(
+												(v.src = "images/Zombies/PoleVaultingZombie/PoleVaultingZombieWalk.gif"),
+												(u.isAttacking = 0),
+												(u.Altitude = 1),
+												(u.OSpeed = u.Speed = 1.6),
+												(u.NormalGif = 9),
+												(u.LostHeadGif = 10),
+												(u.NormalAttack = (t = CZombies.prototype).NormalAttack),
+												(u.getCrushed = t.getCrushed),
+												(u.getFreeze = t.getFreeze),
+												(u.getRaven = t.getRaven)
+											);
+									},
+									[m, n]
+								)
+							));
 			},
 			[d, b, a, c, e]
 		);
@@ -2826,42 +2894,48 @@ var oIPoleVaultingZombie = InheritO(OrnNoneZombies, {
 				var r;
 				h &&
 					((k = $P[j]) && k.Stature > 0
-						? ((h.AttackedRX = (h.X = (h.AttackedLX = h.ZX = q = k.AttackedRX) - h.beAttackedPointL) + h.beAttackedPointR),
-							SetStyle(i, { left: h.X + "px" }),
-							(n.src = "images/Zombies/PoleVaultingZombie/PoleVaultingZombieWalk.gif"),
-							SetVisible(l),
-							(h.isAttacking = 0),
-							(h.Altitude = 1),
-							(h.OSpeed = h.Speed = 1.6),
-							(h.NormalGif = 9),
-							(h.LostHeadGif = 10),
-							(h.NormalAttack = (r = CZombies.prototype).NormalAttack),
-							(h.getCrushed = r.getCrushed),
-							(h.getFreeze = r.getFreeze),
-							(h.getRaven = r.getRaven))
-						: ((h.ZX = h.AttackedLX = (h.X = (h.AttackedRX = g) - h.beAttackedPointR) + h.beAttackedPointL),
-							SetStyle(i, { left: h.X + "px" }),
-							(n.src = "images/Zombies/PoleVaultingZombie/PoleVaultingZombieJump2.gif" + $Random + Math.random()),
-							SetVisible(l),
-							oSym.addTask(
-								80,
-								(s, v) => {
-									var u = $Z[s];
-									var t;
-									u &&
-										((v.src = "images/Zombies/PoleVaultingZombie/PoleVaultingZombieWalk.gif"),
-										(u.isAttacking = 0),
-										(u.Altitude = 1),
-										(u.OSpeed = u.Speed = 1.6),
-										(u.NormalGif = 9),
-										(u.LostHeadGif = 10),
-										(u.NormalAttack = (t = CZombies.prototype).NormalAttack),
-										(u.getCrushed = t.getCrushed),
-										(u.getFreeze = t.getFreeze),
-										(u.getRaven = t.getRaven));
-								},
-								[m, n]
-							)));
+						? (
+								(h.AttackedRX = (h.X = (h.AttackedLX = h.ZX = q = k.AttackedRX) - h.beAttackedPointL) + h.beAttackedPointR),
+								SetStyle(i, { left: h.X + "px" }),
+								(n.src = "images/Zombies/PoleVaultingZombie/PoleVaultingZombieWalk.gif"),
+								SetVisible(l),
+								(h.isAttacking = 0),
+								(h.Altitude = 1),
+								(h.OSpeed = h.Speed = 1.6),
+								(h.NormalGif = 9),
+								(h.LostHeadGif = 10),
+								(h.NormalAttack = (r = CZombies.prototype).NormalAttack),
+								(h.getCrushed = r.getCrushed),
+								(h.getFreeze = r.getFreeze),
+								(h.getRaven = r.getRaven)
+							)
+						: (
+								(h.ZX = h.AttackedLX = (h.X = (h.AttackedRX = g) - h.beAttackedPointR) + h.beAttackedPointL),
+								SetStyle(i, { left: h.X + "px" }),
+								(n.src = "images/Zombies/PoleVaultingZombie/PoleVaultingZombieJump2.gif" + $Random + Math.random()),
+								SetVisible(l),
+								oSym.addTask(
+									80,
+									(s, v) => {
+										var u = $Z[s];
+										var t;
+										u &&
+											(
+												(v.src = "images/Zombies/PoleVaultingZombie/PoleVaultingZombieWalk.gif"),
+												(u.isAttacking = 0),
+												(u.Altitude = 1),
+												(u.OSpeed = u.Speed = 1.6),
+												(u.NormalGif = 9),
+												(u.LostHeadGif = 10),
+												(u.NormalAttack = (t = CZombies.prototype).NormalAttack),
+												(u.getCrushed = t.getCrushed),
+												(u.getFreeze = t.getFreeze),
+												(u.getRaven = t.getRaven)
+											);
+									},
+									[m, n]
+								)
+							));
 			},
 			[d, b, a, c, e]
 		);
@@ -2919,42 +2993,48 @@ var oCPoleVaultingZombie = InheritO(oPoleVaultingZombie, {
 				var r;
 				h &&
 					((k = $P[j]) && k.Stature > 0
-						? ((h.AttackedRX = (h.X = (h.AttackedLX = h.ZX = q = k.AttackedRX) - h.beAttackedPointL) + h.beAttackedPointR),
-							SetStyle(i, { left: h.X + "px" }),
-							(n.src = "images/Zombies/wall/PoleVaultingZombie/PoleVaultingZombieWalk.gif"),
-							SetVisible(l),
-							(h.isAttacking = 0),
-							(h.Altitude = 1),
-							(h.OSpeed = h.Speed = 1.6),
-							(h.NormalGif = 9),
-							(h.LostHeadGif = 10),
-							(h.NormalAttack = (r = CZombies.prototype).NormalAttack),
-							(h.getCrushed = r.getCrushed),
-							(h.getFreeze = r.getFreeze),
-							(h.getRaven = r.getRaven))
-						: ((h.ZX = h.AttackedLX = (h.X = (h.AttackedRX = g) - h.beAttackedPointR) + h.beAttackedPointL),
-							SetStyle(i, { left: h.X + "px" }),
-							(n.src = "images/Zombies/wall/PoleVaultingZombie/PoleVaultingZombieJump2.gif" + $Random + Math.random()),
-							SetVisible(l),
-							oSym.addTask(
-								80,
-								(s, v) => {
-									var u = $Z[s];
-									var t;
-									u &&
-										((v.src = "images/Zombies/wall/PoleVaultingZombie/PoleVaultingZombieWalk.gif"),
-										(u.isAttacking = 0),
-										(u.Altitude = 1),
-										(u.OSpeed = u.Speed = 1.6),
-										(u.NormalGif = 9),
-										(u.LostHeadGif = 10),
-										(u.NormalAttack = (t = CZombies.prototype).NormalAttack),
-										(u.getCrushed = t.getCrushed),
-										(u.getFreeze = t.getFreeze),
-										(u.getRaven = t.getRaven));
-								},
-								[m, n]
-							)));
+						? (
+								(h.AttackedRX = (h.X = (h.AttackedLX = h.ZX = q = k.AttackedRX) - h.beAttackedPointL) + h.beAttackedPointR),
+								SetStyle(i, { left: h.X + "px" }),
+								(n.src = "images/Zombies/wall/PoleVaultingZombie/PoleVaultingZombieWalk.gif"),
+								SetVisible(l),
+								(h.isAttacking = 0),
+								(h.Altitude = 1),
+								(h.OSpeed = h.Speed = 1.6),
+								(h.NormalGif = 9),
+								(h.LostHeadGif = 10),
+								(h.NormalAttack = (r = CZombies.prototype).NormalAttack),
+								(h.getCrushed = r.getCrushed),
+								(h.getFreeze = r.getFreeze),
+								(h.getRaven = r.getRaven)
+							)
+						: (
+								(h.ZX = h.AttackedLX = (h.X = (h.AttackedRX = g) - h.beAttackedPointR) + h.beAttackedPointL),
+								SetStyle(i, { left: h.X + "px" }),
+								(n.src = "images/Zombies/wall/PoleVaultingZombie/PoleVaultingZombieJump2.gif" + $Random + Math.random()),
+								SetVisible(l),
+								oSym.addTask(
+									80,
+									(s, v) => {
+										var u = $Z[s];
+										var t;
+										u &&
+											(
+												(v.src = "images/Zombies/wall/PoleVaultingZombie/PoleVaultingZombieWalk.gif"),
+												(u.isAttacking = 0),
+												(u.Altitude = 1),
+												(u.OSpeed = u.Speed = 1.6),
+												(u.NormalGif = 9),
+												(u.LostHeadGif = 10),
+												(u.NormalAttack = (t = CZombies.prototype).NormalAttack),
+												(u.getCrushed = t.getCrushed),
+												(u.getFreeze = t.getFreeze),
+												(u.getRaven = t.getRaven)
+											);
+									},
+									[m, n]
+								)
+							));
 			},
 			[d, b, a, c, e]
 		);
@@ -3084,121 +3164,143 @@ var oNewspaperZombie = InheritO(OrnIIZombies, {
 			(h = a[c]) !== this && h.getFirePeaSputtering();
 		}
 		(f.HP -= b) < f.BreakPoint
-			? ((f.getFirePea = OrnNoneZombies.prototype.getFirePea),
-				f.GoingDie(f.PicArr[[f.LostHeadGif, f.LostHeadAttackGif][f.isAttacking]]),
-				(f.getHit = f.getHit0 = f.getHit1 = f.getHit2 = f.getHit3 = function () {}))
-			: (f.CheckOrnHP(f, f.id, f.OrnHP, b, f.PicArr, f.isAttacking, 0),
-				f.SetAlpha(f, f.EleBody, 50, 0.5),
-				oSym.addTask(
-					10,
-					(j, i) => {
-						(i = $Z[j]) && i.SetAlpha(i, i.EleBody, 100, 1);
-					},
-					[f.id]
-				));
+			? (
+					(f.getFirePea = OrnNoneZombies.prototype.getFirePea),
+					f.GoingDie(f.PicArr[[f.LostHeadGif, f.LostHeadAttackGif][f.isAttacking]]),
+					(f.getHit = f.getHit0 = f.getHit1 = f.getHit2 = f.getHit3 = function () {})
+				)
+			: (
+					f.CheckOrnHP(f, f.id, f.OrnHP, b, f.PicArr, f.isAttacking, 0),
+					f.SetAlpha(f, f.EleBody, 50, 0.5),
+					oSym.addTask(
+						10,
+						(j, i) => {
+							(i = $Z[j]) && i.SetAlpha(i, i.EleBody, 100, 1);
+						},
+						[f.id]
+					)
+				);
 	},
 	getHit0(c, a, b) {
 		b === c.WalkDirection
-			? (c.CheckOrnHP(c, c.id, c.OrnHP, a, c.PicArr, c.isAttacking, 1),
-				c.SetAlpha(c, c.EleBody, 50, 0.5),
-				oSym.addTask(
-					10,
-					(e, d) => {
-						(d = $Z[e]) && d.SetAlpha(d, d.EleBody, 100, 1);
-					},
-					[c.id]
-				))
+			? (
+					c.CheckOrnHP(c, c.id, c.OrnHP, a, c.PicArr, c.isAttacking, 1),
+					c.SetAlpha(c, c.EleBody, 50, 0.5),
+					oSym.addTask(
+						10,
+						(e, d) => {
+							(d = $Z[e]) && d.SetAlpha(d, d.EleBody, 100, 1);
+						},
+						[c.id]
+					)
+				)
 			: (c.HP -= a) < c.BreakPoint &&
-				(c.GoingDie(c.PicArr[[c.LostHeadGif, c.LostHeadAttackGif][c.isAttacking]]),
-				(c.getFirePea = OrnNoneZombies.prototype.getFirePea),
-				(c.getSnowPea = OrnNoneZombies.prototype.getSnowPea),
-				(c.getHit = c.getHit0 = c.getHit1 = c.getHit2 = c.getHit3 = function () {}));
+				(
+					c.GoingDie(c.PicArr[[c.LostHeadGif, c.LostHeadAttackGif][c.isAttacking]]),
+					(c.getFirePea = OrnNoneZombies.prototype.getFirePea),
+					(c.getSnowPea = OrnNoneZombies.prototype.getSnowPea),
+					(c.getHit = c.getHit0 = c.getHit1 = c.getHit2 = c.getHit3 = function () {})
+				);
 	},
 	getHit1(b, a) {
 		(b.HP -= a) < b.BreakPoint
-			? (b.GoingDie(b.PicArr[[b.LostHeadGif, b.LostHeadAttackGif][b.isAttacking]]),
-				(b.getFirePea = OrnNoneZombies.prototype.getFirePea),
-				(b.getSnowPea = OrnNoneZombies.prototype.getSnowPea),
-				(b.getHit = b.getHit0 = b.getHit1 = b.getHit2 = b.getHit3 = function () {}))
-			: (b.CheckOrnHP(b, b.id, b.OrnHP, a, b.PicArr, b.isAttacking, 0),
-				b.SetAlpha(b, b.EleBody, 50, 0.5),
-				oSym.addTask(
-					10,
-					(d, c) => {
-						(c = $Z[d]) && c.SetAlpha(c, c.EleBody, 100, 1);
-					},
-					[b.id]
-				));
+			? (
+					b.GoingDie(b.PicArr[[b.LostHeadGif, b.LostHeadAttackGif][b.isAttacking]]),
+					(b.getFirePea = OrnNoneZombies.prototype.getFirePea),
+					(b.getSnowPea = OrnNoneZombies.prototype.getSnowPea),
+					(b.getHit = b.getHit0 = b.getHit1 = b.getHit2 = b.getHit3 = function () {})
+				)
+			: (
+					b.CheckOrnHP(b, b.id, b.OrnHP, a, b.PicArr, b.isAttacking, 0),
+					b.SetAlpha(b, b.EleBody, 50, 0.5),
+					oSym.addTask(
+						10,
+						(d, c) => {
+							(c = $Z[d]) && c.SetAlpha(c, c.EleBody, 100, 1);
+						},
+						[b.id]
+					)
+				);
 	},
 	getHit2(b, a) {
 		(b.HP -= a) < b.BreakPoint
-			? (b.GoingDie(b.PicArr[[b.LostHeadGif, b.LostHeadAttackGif][b.isAttacking]]),
-				(b.getFirePea = OrnNoneZombies.prototype.getFirePea),
-				(b.getSnowPea = OrnNoneZombies.prototype.getSnowPea),
-				(b.getHit = b.getHit0 = b.getHit1 = b.getHit2 = b.getHit3 = function () {}))
-			: (b.SetAlpha(b, b.EleBody, 50, 0.5),
-				oSym.addTask(
-					10,
-					(d, c) => {
-						(c = $Z[d]) && c.SetAlpha(c, c.EleBody, 100, 1);
-					},
-					[b.id]
-				));
+			? (
+					b.GoingDie(b.PicArr[[b.LostHeadGif, b.LostHeadAttackGif][b.isAttacking]]),
+					(b.getFirePea = OrnNoneZombies.prototype.getFirePea),
+					(b.getSnowPea = OrnNoneZombies.prototype.getSnowPea),
+					(b.getHit = b.getHit0 = b.getHit1 = b.getHit2 = b.getHit3 = function () {})
+				)
+			: (
+					b.SetAlpha(b, b.EleBody, 50, 0.5),
+					oSym.addTask(
+						10,
+						(d, c) => {
+							(c = $Z[d]) && c.SetAlpha(c, c.EleBody, 100, 1);
+						},
+						[b.id]
+					)
+				);
 	},
 	getHit3(b, a) {
 		(b.HP -= a) < b.BreakPoint
-			? (b.GoingDie(b.PicArr[[b.LostHeadGif, b.LostHeadAttackGif][b.isAttacking]]),
-				(b.getFirePea = OrnNoneZombies.prototype.getFirePea),
-				(b.getSnowPea = OrnNoneZombies.prototype.getSnowPea),
-				(b.getHit = b.getHit0 = b.getHit1 = b.getHit2 = b.getHit3 = function () {}))
-			: (b.CheckOrnHP(b, b.id, b.OrnHP, a, b.PicArr, b.isAttacking, 0),
-				b.SetAlpha(b, b.EleBody, 50, 0.5),
-				oSym.addTask(
-					10,
-					(d, c) => {
-						(c = $Z[d]) && c.SetAlpha(c, c.EleBody, 100, 1);
-					},
-					[b.id]
-				));
+			? (
+					b.GoingDie(b.PicArr[[b.LostHeadGif, b.LostHeadAttackGif][b.isAttacking]]),
+					(b.getFirePea = OrnNoneZombies.prototype.getFirePea),
+					(b.getSnowPea = OrnNoneZombies.prototype.getSnowPea),
+					(b.getHit = b.getHit0 = b.getHit1 = b.getHit2 = b.getHit3 = function () {})
+				)
+			: (
+					b.CheckOrnHP(b, b.id, b.OrnHP, a, b.PicArr, b.isAttacking, 0),
+					b.SetAlpha(b, b.EleBody, 50, 0.5),
+					oSym.addTask(
+						10,
+						(d, c) => {
+							(c = $Z[d]) && c.SetAlpha(c, c.EleBody, 100, 1);
+						},
+						[b.id]
+					)
+				);
 	},
 	CheckOrnHP(g, h, d, c, f, b, a) {
 		var e = OrnNoneZombies.prototype;
 		(g.OrnHP = d -= c) < 1 &&
-			(a && (g.HP += d),
-			(g.ChkActs = function () {
-				return 1;
-			}),
-			(g.ChkActs1 = function () {
-				return 1;
-			}),
-			(g.EleBody.src = f[g.LostPaperGif] + $Random + Math.random()),
-			(g.Ornaments = 0),
-			(g.LostHeadGif = 8),
-			(g.LostHeadAttackGif = 9),
-			(g.getFirePea = e.getFirePea),
-			(g.getSnowPea = e.getSnowPea),
-			(g.getHit = g.getHit0 = g.getHit1 = g.getHit2 = g.getHit3 = e.getHit),
-			oSym.addTask(
-				150,
-				(m, l) => {
-					var k = $Z[m];
-					if (!k) {
-						return;
-					}
-					var j = CZombies.prototype;
-					var i = (k.OSpeed = k.LostPaperSpeed);
-					k.ChkActs = j.ChkActs;
-					k.ChkActs1 = j.ChkActs1;
-					k.Speed && (k.Speed = !k.FreeSlowTime ? i : 0.5 * i);
-					if (!k.beAttacked) {
-						return;
-					}
-					PlaySound2("newspaper_rarrgh2");
-					k.EleBody.src = l;
-					k.JudgeAttack();
-				},
-				[h, f[[(g.NormalGif = g.OrnLostNormalGif), (g.AttackGif = g.OrnLostAttackGif)][b]]]
-			));
+			(
+				a && (g.HP += d),
+				(g.ChkActs = function () {
+					return 1;
+				}),
+				(g.ChkActs1 = function () {
+					return 1;
+				}),
+				(g.EleBody.src = f[g.LostPaperGif] + $Random + Math.random()),
+				(g.Ornaments = 0),
+				(g.LostHeadGif = 8),
+				(g.LostHeadAttackGif = 9),
+				(g.getFirePea = e.getFirePea),
+				(g.getSnowPea = e.getSnowPea),
+				(g.getHit = g.getHit0 = g.getHit1 = g.getHit2 = g.getHit3 = e.getHit),
+				oSym.addTask(
+					150,
+					(m, l) => {
+						var k = $Z[m];
+						if (!k) {
+							return;
+						}
+						var j = CZombies.prototype;
+						var i = (k.OSpeed = k.LostPaperSpeed);
+						k.ChkActs = j.ChkActs;
+						k.ChkActs1 = j.ChkActs1;
+						k.Speed && (k.Speed = !k.FreeSlowTime ? i : 0.5 * i);
+						if (!k.beAttacked) {
+							return;
+						}
+						PlaySound2("newspaper_rarrgh2");
+						k.EleBody.src = l;
+						k.JudgeAttack();
+					},
+					[h, f[[(g.NormalGif = g.OrnLostNormalGif), (g.AttackGif = g.OrnLostAttackGif)][b]]]
+				)
+			);
 	},
 });
 var oCNewspaperZombie = InheritO(oNewspaperZombie, {
@@ -3258,35 +3360,41 @@ var oScreenDoorZombie = InheritO(oNewspaperZombie, {
 	},
 	getHit0(c, a, b) {
 		b === c.WalkDirection
-			? (c.CheckOrnHP(c, c.id, c.OrnHP, a, c.PicArr, c.isAttacking, 1),
-				c.SetAlpha(c, c.EleBody, 50, 0.5),
-				oSym.addTask(
-					10,
-					(e, d) => {
-						(d = $Z[e]) && d.SetAlpha(d, d.EleBody, 100, 1);
-					},
-					[c.id]
-				))
+			? (
+					c.CheckOrnHP(c, c.id, c.OrnHP, a, c.PicArr, c.isAttacking, 1),
+					c.SetAlpha(c, c.EleBody, 50, 0.5),
+					oSym.addTask(
+						10,
+						(e, d) => {
+							(d = $Z[e]) && d.SetAlpha(d, d.EleBody, 100, 1);
+						},
+						[c.id]
+					)
+				)
 			: (c.HP -= a) < c.BreakPoint &&
-				(c.GoingDie(c.PicArr[[c.LostHeadGif, c.LostHeadAttackGif][c.isAttacking]]),
-				(c.getHit = c.getHit0 = c.getHit1 = c.getHit2 = c.getHit3 = function () {}));
+				(
+					c.GoingDie(c.PicArr[[c.LostHeadGif, c.LostHeadAttackGif][c.isAttacking]]),
+					(c.getHit = c.getHit0 = c.getHit1 = c.getHit2 = c.getHit3 = function () {})
+				);
 	},
 	CheckOrnHP(g, h, d, c, f, b, a) {
 		var e = OrnNoneZombies.prototype;
 		(g.OrnHP = d -= c) < 1 &&
-			(a && (g.HP += d),
-			(g.Ornaments = 0),
-			(g.EleBody.src = f[[(g.NormalGif = g.OrnLostNormalGif), (g.AttackGif = g.OrnLostAttackGif)][b]]),
-			(g.LostHeadGif = 8),
-			(g.LostHeadAttackGif = 9),
-			(g.getPea = e.getPea),
-			(g.getFirePea = e.getFirePea),
-			(g.getFirePeaSputtering = e.getFirePeaSputtering),
-			(g.getSnowPea = g.getSnowPea),
-			(g.PlayNormalballAudio = e.PlayNormalballAudio),
-			(g.PlayFireballAudio = e.PlayFireballAudio),
-			(g.PlaySlowballAudio = e.PlaySlowballAudio),
-			(g.getHit = g.getHit0 = g.getHit1 = g.getHit2 = g.getHit3 = e.getHit));
+			(
+				a && (g.HP += d),
+				(g.Ornaments = 0),
+				(g.EleBody.src = f[[(g.NormalGif = g.OrnLostNormalGif), (g.AttackGif = g.OrnLostAttackGif)][b]]),
+				(g.LostHeadGif = 8),
+				(g.LostHeadAttackGif = 9),
+				(g.getPea = e.getPea),
+				(g.getFirePea = e.getFirePea),
+				(g.getFirePeaSputtering = e.getFirePeaSputtering),
+				(g.getSnowPea = g.getSnowPea),
+				(g.PlayNormalballAudio = e.PlayNormalballAudio),
+				(g.PlayFireballAudio = e.PlayFireballAudio),
+				(g.PlaySlowballAudio = e.PlaySlowballAudio),
+				(g.getHit = g.getHit0 = g.getHit1 = g.getHit2 = g.getHit3 = e.getHit)
+			);
 	},
 	getFireball(c, a, b) {
 		b !== c.WalkDirection
@@ -3350,35 +3458,41 @@ var oIScreenDoorZombie = InheritO(oNewspaperZombie, {
 	},
 	getHit0(c, a, b) {
 		b === c.WalkDirection
-			? (c.CheckOrnHP(c, c.id, c.OrnHP, a, c.PicArr, c.isAttacking, 1),
-				c.SetAlpha(c, c.EleBody, 50, 0.5),
-				oSym.addTask(
-					10,
-					(e, d) => {
-						(d = $Z[e]) && d.SetAlpha(d, d.EleBody, 100, 1);
-					},
-					[c.id]
-				))
+			? (
+					c.CheckOrnHP(c, c.id, c.OrnHP, a, c.PicArr, c.isAttacking, 1),
+					c.SetAlpha(c, c.EleBody, 50, 0.5),
+					oSym.addTask(
+						10,
+						(e, d) => {
+							(d = $Z[e]) && d.SetAlpha(d, d.EleBody, 100, 1);
+						},
+						[c.id]
+					)
+				)
 			: (c.HP -= a) < c.BreakPoint &&
-				(c.GoingDie(c.PicArr[[c.LostHeadGif, c.LostHeadAttackGif][c.isAttacking]]),
-				(c.getHit = c.getHit0 = c.getHit1 = c.getHit2 = c.getHit3 = function () {}));
+				(
+					c.GoingDie(c.PicArr[[c.LostHeadGif, c.LostHeadAttackGif][c.isAttacking]]),
+					(c.getHit = c.getHit0 = c.getHit1 = c.getHit2 = c.getHit3 = function () {})
+				);
 	},
 	CheckOrnHP(g, h, d, c, f, b, a) {
 		var e = OrnNoneZombies.prototype;
 		(g.OrnHP = d -= c) < 1 &&
-			(a && (g.HP += d),
-			(g.Ornaments = 0),
-			(g.EleBody.src = f[[(g.NormalGif = g.OrnLostNormalGif), (g.AttackGif = g.OrnLostAttackGif)][b]]),
-			(g.LostHeadGif = 8),
-			(g.LostHeadAttackGif = 9),
-			(g.getPea = e.getPea),
-			(g.getFirePea = e.getFirePea),
-			(g.getFirePeaSputtering = e.getFirePeaSputtering),
-			(g.getSnowPea = g.getSnowPea),
-			(g.PlayNormalballAudio = e.PlayNormalballAudio),
-			(g.PlayFireballAudio = e.PlayFireballAudio),
-			(g.PlaySlowballAudio = e.PlaySlowballAudio),
-			(g.getHit = g.getHit0 = g.getHit1 = g.getHit2 = g.getHit3 = e.getHit));
+			(
+				a && (g.HP += d),
+				(g.Ornaments = 0),
+				(g.EleBody.src = f[[(g.NormalGif = g.OrnLostNormalGif), (g.AttackGif = g.OrnLostAttackGif)][b]]),
+				(g.LostHeadGif = 8),
+				(g.LostHeadAttackGif = 9),
+				(g.getPea = e.getPea),
+				(g.getFirePea = e.getFirePea),
+				(g.getFirePeaSputtering = e.getFirePeaSputtering),
+				(g.getSnowPea = g.getSnowPea),
+				(g.PlayNormalballAudio = e.PlayNormalballAudio),
+				(g.PlayFireballAudio = e.PlayFireballAudio),
+				(g.PlaySlowballAudio = e.PlaySlowballAudio),
+				(g.getHit = g.getHit0 = g.getHit1 = g.getHit2 = g.getHit3 = e.getHit)
+			);
 	},
 	getFireball(c, a, b) {
 		b !== c.WalkDirection
@@ -3496,43 +3610,49 @@ var oAquaticZombie = InheritO(OrnNoneZombies, {
 		!(f.FreeFreezeTime || f.FreeSetbodyTime) &&
 			((f.AttackedRX -= c = f.Speed), (LX = f.ZX = f.AttackedLX -= c), (f.Ele.style.left = Math.floor((f.X -= c)) + "px"));
 		f.AttackedLX < GetX(9) &&
-			(PlaySound2("zombie_entering_water"),
-			(f.WalkStatus = 1),
-			(f.EleBody.src = f.PicArr[(f.NormalGif = f.WalkGif1)]),
-			SetHidden(f.EleShadow),
-			NewEle(
-				(a = b + "_splash"),
-				"div",
-				"position:absolute;background:url(images/interface/splash.png);left:61px;top:" + (f.height - 88) + "px;width:97px;height:88px;over-flow:hidden",
-				0,
-				f.Ele
-			),
-			(f.ChkActs = f.ChkActsL2),
-			ImgSpriter(
-				a,
-				b,
-				[
-					["0 0", 9, 1],
-					["-97px 0", 9, 2],
-					["-194px 0", 9, 3],
-					["-291px 0", 9, 4],
-					["-388px 0", 9, 5],
-					["-485px 0", 9, 6],
-					["-582px 0", 9, 7],
-					["-679px 0", 9, -1],
-				],
-				0,
-				(h, i) => {
-					ClearChild($(h));
-				}
-			));
+			(
+				PlaySound2("zombie_entering_water"),
+				(f.WalkStatus = 1),
+				(f.EleBody.src = f.PicArr[(f.NormalGif = f.WalkGif1)]),
+				SetHidden(f.EleShadow),
+				NewEle(
+					(a = b + "_splash"),
+					"div",
+					"position:absolute;background:url(images/interface/splash.png);left:61px;top:" +
+						(f.height - 88) +
+						"px;width:97px;height:88px;over-flow:hidden",
+					0,
+					f.Ele
+				),
+				(f.ChkActs = f.ChkActsL2),
+				ImgSpriter(
+					a,
+					b,
+					[
+						["0 0", 9, 1],
+						["-97px 0", 9, 2],
+						["-194px 0", 9, 3],
+						["-291px 0", 9, 4],
+						["-388px 0", 9, 5],
+						["-485px 0", 9, 6],
+						["-582px 0", 9, 7],
+						["-679px 0", 9, -1],
+					],
+					0,
+					(h, i) => {
+						ClearChild($(h));
+					}
+				)
+			);
 		return 1;
 	},
 	ChkActsL2(d, c, e, b) {
 		var a;
 		!(d.FreeFreezeTime || d.FreeSetbodyTime) &&
-			(d.beAttacked && !d.isAttacking && d.JudgeAttack(),
-			!d.isAttacking && ((d.AttackedRX -= a = d.Speed), (d.ZX = d.AttackedLX -= a), (d.Ele.style.left = Math.floor((d.X -= a)) + "px")));
+			(
+				d.beAttacked && !d.isAttacking && d.JudgeAttack(),
+				!d.isAttacking && ((d.AttackedRX -= a = d.Speed), (d.ZX = d.AttackedLX -= a), (d.Ele.style.left = Math.floor((d.X -= a)) + "px"))
+			);
 		d.AttackedLX < GetX(0) &&
 			((d.WalkStatus = 0), (d.EleBody.src = d.PicArr[(d.NormalGif = d.WalkGif0)]), SetVisible(d.EleShadow), (d.ChkActs = d.ChkActsL3));
 		return 1;
@@ -3541,8 +3661,10 @@ var oAquaticZombie = InheritO(OrnNoneZombies, {
 	ChkActs1(d, c, e, b) {
 		var a;
 		!(d.FreeFreezeTime || d.FreeSetbodyTime) &&
-			(d.beAttacked && !d.isAttacking && d.JudgeAttack(),
-			!d.isAttacking && ((d.AttackedLX += a = d.Speed), (d.ZX = d.AttackedRX += a), (d.Ele.style.left = Math.ceil((d.X += a)) + "px")));
+			(
+				d.beAttacked && !d.isAttacking && d.JudgeAttack(),
+				!d.isAttacking && ((d.AttackedLX += a = d.Speed), (d.ZX = d.AttackedRX += a), (d.Ele.style.left = Math.ceil((d.X += a)) + "px"))
+			);
 		d.AttackedLX > GetX(9) &&
 			((d.WalkStatus = 0), (d.EleBody.src = d.PicArr[(d.NormalGif = d.WalkGif0)]), SetVisible(d.EleShadow), (d.ChkActs = d.ChkActs2));
 		return 1;
@@ -3551,12 +3673,14 @@ var oAquaticZombie = InheritO(OrnNoneZombies, {
 		var a;
 		var d;
 		!(e.FreeFreezeTime || e.FreeSetbodyTime)
-			? (e.beAttacked && !e.isAttacking && e.JudgeAttack(),
-				!e.isAttacking
-					? (e.AttackedLX += a = e.Speed) > oS.W
-						? (f.splice(b, 1), e.DisappearDie(), (d = 0))
-						: ((e.ZX = e.AttackedRX += a), (e.Ele.style.left = Math.ceil((e.X += a)) + "px"), (d = 1))
-					: (d = 1))
+			? (
+					e.beAttacked && !e.isAttacking && e.JudgeAttack(),
+					!e.isAttacking
+						? (e.AttackedLX += a = e.Speed) > oS.W
+							? (f.splice(b, 1), e.DisappearDie(), (d = 0))
+							: ((e.ZX = e.AttackedRX += a), (e.Ele.style.left = Math.ceil((e.X += a)) + "px"), (d = 1))
+						: (d = 1)
+				)
 			: (d = 1);
 		return d;
 	},
@@ -3932,43 +4056,49 @@ var oAquaticZombie = InheritO(OrnNoneZombies, {
 		!(f.FreeFreezeTime || f.FreeSetbodyTime) &&
 			((f.AttackedRX -= c = f.Speed), (LX = f.ZX = f.AttackedLX -= c), (f.Ele.style.left = Math.floor((f.X -= c)) + "px"));
 		f.AttackedLX < GetX(9) &&
-			(PlaySound2("zombie_entering_water"),
-			(f.WalkStatus = 1),
-			(f.EleBody.src = f.PicArr[(f.NormalGif = f.WalkGif1)]),
-			SetHidden(f.EleShadow),
-			NewEle(
-				(a = b + "_splash"),
-				"div",
-				"position:absolute;background:url(images/interface/splash.png);left:61px;top:" + (f.height - 88) + "px;width:97px;height:88px;over-flow:hidden",
-				0,
-				f.Ele
-			),
-			(f.ChkActs = f.ChkActsL2),
-			ImgSpriter(
-				a,
-				b,
-				[
-					["0 0", 9, 1],
-					["-97px 0", 9, 2],
-					["-194px 0", 9, 3],
-					["-291px 0", 9, 4],
-					["-388px 0", 9, 5],
-					["-485px 0", 9, 6],
-					["-582px 0", 9, 7],
-					["-679px 0", 9, -1],
-				],
-				0,
-				(h, i) => {
-					ClearChild($(h));
-				}
-			));
+			(
+				PlaySound2("zombie_entering_water"),
+				(f.WalkStatus = 1),
+				(f.EleBody.src = f.PicArr[(f.NormalGif = f.WalkGif1)]),
+				SetHidden(f.EleShadow),
+				NewEle(
+					(a = b + "_splash"),
+					"div",
+					"position:absolute;background:url(images/interface/splash.png);left:61px;top:" +
+						(f.height - 88) +
+						"px;width:97px;height:88px;over-flow:hidden",
+					0,
+					f.Ele
+				),
+				(f.ChkActs = f.ChkActsL2),
+				ImgSpriter(
+					a,
+					b,
+					[
+						["0 0", 9, 1],
+						["-97px 0", 9, 2],
+						["-194px 0", 9, 3],
+						["-291px 0", 9, 4],
+						["-388px 0", 9, 5],
+						["-485px 0", 9, 6],
+						["-582px 0", 9, 7],
+						["-679px 0", 9, -1],
+					],
+					0,
+					(h, i) => {
+						ClearChild($(h));
+					}
+				)
+			);
 		return 1;
 	},
 	ChkActsL2(d, c, e, b) {
 		var a;
 		!(d.FreeFreezeTime || d.FreeSetbodyTime) &&
-			(d.beAttacked && !d.isAttacking && d.JudgeAttack(),
-			!d.isAttacking && ((d.AttackedRX -= a = d.Speed), (d.ZX = d.AttackedLX -= a), (d.Ele.style.left = Math.floor((d.X -= a)) + "px")));
+			(
+				d.beAttacked && !d.isAttacking && d.JudgeAttack(),
+				!d.isAttacking && ((d.AttackedRX -= a = d.Speed), (d.ZX = d.AttackedLX -= a), (d.Ele.style.left = Math.floor((d.X -= a)) + "px"))
+			);
 		d.AttackedLX < GetX(0) &&
 			((d.WalkStatus = 0), (d.EleBody.src = d.PicArr[(d.NormalGif = d.WalkGif0)]), SetVisible(d.EleShadow), (d.ChkActs = d.ChkActsL3));
 		return 1;
@@ -3977,8 +4107,10 @@ var oAquaticZombie = InheritO(OrnNoneZombies, {
 	ChkActs1(d, c, e, b) {
 		var a;
 		!(d.FreeFreezeTime || d.FreeSetbodyTime) &&
-			(d.beAttacked && !d.isAttacking && d.JudgeAttack(),
-			!d.isAttacking && ((d.AttackedLX += a = d.Speed), (d.ZX = d.AttackedRX += a), (d.Ele.style.left = Math.ceil((d.X += a)) + "px")));
+			(
+				d.beAttacked && !d.isAttacking && d.JudgeAttack(),
+				!d.isAttacking && ((d.AttackedLX += a = d.Speed), (d.ZX = d.AttackedRX += a), (d.Ele.style.left = Math.ceil((d.X += a)) + "px"))
+			);
 		d.AttackedLX > GetX(9) &&
 			((d.WalkStatus = 0), (d.EleBody.src = d.PicArr[(d.NormalGif = d.WalkGif0)]), SetVisible(d.EleShadow), (d.ChkActs = d.ChkActs2));
 		return 1;
@@ -3987,12 +4119,14 @@ var oAquaticZombie = InheritO(OrnNoneZombies, {
 		var a;
 		var d;
 		!(e.FreeFreezeTime || e.FreeSetbodyTime)
-			? (e.beAttacked && !e.isAttacking && e.JudgeAttack(),
-				!e.isAttacking
-					? (e.AttackedLX += a = e.Speed) > oS.W
-						? (f.splice(b, 1), e.DisappearDie(), (d = 0))
-						: ((e.ZX = e.AttackedRX += a), (e.Ele.style.left = Math.ceil((e.X += a)) + "px"), (d = 1))
-					: (d = 1))
+			? (
+					e.beAttacked && !e.isAttacking && e.JudgeAttack(),
+					!e.isAttacking
+						? (e.AttackedLX += a = e.Speed) > oS.W
+							? (f.splice(b, 1), e.DisappearDie(), (d = 0))
+							: ((e.ZX = e.AttackedRX += a), (e.Ele.style.left = Math.ceil((e.X += a)) + "px"), (d = 1))
+						: (d = 1)
+				)
 			: (d = 1);
 		return d;
 	},
@@ -4152,26 +4286,30 @@ var oSnorkelZombie = InheritO(oDuckyTubeZombie1, {
 	AudioArr: ["zombie_entering_water"],
 	Jump(a) {
 		a.beAttacked &&
-			(PlaySound2("zombie_entering_water"),
-			(a.Altitude = 2),
-			SetHidden(a.EleShadow),
-			(a.EleBody.src = a.PicArr[8]),
-			oSym.addTask(
-				160,
-				(c, b) => {
-					$Z[c] &&
-						b.beAttacked &&
-						((b.WalkStatus = 1),
-						(b.Altitude = 0),
-						(b.OSpeed = b.Speed = 2),
-						(b.EleBody.src = b.PicArr[(b.NormalGif = b.WalkGif1)]),
-						(b.ChkActs = b.ChkActsL2));
-				},
-				[a.id, a]
-			),
-			(a.ChkActs = function () {
-				return 1;
-			}));
+			(
+				PlaySound2("zombie_entering_water"),
+				(a.Altitude = 2),
+				SetHidden(a.EleShadow),
+				(a.EleBody.src = a.PicArr[8]),
+				oSym.addTask(
+					160,
+					(c, b) => {
+						$Z[c] &&
+							b.beAttacked &&
+							(
+								(b.WalkStatus = 1),
+								(b.Altitude = 0),
+								(b.OSpeed = b.Speed = 2),
+								(b.EleBody.src = b.PicArr[(b.NormalGif = b.WalkGif1)]),
+								(b.ChkActs = b.ChkActsL2)
+							);
+					},
+					[a.id, a]
+				),
+				(a.ChkActs = function () {
+					return 1;
+				})
+			);
 	},
 	ChkActsL1(d, c, e, b) {
 		if (d.JumpTime <= 0) {
@@ -4187,14 +4325,18 @@ var oSnorkelZombie = InheritO(oDuckyTubeZombie1, {
 		var a;
 		!(d.FreeFreezeTime || d.FreeSetbodyTime) &&
 			(d.AttackedLX > GetX(0)
-				? (d.beAttacked && !d.isAttacking && d.JudgeAttack(),
-					!d.isAttacking && ((d.AttackedRX -= a = d.Speed), (d.ZX = d.AttackedLX -= a), (d.Ele.style.left = Math.floor((d.X -= a)) + "px")))
+				? (
+						d.beAttacked && !d.isAttacking && d.JudgeAttack(),
+						!d.isAttacking && ((d.AttackedRX -= a = d.Speed), (d.ZX = d.AttackedLX -= a), (d.Ele.style.left = Math.floor((d.X -= a)) + "px"))
+					)
 				: d.beAttacked &&
-					((d.WalkStatus = 0),
-					(d.Altitude = 1),
-					(d.EleBody.src = d.PicArr[(d.NormalGif = d.WalkGif0)]),
-					SetVisible(d.EleShadow),
-					(d.ChkActs = d.ChkActsL3)));
+					(
+						(d.WalkStatus = 0),
+						(d.Altitude = 1),
+						(d.EleBody.src = d.PicArr[(d.NormalGif = d.WalkGif0)]),
+						SetVisible(d.EleShadow),
+						(d.ChkActs = d.ChkActsL3)
+					));
 		return 1;
 	},
 	JudgeAttack() {
@@ -4207,26 +4349,30 @@ var oSnorkelZombie = InheritO(oDuckyTubeZombie1, {
 		var f = e.id;
 		(a = e.JudgeLR(e, c, d, b, g) || e.JudgeSR(e, c, d, b, g))
 			? !e.isAttacking
-				? ((e.isAttacking = 1),
-					(e.EleBody.src = e.PicArr[9]),
-					oSym.addTask(
-						50,
-						(i, h) => {
-							$Z[i] && h.beAttacked && ((h.EleBody.src = h.PicArr[h.AttackGif]), (h.Altitude = 1), h.NormalAttack(a[0], a[1]));
-						},
-						[f, e]
-					))
+				? (
+						(e.isAttacking = 1),
+						(e.EleBody.src = e.PicArr[9]),
+						oSym.addTask(
+							50,
+							(i, h) => {
+								$Z[i] && h.beAttacked && ((h.EleBody.src = h.PicArr[h.AttackGif]), (h.Altitude = 1), h.NormalAttack(a[0], a[1]));
+							},
+							[f, e]
+						)
+					)
 				: e.NormalAttack(a[0], a[1])
 			: e.isAttacking &&
-				((e.EleBody.src = e.PicArr[10]),
-				(e.Altitude = 0),
-				oSym.addTask(
-					70,
-					(i, h) => {
-						$Z[i] && h.beAttacked && ((h.isAttacking = 0), (h.EleBody.src = h.PicArr[h.NormalGif]));
-					},
-					[f, e]
-				));
+				(
+					(e.EleBody.src = e.PicArr[10]),
+					(e.Altitude = 0),
+					oSym.addTask(
+						70,
+						(i, h) => {
+							$Z[i] && h.beAttacked && ((h.isAttacking = 0), (h.EleBody.src = h.PicArr[h.NormalGif]));
+						},
+						[f, e]
+					)
+				);
 	},
 	NormalAttack(b, a) {
 		oSym.addTask(
@@ -4246,30 +4392,36 @@ var oSnorkelZombie = InheritO(oDuckyTubeZombie1, {
 		var a;
 		b && b.beAttacked && b.AttackedLX < 900 && b.Altitude < 2
 			? !c.isAttacking
-				? ((c.isAttacking = 1),
-					(c.EleBody.src = c.PicArr[9]),
-					(a = b.id),
-					!b.isAttacking && b.AttackZombie2(b, a, d),
-					oSym.addTask(
-						50,
-						(g, h, f, e) => {
-							$Z[h] &&
-								g.beAttacked &&
-								($Z[e] && f.beAttacked ? ((g.EleBody.src = g.PicArr[g.AttackGif]), (g.Altitude = 1), g.AttackZombie(h, e)) : g.JudgeAttackH());
-						},
-						[c, d, b, a]
-					))
+				? (
+						(c.isAttacking = 1),
+						(c.EleBody.src = c.PicArr[9]),
+						(a = b.id),
+						!b.isAttacking && b.AttackZombie2(b, a, d),
+						oSym.addTask(
+							50,
+							(g, h, f, e) => {
+								$Z[h] &&
+									g.beAttacked &&
+									($Z[e] && f.beAttacked
+										? ((g.EleBody.src = g.PicArr[g.AttackGif]), (g.Altitude = 1), g.AttackZombie(h, e))
+										: g.JudgeAttackH());
+							},
+							[c, d, b, a]
+						)
+					)
 				: c.AttackZombie(d, a)
 			: c.isAttacking &&
-				((c.EleBody.src = c.PicArr[10]),
-				(c.Altitude = 0),
-				oSym.addTask(
-					70,
-					(f, e) => {
-						$Z[f] && e.beAttacked && ((e.isAttacking = 0), (e.EleBody.src = e.PicArr[e.NormalGif]));
-					},
-					[d, c]
-				));
+				(
+					(c.EleBody.src = c.PicArr[10]),
+					(c.Altitude = 0),
+					oSym.addTask(
+						70,
+						(f, e) => {
+							$Z[f] && e.beAttacked && ((e.isAttacking = 0), (e.EleBody.src = e.PicArr[e.NormalGif]));
+						},
+						[d, c]
+					)
+				);
 	},
 	AttackZombie2(c, b, a) {
 		c.isAttacking = 1;
@@ -4280,38 +4432,44 @@ var oSnorkelZombie = InheritO(oDuckyTubeZombie1, {
 				$Z[e] &&
 					g.beAttacked &&
 					((f = $Z[d]) && f.beAttacked
-						? ((g.EleBody.src = g.PicArr[g.AttackGif]),
-							(g.Altitude = 1),
-							oSym.addTask(
-								10,
-								function (k, i, j, h) {
-									$Z[i] &&
-										k.beAttacked &&
-										!k.FreeFreezeTime &&
-										!k.FreeSetbodyTime &&
-										($Z[h] && j.beAttacked
-											? (j.getHit0(j, 10, 0), oSym.addTask(10, arguments.callee, [k, i, j, h]))
-											: ((k.EleBody.src = k.PicArr[10] + Math.random()),
-												(k.Altitude = 0),
-												oSym.addTask(
-													70,
-													(l, m) => {
-														$Z[l] && m.beAttacked && ((m.isAttacking = 0), (m.EleBody.src = m.PicArr[m.NormalGif]));
-													},
-													[i, k]
-												)));
-								},
-								[g, e, f, d]
-							))
-						: ((g.EleBody.src = g.PicArr[10]),
-							(g.Altitude = 0),
-							oSym.addTask(
-								70,
-								(h, i) => {
-									$Z[h] && i.beAttacked && ((i.isAttacking = 0), (i.EleBody.src = i.PicArr[i.NormalGif]));
-								},
-								[e, g]
-							)));
+						? (
+								(g.EleBody.src = g.PicArr[g.AttackGif]),
+								(g.Altitude = 1),
+								oSym.addTask(
+									10,
+									function (k, i, j, h) {
+										$Z[i] &&
+											k.beAttacked &&
+											!k.FreeFreezeTime &&
+											!k.FreeSetbodyTime &&
+											($Z[h] && j.beAttacked
+												? (j.getHit0(j, 10, 0), oSym.addTask(10, arguments.callee, [k, i, j, h]))
+												: (
+														(k.EleBody.src = k.PicArr[10] + Math.random()),
+														(k.Altitude = 0),
+														oSym.addTask(
+															70,
+															(l, m) => {
+																$Z[l] && m.beAttacked && ((m.isAttacking = 0), (m.EleBody.src = m.PicArr[m.NormalGif]));
+															},
+															[i, k]
+														)
+													));
+									},
+									[g, e, f, d]
+								)
+							)
+						: (
+								(g.EleBody.src = g.PicArr[10]),
+								(g.Altitude = 0),
+								oSym.addTask(
+									70,
+									(h, i) => {
+										$Z[h] && i.beAttacked && ((i.isAttacking = 0), (i.EleBody.src = i.PicArr[i.NormalGif]));
+									},
+									[e, g]
+								)
+							));
 			},
 			[c, b, a]
 		);
@@ -4672,15 +4830,23 @@ var oZomboni = (function () {
 			h.EleShadow = c.firstChild;
 			h.EleBody = c.childNodes[1];
 			!b[d]
-				? ((f = NewEle("dIceCar" + d, "div", "position:absolute;z-index:1;left:145px;top:" + (GetY(d) - 65) + "px;width:800px;height:72px", 0, EDPZ)),
-					NewImg(
-						"",
-						"images/interface/blank.png",
-						"position:absolute;clip:rect(0,auto,auto,800px);width:800px;height:72px;left:5px;background:url(images/Zombies/Zomboni/ice.png) repeat-x",
-						f
-					),
-					NewImg("", "images/Zombies/Zomboni/ice_cap.png", "position:absolute;display:none;left:0", f),
-					(b[d] = [1, 11, h.AttackedLX]))
+				? (
+						(f = NewEle(
+							"dIceCar" + d,
+							"div",
+							"position:absolute;z-index:1;left:145px;top:" + (GetY(d) - 65) + "px;width:800px;height:72px",
+							0,
+							EDPZ
+						)),
+						NewImg(
+							"",
+							"images/interface/blank.png",
+							"position:absolute;clip:rect(0,auto,auto,800px);width:800px;height:72px;left:5px;background:url(images/Zombies/Zomboni/ice.png) repeat-x",
+							f
+						),
+						NewImg("", "images/Zombies/Zomboni/ice_cap.png", "position:absolute;display:none;left:0", f),
+						(b[d] = [1, 11, h.AttackedLX])
+					)
 				: ++b[d][0];
 			g
 				? oSym.addTask(
@@ -4707,18 +4873,22 @@ var oZomboni = (function () {
 			e.JudgeAttack();
 			(r = e.AttackedRX -= b = e.Speed) < -50
 				? (q.splice(k, 1), e.DisappearDie(), (m = 0))
-				: (r < 100 &&
-						!e.PointZombie &&
-						((e.PointZombie = 1),
-						!oS.CardKind && (StopMusic(), PlaySound2("losemusic", false)),
-						e.ChangeR({
-							R: j,
-							ar: [oS.R - 1],
-							CustomTop: 400 - e.height + e.GetDY(),
-						})),
-					(e.ZX = e.AttackedLX -= b),
-					(e.Ele.style.left = Math.floor((e.X -= b)) + "px"),
-					(m = 1));
+				: (
+						r < 100 &&
+							!e.PointZombie &&
+							(
+								(e.PointZombie = 1),
+								!oS.CardKind && (StopMusic(), PlaySound2("losemusic", false)),
+								e.ChangeR({
+									R: j,
+									ar: [oS.R - 1],
+									CustomTop: 400 - e.height + e.GetDY(),
+								})
+							),
+						(e.ZX = e.AttackedLX -= b),
+						(e.Ele.style.left = Math.floor((e.X -= b)) + "px"),
+						(m = 1)
+					);
 			d = e.X;
 			h = d + 250;
 			f = d + 100;
@@ -4957,15 +5127,23 @@ var oCZomboni = (function () {
 			h.EleShadow = c.firstChild;
 			h.EleBody = c.childNodes[1];
 			!b[d]
-				? ((f = NewEle("dIceCar" + d, "div", "position:absolute;z-index:1;left:145px;top:" + (GetY(d) - 65) + "px;width:800px;height:72px", 0, EDPZ)),
-					NewImg(
-						"",
-						"images/interface/blank.png",
-						"position:absolute;clip:rect(0,auto,auto,800px);width:800px;height:72px;left:5px;background:url(images/Zombies/wall/Zomboni/ice.png) repeat-x",
-						f
-					),
-					NewImg("", "images/Zombies/wall/Zomboni/ice_cap.png", "position:absolute;display:none;left:0", f),
-					(b[d] = [1, 11, h.AttackedLX]))
+				? (
+						(f = NewEle(
+							"dIceCar" + d,
+							"div",
+							"position:absolute;z-index:1;left:145px;top:" + (GetY(d) - 65) + "px;width:800px;height:72px",
+							0,
+							EDPZ
+						)),
+						NewImg(
+							"",
+							"images/interface/blank.png",
+							"position:absolute;clip:rect(0,auto,auto,800px);width:800px;height:72px;left:5px;background:url(images/Zombies/wall/Zomboni/ice.png) repeat-x",
+							f
+						),
+						NewImg("", "images/Zombies/wall/Zomboni/ice_cap.png", "position:absolute;display:none;left:0", f),
+						(b[d] = [1, 11, h.AttackedLX])
+					)
 				: ++b[d][0];
 			g
 				? oSym.addTask(
@@ -4992,18 +5170,22 @@ var oCZomboni = (function () {
 			e.JudgeAttack();
 			(r = e.AttackedRX -= b = e.Speed) < -50
 				? (q.splice(k, 1), e.DisappearDie(), (m = 0))
-				: (r < 100 &&
-						!e.PointZombie &&
-						((e.PointZombie = 1),
-						!oS.CardKind && (StopMusic(), PlaySound2("losemusic", false)),
-						e.ChangeR({
-							R: j,
-							ar: [oS.R - 1],
-							CustomTop: 400 - e.height + e.GetDY(),
-						})),
-					(e.ZX = e.AttackedLX -= b),
-					(e.Ele.style.left = Math.floor((e.X -= b)) + "px"),
-					(m = 1));
+				: (
+						r < 100 &&
+							!e.PointZombie &&
+							(
+								(e.PointZombie = 1),
+								!oS.CardKind && (StopMusic(), PlaySound2("losemusic", false)),
+								e.ChangeR({
+									R: j,
+									ar: [oS.R - 1],
+									CustomTop: 400 - e.height + e.GetDY(),
+								})
+							),
+						(e.ZX = e.AttackedLX -= b),
+						(e.Ele.style.left = Math.floor((e.X -= b)) + "px"),
+						(m = 1)
+					);
 			d = e.X;
 			h = d + 250;
 			f = d + 100;
@@ -5227,30 +5409,34 @@ var oDolphinRiderZombie = InheritO(oAquaticZombie, {
 	},
 	Jump(a) {
 		a.beAttacked &&
-			(PlaySound2("zombie_entering_water"),
-			(a.Altitude = 2),
-			SetHidden(a.EleShadow),
-			(a.EleBody.src = a.PicArr[8]),
-			oSym.addTask(
-				240,
-				(d, b) => {
-					var c;
-					$Z[d] &&
-						b.beAttacked &&
-						((b.WalkStatus = 1),
-						(b.Altitude = 1),
-						(b.OSpeed = b.Speed = 10.8),
-						SetStyle(b.Ele, { left: (c = b.X -= 140) + "px" }),
-						(b.AttackedLX = c + (b.beAttackedPointL = 185)),
-						(b.AttackedRX = c + (b.beAttackedPointR = 265)),
-						(b.EleBody.src = b.PicArr[(b.NormalGif = b.WalkGif1)]),
-						(b.ChkActs = b.ChkActsL2));
-				},
-				[a.id, a]
-			),
-			(a.ChkActs = function () {
-				return 1;
-			}));
+			(
+				PlaySound2("zombie_entering_water"),
+				(a.Altitude = 2),
+				SetHidden(a.EleShadow),
+				(a.EleBody.src = a.PicArr[8]),
+				oSym.addTask(
+					240,
+					(d, b) => {
+						var c;
+						$Z[d] &&
+							b.beAttacked &&
+							(
+								(b.WalkStatus = 1),
+								(b.Altitude = 1),
+								(b.OSpeed = b.Speed = 10.8),
+								SetStyle(b.Ele, { left: (c = b.X -= 140) + "px" }),
+								(b.AttackedLX = c + (b.beAttackedPointL = 185)),
+								(b.AttackedRX = c + (b.beAttackedPointR = 265)),
+								(b.EleBody.src = b.PicArr[(b.NormalGif = b.WalkGif1)]),
+								(b.ChkActs = b.ChkActsL2)
+							);
+					},
+					[a.id, a]
+				),
+				(a.ChkActs = function () {
+					return 1;
+				})
+			);
 	},
 	ChkActsL1(d, c, e, b) {
 		if (d.JumpTime <= 0) {
@@ -5347,23 +5533,27 @@ var oDolphinRiderZombie = InheritO(oAquaticZombie, {
 				};
 				h &&
 					((k = $P[j]) && k.Stature > 0
-						? ((h.AttackedRX = (h.X = (h.AttackedLX = h.ZX = r = k.AttackedRX) - (h.beAttackedPointL = 45)) + (h.beAttackedPointR = 100)),
-							SetStyle(i, { left: h.X + "px" }),
-							(h.EleShadow.style.left = "45px"),
-							n())
-						: ((h.ZX = h.AttackedLX = (h.X = (h.AttackedRX = g) - (h.beAttackedPointR = 100)) + (h.beAttackedPointL = 45)),
-							SetStyle(i, { left: h.X + "px" }),
-							(h.EleShadow.style.left = "45px"),
-							(q.src = h.PicArr[13]),
-							oSym.addTask(
-								170,
-								(t, w) => {
-									var v = $Z[t];
-									var u;
-									v && n();
-								},
-								[m, q]
-							)));
+						? (
+								(h.AttackedRX = (h.X = (h.AttackedLX = h.ZX = r = k.AttackedRX) - (h.beAttackedPointL = 45)) + (h.beAttackedPointR = 100)),
+								SetStyle(i, { left: h.X + "px" }),
+								(h.EleShadow.style.left = "45px"),
+								n()
+							)
+						: (
+								(h.ZX = h.AttackedLX = (h.X = (h.AttackedRX = g) - (h.beAttackedPointR = 100)) + (h.beAttackedPointL = 45)),
+								SetStyle(i, { left: h.X + "px" }),
+								(h.EleShadow.style.left = "45px"),
+								(q.src = h.PicArr[13]),
+								oSym.addTask(
+									170,
+									(t, w) => {
+										var v = $Z[t];
+										var u;
+										v && n();
+									},
+									[m, q]
+								)
+							));
 			},
 			[d, b, a, c, e]
 		);
@@ -5559,58 +5749,62 @@ var oJackinTheBoxZombie = InheritO(OrnNoneZombies, {
 			50,
 			(c) => {
 				$Z[c] &&
-					((a.Status = 0),
-					!--oGd.$JackinTheBox && StopSound2("jackinthebox"),
-					PlaySound2("jackinthebox"),
-					oSym.addTask(
-						90,
-						(f) => {
-							var e = $Z[f];
-							var d;
-							e &&
-								((d = NewImg("", "", "width:306px;height:300px;left:" + (e.X - 16) + "px;top:" + (e.pixelTop - 90) + "px;z-index:20")),
-								PlaySound2("explosion"),
-								(d.src = e.PicArr[8]),
-								EDPZ.appendChild(d),
-								oSym.addTask(70, ClearChild, [d]),
-								e.PZ
-									? (function (k, g) {
-											var q = Math.max(1, k - 1);
-											var o = Math.min(oS.R, k + 1);
-											var n = Math.max(1, g - 1);
-											var h = Math.min(oS.C, g + 1);
-											var r = oGd.$;
-											var l;
-											var j = "";
-											var m;
-											do {
-												g = n;
-												do {
-													j = q + "_" + g + "_";
-													for (l = 0; l < 4; l++) {
-														(m = r[j + l]) && m.BoomDie();
-													}
-												} while (g++ < h);
-											} while (q++ < o);
-										})(e.R, GetC(e.ZX))
-									: (function (j, l) {
-											var m = j - 120;
-											var o = j + 120;
-											var h = Math.min(1, l - 1);
-											var g = Math.max(oS.R, l + 1);
-											var n;
-											var k;
-											do {
-												k = (n = oZ.getArZ(m, o, h)).length;
-												while (k--) {
-													n[k].ExplosionDie();
-												}
-											} while (h++ < g);
-										})(e.ZX, e.R),
-								e.DisappearDie());
-						},
-						[c]
-					));
+					(
+						(a.Status = 0),
+						!--oGd.$JackinTheBox && StopSound2("jackinthebox"),
+						PlaySound2("jackinthebox"),
+						oSym.addTask(
+							90,
+							(f) => {
+								var e = $Z[f];
+								var d;
+								e &&
+									(
+										(d = NewImg("", "", "width:306px;height:300px;left:" + (e.X - 16) + "px;top:" + (e.pixelTop - 90) + "px;z-index:20")),
+										PlaySound2("explosion"),
+										(d.src = e.PicArr[8]),
+										EDPZ.appendChild(d),
+										oSym.addTask(70, ClearChild, [d]),
+										e.PZ
+											? (function (k, g) {
+													var q = Math.max(1, k - 1);
+													var o = Math.min(oS.R, k + 1);
+													var n = Math.max(1, g - 1);
+													var h = Math.min(oS.C, g + 1);
+													var r = oGd.$;
+													var l;
+													var j = "";
+													var m;
+													do {
+														g = n;
+														do {
+															j = q + "_" + g + "_";
+															for (l = 0; l < 4; l++) {
+																(m = r[j + l]) && m.BoomDie();
+															}
+														} while (g++ < h);
+													} while (q++ < o);
+												})(e.R, GetC(e.ZX))
+											: (function (j, l) {
+													var m = j - 120;
+													var o = j + 120;
+													var h = Math.min(1, l - 1);
+													var g = Math.max(oS.R, l + 1);
+													var n;
+													var k;
+													do {
+														k = (n = oZ.getArZ(m, o, h)).length;
+														while (k--) {
+															n[k].ExplosionDie();
+														}
+													} while (h++ < g);
+												})(e.ZX, e.R),
+										e.DisappearDie()
+									);
+							},
+							[c]
+						)
+					);
 			},
 			[b]
 		);
@@ -5766,58 +5960,62 @@ var oIJackinTheBoxZombie = InheritO(OrnNoneZombies, {
 			50,
 			(c) => {
 				$Z[c] &&
-					((a.Status = 0),
-					!--oGd.$JackinTheBox && StopSound2("jackinthebox"),
-					PlaySound2("jackinthebox"),
-					oSym.addTask(
-						90,
-						(f) => {
-							var e = $Z[f];
-							var d;
-							e &&
-								((d = NewImg("", "", "width:306px;height:300px;left:" + (e.X - 16) + "px;top:" + (e.pixelTop - 90) + "px;z-index:20")),
-								PlaySound2("explosion"),
-								(d.src = e.PicArr[8]),
-								EDPZ.appendChild(d),
-								oSym.addTask(70, ClearChild, [d]),
-								e.PZ
-									? (function (k, g) {
-											var q = Math.max(1, k - 1);
-											var o = Math.min(oS.R, k + 1);
-											var n = Math.max(1, g - 1);
-											var h = Math.min(oS.C, g + 1);
-											var r = oGd.$;
-											var l;
-											var j = "";
-											var m;
-											do {
-												g = n;
-												do {
-													j = q + "_" + g + "_";
-													for (l = 0; l < 4; l++) {
-														(m = r[j + l]) && m.BoomDie();
-													}
-												} while (g++ < h);
-											} while (q++ < o);
-										})(e.R, GetC(e.ZX))
-									: (function (j, l) {
-											var m = j - 120;
-											var o = j + 120;
-											var h = Math.min(1, l - 1);
-											var g = Math.max(oS.R, l + 1);
-											var n;
-											var k;
-											do {
-												k = (n = oZ.getArZ(m, o, h)).length;
-												while (k--) {
-													n[k].ExplosionDie();
-												}
-											} while (h++ < g);
-										})(e.ZX, e.R),
-								e.DisappearDie());
-						},
-						[c]
-					));
+					(
+						(a.Status = 0),
+						!--oGd.$JackinTheBox && StopSound2("jackinthebox"),
+						PlaySound2("jackinthebox"),
+						oSym.addTask(
+							90,
+							(f) => {
+								var e = $Z[f];
+								var d;
+								e &&
+									(
+										(d = NewImg("", "", "width:306px;height:300px;left:" + (e.X - 16) + "px;top:" + (e.pixelTop - 90) + "px;z-index:20")),
+										PlaySound2("explosion"),
+										(d.src = e.PicArr[8]),
+										EDPZ.appendChild(d),
+										oSym.addTask(70, ClearChild, [d]),
+										e.PZ
+											? (function (k, g) {
+													var q = Math.max(1, k - 1);
+													var o = Math.min(oS.R, k + 1);
+													var n = Math.max(1, g - 1);
+													var h = Math.min(oS.C, g + 1);
+													var r = oGd.$;
+													var l;
+													var j = "";
+													var m;
+													do {
+														g = n;
+														do {
+															j = q + "_" + g + "_";
+															for (l = 0; l < 4; l++) {
+																(m = r[j + l]) && m.BoomDie();
+															}
+														} while (g++ < h);
+													} while (q++ < o);
+												})(e.R, GetC(e.ZX))
+											: (function (j, l) {
+													var m = j - 120;
+													var o = j + 120;
+													var h = Math.min(1, l - 1);
+													var g = Math.max(oS.R, l + 1);
+													var n;
+													var k;
+													do {
+														k = (n = oZ.getArZ(m, o, h)).length;
+														while (k--) {
+															n[k].ExplosionDie();
+														}
+													} while (h++ < g);
+												})(e.ZX, e.R),
+										e.DisappearDie()
+									);
+							},
+							[c]
+						)
+					);
 			},
 			[b]
 		);
@@ -5955,18 +6153,22 @@ var oCJackinTheBoxZombie = InheritO(oJackinTheBoxZombie, {
 		!(f.FreeFreezeTime || f.FreeSetbodyTime)
 			? (a = f.AttackedRX -= b = f.Speed) < -50
 				? (g.splice(c, 1), f.DisappearDie(), (e = 0))
-				: (a < 100 &&
-						!f.PointZombie &&
-						((f.PointZombie = 1),
-						!oS.CardKind && (StopMusic(), PlaySound2("losemusic", false)),
-						f.ChangeR({
-							R: d,
-							ar: [oS.R - 1],
-							CustomTop: 400 - f.height + f.GetDY(),
-						})),
-					(f.ZX = f.AttackedLX -= b),
-					(f.Ele.style.left = Math.floor((f.X -= b)) + "px"),
-					(e = 1))
+				: (
+						a < 100 &&
+							!f.PointZombie &&
+							(
+								(f.PointZombie = 1),
+								!oS.CardKind && (StopMusic(), PlaySound2("losemusic", false)),
+								f.ChangeR({
+									R: d,
+									ar: [oS.R - 1],
+									CustomTop: 400 - f.height + f.GetDY(),
+								})
+							),
+						(f.ZX = f.AttackedLX -= b),
+						(f.Ele.style.left = Math.floor((f.X -= b)) + "px"),
+						(e = 1)
+					)
 			: (e = 1);
 		return e;
 	},
@@ -6140,18 +6342,22 @@ var oCJackinTheBoxZombie = InheritO(oJackinTheBoxZombie, {
 			!(f.FreeFreezeTime || f.FreeSetbodyTime)
 				? (a = f.AttackedRX -= b = f.Speed) < -50
 					? (g.splice(c, 1), f.DisappearDie(), (e = 0))
-					: (a < 100 &&
-							!f.PointZombie &&
-							((f.PointZombie = 1),
-							!oS.CardKind && (StopMusic(), PlaySound2("losemusic", false)),
-							f.ChangeR({
-								R: d,
-								ar: [oS.R - 1],
-								CustomTop: 400 - f.height + f.GetDY(),
-							})),
-						(f.ZX = f.AttackedLX -= b),
-						(f.Ele.style.left = Math.floor((f.X -= b)) + "px"),
-						(e = 1))
+					: (
+							a < 100 &&
+								!f.PointZombie &&
+								(
+									(f.PointZombie = 1),
+									!oS.CardKind && (StopMusic(), PlaySound2("losemusic", false)),
+									f.ChangeR({
+										R: d,
+										ar: [oS.R - 1],
+										CustomTop: 400 - f.height + f.GetDY(),
+									})
+								),
+							(f.ZX = f.AttackedLX -= b),
+							(f.Ele.style.left = Math.floor((f.X -= b)) + "px"),
+							(e = 1)
+						)
 				: (e = 1);
 			return e;
 		},
@@ -6336,18 +6542,22 @@ var oCJackinTheBoxZombie = InheritO(oJackinTheBoxZombie, {
 		!(f.FreeFreezeTime || f.FreeSetbodyTime)
 			? (a = f.AttackedRX -= b = f.Speed) < -50
 				? (g.splice(c, 1), f.DisappearDie(), (e = 0))
-				: (a < 100 &&
-						!f.PointZombie &&
-						((f.PointZombie = 1),
-						!oS.CardKind && (StopMusic(), PlaySound2("losemusic", false)),
-						f.ChangeR({
-							R: d,
-							ar: [oS.R - 1],
-							CustomTop: 400 - f.height + f.GetDY(),
-						})),
-					(f.ZX = f.AttackedLX -= b),
-					(f.Ele.style.left = Math.floor((f.X -= b)) + "px"),
-					(e = 1))
+				: (
+						a < 100 &&
+							!f.PointZombie &&
+							(
+								(f.PointZombie = 1),
+								!oS.CardKind && (StopMusic(), PlaySound2("losemusic", false)),
+								f.ChangeR({
+									R: d,
+									ar: [oS.R - 1],
+									CustomTop: 400 - f.height + f.GetDY(),
+								})
+							),
+						(f.ZX = f.AttackedLX -= b),
+						(f.Ele.style.left = Math.floor((f.X -= b)) + "px"),
+						(e = 1)
+					)
 			: (e = 1);
 		return e;
 	},
@@ -6665,42 +6875,48 @@ oCBucketheadZombie = InheritO(
 				var r;
 				h &&
 					((k = $P[j]) && k.Stature > 0
-						? ((h.AttackedRX = (h.X = (h.AttackedLX = h.ZX = q = k.AttackedRX) - h.beAttackedPointL) + h.beAttackedPointR),
-							SetStyle(i, { left: h.X + "px" }),
-							(n.src = "images/Zombies/wall/thugZombie/PoleVaultingZombieWalk.gif"),
-							SetVisible(l),
-							(h.isAttacking = 0),
-							(h.Altitude = 1),
-							(h.OSpeed = h.Speed = 1.6),
-							(h.NormalGif = 9),
-							(h.LostHeadGif = 10),
-							(h.NormalAttack = (r = CZombies.prototype).NormalAttack),
-							(h.getCrushed = r.getCrushed),
-							(h.getFreeze = r.getFreeze),
-							(h.getRaven = r.getRaven))
-						: ((h.ZX = h.AttackedLX = (h.X = (h.AttackedRX = g) - h.beAttackedPointR) + h.beAttackedPointL),
-							SetStyle(i, { left: h.X + "px" }),
-							(n.src = "images/Zombies/wall/thugZombie/PoleVaultingZombieJump2.gif" + $Random + Math.random()),
-							SetVisible(l),
-							oSym.addTask(
-								80,
-								(s, v) => {
-									var u = $Z[s];
-									var t;
-									u &&
-										((v.src = "images/Zombies/wall/thugZombie/PoleVaultingZombieWalk.gif"),
-										(u.isAttacking = 0),
-										(u.Altitude = 1),
-										(u.OSpeed = u.Speed = 1.2),
-										(u.NormalGif = 9),
-										(u.LostHeadGif = 10),
-										(u.NormalAttack = (t = CZombies.prototype).NormalAttack),
-										(u.getCrushed = t.getCrushed),
-										(u.getFreeze = t.getFreeze),
-										(u.getRaven = t.getRaven));
-								},
-								[m, n]
-							)));
+						? (
+								(h.AttackedRX = (h.X = (h.AttackedLX = h.ZX = q = k.AttackedRX) - h.beAttackedPointL) + h.beAttackedPointR),
+								SetStyle(i, { left: h.X + "px" }),
+								(n.src = "images/Zombies/wall/thugZombie/PoleVaultingZombieWalk.gif"),
+								SetVisible(l),
+								(h.isAttacking = 0),
+								(h.Altitude = 1),
+								(h.OSpeed = h.Speed = 1.6),
+								(h.NormalGif = 9),
+								(h.LostHeadGif = 10),
+								(h.NormalAttack = (r = CZombies.prototype).NormalAttack),
+								(h.getCrushed = r.getCrushed),
+								(h.getFreeze = r.getFreeze),
+								(h.getRaven = r.getRaven)
+							)
+						: (
+								(h.ZX = h.AttackedLX = (h.X = (h.AttackedRX = g) - h.beAttackedPointR) + h.beAttackedPointL),
+								SetStyle(i, { left: h.X + "px" }),
+								(n.src = "images/Zombies/wall/thugZombie/PoleVaultingZombieJump2.gif" + $Random + Math.random()),
+								SetVisible(l),
+								oSym.addTask(
+									80,
+									(s, v) => {
+										var u = $Z[s];
+										var t;
+										u &&
+											(
+												(v.src = "images/Zombies/wall/thugZombie/PoleVaultingZombieWalk.gif"),
+												(u.isAttacking = 0),
+												(u.Altitude = 1),
+												(u.OSpeed = u.Speed = 1.2),
+												(u.NormalGif = 9),
+												(u.LostHeadGif = 10),
+												(u.NormalAttack = (t = CZombies.prototype).NormalAttack),
+												(u.getCrushed = t.getCrushed),
+												(u.getFreeze = t.getFreeze),
+												(u.getRaven = t.getRaven)
+											);
+									},
+									[m, n]
+								)
+							));
 			},
 			[d, b, a, c, e]
 		);
@@ -6815,121 +7031,143 @@ oCBucketheadZombie = InheritO(
 				(h = a[c]) !== this && h.getFirePeaSputtering();
 			}
 			(f.HP -= b) < f.BreakPoint
-				? ((f.getFirePea = OrnNoneZombies.prototype.getFirePea),
-					f.GoingDie(f.PicArr[[f.LostHeadGif, f.LostHeadAttackGif][f.isAttacking]]),
-					(f.getHit = f.getHit0 = f.getHit1 = f.getHit2 = f.getHit3 = function () {}))
-				: (f.CheckOrnHP(f, f.id, f.OrnHP, b, f.PicArr, f.isAttacking, 0),
-					f.SetAlpha(f, f.EleBody, 50, 0.5),
-					oSym.addTask(
-						10,
-						(j, i) => {
-							(i = $Z[j]) && i.SetAlpha(i, i.EleBody, 100, 1);
-						},
-						[f.id]
-					));
+				? (
+						(f.getFirePea = OrnNoneZombies.prototype.getFirePea),
+						f.GoingDie(f.PicArr[[f.LostHeadGif, f.LostHeadAttackGif][f.isAttacking]]),
+						(f.getHit = f.getHit0 = f.getHit1 = f.getHit2 = f.getHit3 = function () {})
+					)
+				: (
+						f.CheckOrnHP(f, f.id, f.OrnHP, b, f.PicArr, f.isAttacking, 0),
+						f.SetAlpha(f, f.EleBody, 50, 0.5),
+						oSym.addTask(
+							10,
+							(j, i) => {
+								(i = $Z[j]) && i.SetAlpha(i, i.EleBody, 100, 1);
+							},
+							[f.id]
+						)
+					);
 		},
 		getHit0(c, a, b) {
 			b === c.WalkDirection
-				? (c.CheckOrnHP(c, c.id, c.OrnHP, a, c.PicArr, c.isAttacking, 1),
-					c.SetAlpha(c, c.EleBody, 50, 0.5),
-					oSym.addTask(
-						10,
-						(e, d) => {
-							(d = $Z[e]) && d.SetAlpha(d, d.EleBody, 100, 1);
-						},
-						[c.id]
-					))
+				? (
+						c.CheckOrnHP(c, c.id, c.OrnHP, a, c.PicArr, c.isAttacking, 1),
+						c.SetAlpha(c, c.EleBody, 50, 0.5),
+						oSym.addTask(
+							10,
+							(e, d) => {
+								(d = $Z[e]) && d.SetAlpha(d, d.EleBody, 100, 1);
+							},
+							[c.id]
+						)
+					)
 				: (c.HP -= a) < c.BreakPoint &&
-					(c.GoingDie(c.PicArr[[c.LostHeadGif, c.LostHeadAttackGif][c.isAttacking]]),
-					(c.getFirePea = OrnNoneZombies.prototype.getFirePea),
-					(c.getSnowPea = OrnNoneZombies.prototype.getSnowPea),
-					(c.getHit = c.getHit0 = c.getHit1 = c.getHit2 = c.getHit3 = function () {}));
+					(
+						c.GoingDie(c.PicArr[[c.LostHeadGif, c.LostHeadAttackGif][c.isAttacking]]),
+						(c.getFirePea = OrnNoneZombies.prototype.getFirePea),
+						(c.getSnowPea = OrnNoneZombies.prototype.getSnowPea),
+						(c.getHit = c.getHit0 = c.getHit1 = c.getHit2 = c.getHit3 = function () {})
+					);
 		},
 		getHit1(b, a) {
 			(b.HP -= a) < b.BreakPoint
-				? (b.GoingDie(b.PicArr[[b.LostHeadGif, b.LostHeadAttackGif][b.isAttacking]]),
-					(b.getFirePea = OrnNoneZombies.prototype.getFirePea),
-					(b.getSnowPea = OrnNoneZombies.prototype.getSnowPea),
-					(b.getHit = b.getHit0 = b.getHit1 = b.getHit2 = b.getHit3 = function () {}))
-				: (b.CheckOrnHP(b, b.id, b.OrnHP, a, b.PicArr, b.isAttacking, 0),
-					b.SetAlpha(b, b.EleBody, 50, 0.5),
-					oSym.addTask(
-						10,
-						(d, c) => {
-							(c = $Z[d]) && c.SetAlpha(c, c.EleBody, 100, 1);
-						},
-						[b.id]
-					));
+				? (
+						b.GoingDie(b.PicArr[[b.LostHeadGif, b.LostHeadAttackGif][b.isAttacking]]),
+						(b.getFirePea = OrnNoneZombies.prototype.getFirePea),
+						(b.getSnowPea = OrnNoneZombies.prototype.getSnowPea),
+						(b.getHit = b.getHit0 = b.getHit1 = b.getHit2 = b.getHit3 = function () {})
+					)
+				: (
+						b.CheckOrnHP(b, b.id, b.OrnHP, a, b.PicArr, b.isAttacking, 0),
+						b.SetAlpha(b, b.EleBody, 50, 0.5),
+						oSym.addTask(
+							10,
+							(d, c) => {
+								(c = $Z[d]) && c.SetAlpha(c, c.EleBody, 100, 1);
+							},
+							[b.id]
+						)
+					);
 		},
 		getHit2(b, a) {
 			(b.HP -= a) < b.BreakPoint
-				? (b.GoingDie(b.PicArr[[b.LostHeadGif, b.LostHeadAttackGif][b.isAttacking]]),
-					(b.getFirePea = OrnNoneZombies.prototype.getFirePea),
-					(b.getSnowPea = OrnNoneZombies.prototype.getSnowPea),
-					(b.getHit = b.getHit0 = b.getHit1 = b.getHit2 = b.getHit3 = function () {}))
-				: (b.SetAlpha(b, b.EleBody, 50, 0.5),
-					oSym.addTask(
-						10,
-						(d, c) => {
-							(c = $Z[d]) && c.SetAlpha(c, c.EleBody, 100, 1);
-						},
-						[b.id]
-					));
+				? (
+						b.GoingDie(b.PicArr[[b.LostHeadGif, b.LostHeadAttackGif][b.isAttacking]]),
+						(b.getFirePea = OrnNoneZombies.prototype.getFirePea),
+						(b.getSnowPea = OrnNoneZombies.prototype.getSnowPea),
+						(b.getHit = b.getHit0 = b.getHit1 = b.getHit2 = b.getHit3 = function () {})
+					)
+				: (
+						b.SetAlpha(b, b.EleBody, 50, 0.5),
+						oSym.addTask(
+							10,
+							(d, c) => {
+								(c = $Z[d]) && c.SetAlpha(c, c.EleBody, 100, 1);
+							},
+							[b.id]
+						)
+					);
 		},
 		getHit3(b, a) {
 			(b.HP -= a) < b.BreakPoint
-				? (b.GoingDie(b.PicArr[[b.LostHeadGif, b.LostHeadAttackGif][b.isAttacking]]),
-					(b.getFirePea = OrnNoneZombies.prototype.getFirePea),
-					(b.getSnowPea = OrnNoneZombies.prototype.getSnowPea),
-					(b.getHit = b.getHit0 = b.getHit1 = b.getHit2 = b.getHit3 = function () {}))
-				: (b.CheckOrnHP(b, b.id, b.OrnHP, a, b.PicArr, b.isAttacking, 0),
-					b.SetAlpha(b, b.EleBody, 50, 0.5),
-					oSym.addTask(
-						10,
-						(d, c) => {
-							(c = $Z[d]) && c.SetAlpha(c, c.EleBody, 100, 1);
-						},
-						[b.id]
-					));
+				? (
+						b.GoingDie(b.PicArr[[b.LostHeadGif, b.LostHeadAttackGif][b.isAttacking]]),
+						(b.getFirePea = OrnNoneZombies.prototype.getFirePea),
+						(b.getSnowPea = OrnNoneZombies.prototype.getSnowPea),
+						(b.getHit = b.getHit0 = b.getHit1 = b.getHit2 = b.getHit3 = function () {})
+					)
+				: (
+						b.CheckOrnHP(b, b.id, b.OrnHP, a, b.PicArr, b.isAttacking, 0),
+						b.SetAlpha(b, b.EleBody, 50, 0.5),
+						oSym.addTask(
+							10,
+							(d, c) => {
+								(c = $Z[d]) && c.SetAlpha(c, c.EleBody, 100, 1);
+							},
+							[b.id]
+						)
+					);
 		},
 		CheckOrnHP(g, h, d, c, f, b, a) {
 			var e = OrnNoneZombies.prototype;
 			(g.OrnHP = d -= c) < 1 &&
-				(a && (g.HP += d),
-				(g.ChkActs = function () {
-					return 1;
-				}),
-				(g.ChkActs1 = function () {
-					return 1;
-				}),
-				(g.EleBody.src = f[g.LostPaperGif] + $Random + Math.random()),
-				(g.Ornaments = 0),
-				(g.LostHeadGif = 8),
-				(g.LostHeadAttackGif = 9),
-				(g.getFirePea = e.getFirePea),
-				(g.getSnowPea = e.getSnowPea),
-				(g.getHit = g.getHit0 = g.getHit1 = g.getHit2 = g.getHit3 = e.getHit),
-				oSym.addTask(
-					150,
-					(m, l) => {
-						var k = $Z[m];
-						if (!k) {
-							return;
-						}
-						var j = CZombies.prototype;
-						var i = (k.OSpeed = k.LostPaperSpeed);
-						k.ChkActs = j.ChkActs;
-						k.ChkActs1 = j.ChkActs1;
-						k.Speed && (k.Speed = !k.FreeSlowTime ? i : 0.5 * i);
-						if (!k.beAttacked) {
-							return;
-						}
-						PlaySound2("newspaper_rarrgh2");
-						k.EleBody.src = l;
-						k.JudgeAttack();
-					},
-					[h, f[[(g.NormalGif = g.OrnLostNormalGif), (g.AttackGif = g.OrnLostAttackGif)][b]]]
-				));
+				(
+					a && (g.HP += d),
+					(g.ChkActs = function () {
+						return 1;
+					}),
+					(g.ChkActs1 = function () {
+						return 1;
+					}),
+					(g.EleBody.src = f[g.LostPaperGif] + $Random + Math.random()),
+					(g.Ornaments = 0),
+					(g.LostHeadGif = 8),
+					(g.LostHeadAttackGif = 9),
+					(g.getFirePea = e.getFirePea),
+					(g.getSnowPea = e.getSnowPea),
+					(g.getHit = g.getHit0 = g.getHit1 = g.getHit2 = g.getHit3 = e.getHit),
+					oSym.addTask(
+						150,
+						(m, l) => {
+							var k = $Z[m];
+							if (!k) {
+								return;
+							}
+							var j = CZombies.prototype;
+							var i = (k.OSpeed = k.LostPaperSpeed);
+							k.ChkActs = j.ChkActs;
+							k.ChkActs1 = j.ChkActs1;
+							k.Speed && (k.Speed = !k.FreeSlowTime ? i : 0.5 * i);
+							if (!k.beAttacked) {
+								return;
+							}
+							PlaySound2("newspaper_rarrgh2");
+							k.EleBody.src = l;
+							k.JudgeAttack();
+						},
+						[h, f[[(g.NormalGif = g.OrnLostNormalGif), (g.AttackGif = g.OrnLostAttackGif)][b]]]
+					)
+				);
 		},
 	})));
 ((oZZ = InheritO(OrnNoneZombies, {
@@ -7206,21 +7444,23 @@ oCBucketheadZombie = InheritO(
 				h.EleShadow = c.firstChild;
 				h.EleBody = c.childNodes[1];
 				!b[d]
-					? ((f = NewEle(
-							"dIceCar" + d,
-							"div",
-							"position:absolute;z-index:1;left:145px;top:" + (GetY(d) - 65) + "px;width:800px;height:205px",
-							0,
-							EDPZ
-						)),
-						NewImg(
-							"",
-							"images/interface/blank.png",
-							"position:absolute;clip:rect(0,auto,auto,800px);width:800px;height:205px;left:0px;background:url(images/Zombies/LGBOSS/ice.png) repeat-x",
-							f
-						),
-						NewImg("", "images/Zombies/LGBOSS/ice_cap.png", "position:absolute;display:none;left:0", f),
-						(b[d] = [1, 11, h.AttackedLX]))
+					? (
+							(f = NewEle(
+								"dIceCar" + d,
+								"div",
+								"position:absolute;z-index:1;left:145px;top:" + (GetY(d) - 65) + "px;width:800px;height:205px",
+								0,
+								EDPZ
+							)),
+							NewImg(
+								"",
+								"images/interface/blank.png",
+								"position:absolute;clip:rect(0,auto,auto,800px);width:800px;height:205px;left:0px;background:url(images/Zombies/LGBOSS/ice.png) repeat-x",
+								f
+							),
+							NewImg("", "images/Zombies/LGBOSS/ice_cap.png", "position:absolute;display:none;left:0", f),
+							(b[d] = [1, 11, h.AttackedLX])
+						)
 					: ++b[d][0];
 				g
 					? oSym.addTask(
@@ -7247,18 +7487,22 @@ oCBucketheadZombie = InheritO(
 				e.JudgeAttack();
 				(r = e.AttackedRX -= b = e.Speed) < -50
 					? (q.splice(k, 1), e.DisappearDie(), (m = 0))
-					: (r < 100 &&
-							!e.PointZombie &&
-							((e.PointZombie = 1),
-							!oS.CardKind && (StopMusic(), PlaySound2("losemusic", false)),
-							e.ChangeR({
-								R: j,
-								ar: [oS.R - 1],
-								CustomTop: 400 - e.height + e.GetDY(),
-							})),
-						(e.ZX = e.AttackedLX -= b),
-						(e.Ele.style.left = Math.floor((e.X -= b)) + "px"),
-						(m = 1));
+					: (
+							r < 100 &&
+								!e.PointZombie &&
+								(
+									(e.PointZombie = 1),
+									!oS.CardKind && (StopMusic(), PlaySound2("losemusic", false)),
+									e.ChangeR({
+										R: j,
+										ar: [oS.R - 1],
+										CustomTop: 400 - e.height + e.GetDY(),
+									})
+								),
+							(e.ZX = e.AttackedLX -= b),
+							(e.Ele.style.left = Math.floor((e.X -= b)) + "px"),
+							(m = 1)
+						);
 				d = e.X;
 				h = d + 250;
 				f = d + 100;
@@ -7477,23 +7721,29 @@ oCBucketheadZombie = InheritO(
 								var c;
 								var g;
 								!(h.FreeFreezeTime || h.FreeSetbodyTime)
-									? (h.beAttacked && !h.isAttacking && h.JudgeAttack(),
-										!h.isAttacking
-											? (c = h.AttackedRX -= d = h.Speed) < -50
-												? (j.splice(e, 1), h.DisappearDie(), (g = 0))
-												: (c < 100 &&
-														!h.PointZombie &&
-														((h.PointZombie = 1),
-														!oS.CardKind && (StopMusic(), PlaySound2("losemusic", false)),
-														h.ChangeR({
-															R: f,
-															ar: [oS.R - 1],
-															CustomTop: 400 - h.height + h.GetDY(),
-														})),
-													(h.ZX = h.AttackedLX -= d),
-													(h.Ele.style.left = Math.floor((h.X -= d)) + "px"),
-													(g = 1))
-											: (g = 1))
+									? (
+											h.beAttacked && !h.isAttacking && h.JudgeAttack(),
+											!h.isAttacking
+												? (c = h.AttackedRX -= d = h.Speed) < -50
+													? (j.splice(e, 1), h.DisappearDie(), (g = 0))
+													: (
+															c < 100 &&
+																!h.PointZombie &&
+																(
+																	(h.PointZombie = 1),
+																	!oS.CardKind && (StopMusic(), PlaySound2("losemusic", false)),
+																	h.ChangeR({
+																		R: f,
+																		ar: [oS.R - 1],
+																		CustomTop: 400 - h.height + h.GetDY(),
+																	})
+																),
+															(h.ZX = h.AttackedLX -= d),
+															(h.Ele.style.left = Math.floor((h.X -= d)) + "px"),
+															(g = 1)
+														)
+												: (g = 1)
+										)
 									: (g = 1);
 								return g;
 							},
@@ -7501,12 +7751,14 @@ oCBucketheadZombie = InheritO(
 								var c;
 								var f;
 								!(g.FreeFreezeTime || g.FreeSetbodyTime)
-									? (g.beAttacked && !g.isAttacking && g.JudgeAttack(),
-										!g.isAttacking
-											? (g.AttackedLX += c = g.Speed) > oS.W
-												? (h.splice(d, 1), g.DisappearDie(), (f = 0))
-												: ((g.ZX = g.AttackedRX += c), (g.Ele.style.left = Math.ceil((g.X += c)) + "px"), (f = 1))
-											: (f = 1))
+									? (
+											g.beAttacked && !g.isAttacking && g.JudgeAttack(),
+											!g.isAttacking
+												? (g.AttackedLX += c = g.Speed) > oS.W
+													? (h.splice(d, 1), g.DisappearDie(), (f = 0))
+													: ((g.ZX = g.AttackedRX += c), (g.Ele.style.left = Math.ceil((g.X += c)) + "px"), (f = 1))
+												: (f = 1)
+										)
 									: (f = 1);
 								return f;
 							},
@@ -7532,19 +7784,21 @@ oCBucketheadZombie = InheritO(
 								var c;
 								!g.length && (d.CanPass(q, i[q]) && (g[++m] = q), d.CanPass((q += 2), i[q]) && (g[++m] = q));
 								g.length
-									? ((l = !d.WalkDirection ? -5 : 5),
-										(d.ZX += l),
-										(d.AttackedLX += l),
-										(d.AttackedRX += l),
-										(d.X += l),
-										(q = g[Math.floor(Math.random() * g.length)]),
-										SetStyle(f, {
-											left: d.X + "px",
-											top: (d.pixelTop = j === undefined ? GetY(q) - d.height + d.GetDY() : j) + "px",
-											zIndex: (d.zIndex = 3 * q + 1),
-										}),
-										d.isAttacking && (n.src = d.PicArr[d.NormalGif]),
-										oZ.moveTo(k, h, q))
+									? (
+											(l = !d.WalkDirection ? -5 : 5),
+											(d.ZX += l),
+											(d.AttackedLX += l),
+											(d.AttackedRX += l),
+											(d.X += l),
+											(q = g[Math.floor(Math.random() * g.length)]),
+											SetStyle(f, {
+												left: d.X + "px",
+												top: (d.pixelTop = j === undefined ? GetY(q) - d.height + d.GetDY() : j) + "px",
+												zIndex: (d.zIndex = 3 * q + 1),
+											}),
+											d.isAttacking && (n.src = d.PicArr[d.NormalGif]),
+											oZ.moveTo(k, h, q)
+										)
 									: (n.src = d.PicArr[d.NormalGif]);
 								d.isAttacking = 0;
 							},
@@ -7701,19 +7955,21 @@ oCBucketheadZombie = InheritO(
 										var h = $Z[g];
 										h &&
 											h.FreeFreezeTime === f &&
-											((h.FreeFreezeTime = 0),
-											(h.Attack = 50),
-											!h.FreeSetbodyTime && ((h.Speed = 0.5 * h.OSpeed), h.isAttacking && h.JudgeAttack()),
-											oSym.addTask(
-												1500,
-												(j, i) => {
-													var k = $Z[j];
-													k &&
-														k.FreeSlowTime === i &&
-														((k.FreeSlowTime = 0), (k.Attack = 100), !k.FreeSetbodyTime && (k.Speed = k.OSpeed));
-												},
-												[g, (h.FreeSlowTime = oSym.Now + 1500)]
-											));
+											(
+												(h.FreeFreezeTime = 0),
+												(h.Attack = 50),
+												!h.FreeSetbodyTime && ((h.Speed = 0.5 * h.OSpeed), h.isAttacking && h.JudgeAttack()),
+												oSym.addTask(
+													1500,
+													(j, i) => {
+														var k = $Z[j];
+														k &&
+															k.FreeSlowTime === i &&
+															((k.FreeSlowTime = 0), (k.Attack = 100), !k.FreeSetbodyTime && (k.Speed = k.OSpeed));
+													},
+													[g, (h.FreeSlowTime = oSym.Now + 1500)]
+												)
+											);
 									},
 									[
 										c,
@@ -7828,10 +8084,12 @@ oCBucketheadZombie = InheritO(
 								var c;
 								d && d.beAttacked && d.AttackedLX < oS.W && d.Altitude === 1
 									? !e.isAttacking
-										? ((e.isAttacking = 1),
-											(e.EleBody.src = e.PicArr[e.AttackGif]),
-											e.AttackZombie(f, (c = d.id)),
-											!d.isAttacking && d.AttackZombie2(d, c, f))
+										? (
+												(e.isAttacking = 1),
+												(e.EleBody.src = e.PicArr[e.AttackGif]),
+												e.AttackZombie(f, (c = d.id)),
+												!d.isAttacking && d.AttackZombie2(d, c, f)
+											)
 										: e.AttackZombie(f, d.id, 1)
 									: e.isAttacking && ((e.isAttacking = 0), (e.EleBody.src = e.PicArr[e.NormalGif]));
 							},
@@ -7967,15 +8225,17 @@ oCBucketheadZombie = InheritO(
 							var b = oSym.Now + 1000;
 							e === 0 ? (f.PlaySlowballAudio(), (f.Speed = 0.5 * f.OSpeed), (f.Attack = 50)) : f.PlayNormalballAudio();
 							e < b &&
-								((f.FreeSlowTime = b),
-								oSym.addTask(
-									1000,
-									(h, d) => {
-										var i = $Z[h];
-										i && i.FreeSlowTime === d && ((i.FreeSlowTime = 0), (i.Attack = 100), i.Speed && (i.Speed = i.OSpeed));
-									},
-									[f.id, b]
-								));
+								(
+									(f.FreeSlowTime = b),
+									oSym.addTask(
+										1000,
+										(h, d) => {
+											var i = $Z[h];
+											i && i.FreeSlowTime === d && ((i.FreeSlowTime = 0), (i.Attack = 100), i.Speed && (i.Speed = i.OSpeed));
+										},
+										[f.id, b]
+									)
+								);
 							f.getHit0(f, c, g);
 						},
 					});
@@ -8057,17 +8317,19 @@ oCBucketheadZombie = InheritO(
 								var f = $Z[e];
 								f &&
 									f.FreeFreezeTime === d &&
-									((f.FreeFreezeTime = 0),
-									(f.Attack = 50),
-									!f.FreeSetbodyTime && f.isAttacking && f.JudgeAttack(),
-									oSym.addTask(
-										1500,
-										(h, g) => {
-											var i = $Z[h];
-											i && i.FreeSlowTime === g && ((i.FreeSlowTime = 0), (i.Attack = 100));
-										},
-										[e, (f.FreeSlowTime = oSym.Now + 1500)]
-									));
+									(
+										(f.FreeFreezeTime = 0),
+										(f.Attack = 50),
+										!f.FreeSetbodyTime && f.isAttacking && f.JudgeAttack(),
+										oSym.addTask(
+											1500,
+											(h, g) => {
+												var i = $Z[h];
+												i && i.FreeSlowTime === g && ((i.FreeSlowTime = 0), (i.Attack = 100));
+											},
+											[e, (f.FreeSlowTime = oSym.Now + 1500)]
+										)
+									);
 							},
 							[
 								a,
@@ -8143,24 +8405,30 @@ oCBucketheadZombie = InheritO(
 						var a;
 						var f;
 						!(g.FreeFreezeTime || g.FreeSetbodyTime)
-							? (g.beAttacked && !g.isAttacking && g.JudgeAttack(),
-								(e = g.id),
-								!g.isAttacking
-									? (a = g.AttackedRX -= b = g.Speed) < -50
-										? (h.splice(c, 1), g.DisappearDie(), (f = 0))
-										: (a < 100 &&
-												!g.PointZombie &&
-												((g.PointZombie = 1),
-												!oS.CardKind && (StopMusic(), PlaySound2("losemusic", false)),
-												g.ChangeR({
-													R: d,
-													ar: [oS.R - 1],
-													CustomTop: 400 - g.height + g.GetDY(),
-												})),
-											(g.ZX = g.AttackedLX -= b),
-											(g.Ele.style.left = Math.floor((g.X -= b)) + "px"),
-											(f = 1))
-									: (f = 1))
+							? (
+									g.beAttacked && !g.isAttacking && g.JudgeAttack(),
+									(e = g.id),
+									!g.isAttacking
+										? (a = g.AttackedRX -= b = g.Speed) < -50
+											? (h.splice(c, 1), g.DisappearDie(), (f = 0))
+											: (
+													a < 100 &&
+														!g.PointZombie &&
+														(
+															(g.PointZombie = 1),
+															!oS.CardKind && (StopMusic(), PlaySound2("losemusic", false)),
+															g.ChangeR({
+																R: d,
+																ar: [oS.R - 1],
+																CustomTop: 400 - g.height + g.GetDY(),
+															})
+														),
+													(g.ZX = g.AttackedLX -= b),
+													(g.Ele.style.left = Math.floor((g.X -= b)) + "px"),
+													(f = 1)
+												)
+										: (f = 1)
+								)
 							: (f = 1);
 						g.ChkSpeed(g);
 						return f;
@@ -8452,13 +8720,15 @@ oCBucketheadZombie = InheritO(
 						var c;
 						var d;
 						!(e.FreeFreezeTime || e.FreeSetbodyTime)
-							? (e.beAttacked && !e.isAttacking && e.JudgeAttack(),
-								(c = e.id),
-								!e.isAttacking
-									? (e.AttackedLX += 3.5) > oS.W
-										? (f.splice(a, 1), e.DisappearDie(), (d = 0))
-										: ((e.ZX = e.AttackedRX += 3.5), (e.Ele.style.left = Math.ceil((e.X += 3.5)) + "px"), (d = 1))
-									: (d = 1))
+							? (
+									e.beAttacked && !e.isAttacking && e.JudgeAttack(),
+									(c = e.id),
+									!e.isAttacking
+										? (e.AttackedLX += 3.5) > oS.W
+											? (f.splice(a, 1), e.DisappearDie(), (d = 0))
+											: ((e.ZX = e.AttackedRX += 3.5), (e.Ele.style.left = Math.ceil((e.X += 3.5)) + "px"), (d = 1))
+										: (d = 1)
+								)
 							: (d = 1);
 						return d;
 					},
@@ -8472,24 +8742,30 @@ oCBucketheadZombie = InheritO(
 						var a;
 						var f;
 						!(g.FreeFreezeTime || g.FreeSetbodyTime)
-							? (g.beAttacked && !g.isAttacking && g.JudgeAttack(),
-								(e = g.id),
-								!g.isAttacking
-									? (a = g.AttackedRX -= b = g.Speed) < -50
-										? (h.splice(c, 1), g.DisappearDie(), (f = 0))
-										: (a < 100 &&
-												!g.PointZombie &&
-												((g.PointZombie = 1),
-												!oS.CardKind && (StopMusic(), PlaySound2("losemusic", false)),
-												g.ChangeR({
-													R: d,
-													ar: [oS.R - 1],
-													CustomTop: 400 - g.height + g.GetDY(),
-												})),
-											(g.ZX = g.AttackedLX -= b),
-											(g.Ele.style.left = Math.floor((g.X -= b)) + "px"),
-											(f = 1))
-									: (f = 1))
+							? (
+									g.beAttacked && !g.isAttacking && g.JudgeAttack(),
+									(e = g.id),
+									!g.isAttacking
+										? (a = g.AttackedRX -= b = g.Speed) < -50
+											? (h.splice(c, 1), g.DisappearDie(), (f = 0))
+											: (
+													a < 100 &&
+														!g.PointZombie &&
+														(
+															(g.PointZombie = 1),
+															!oS.CardKind && (StopMusic(), PlaySound2("losemusic", false)),
+															g.ChangeR({
+																R: d,
+																ar: [oS.R - 1],
+																CustomTop: 400 - g.height + g.GetDY(),
+															})
+														),
+													(g.ZX = g.AttackedLX -= b),
+													(g.Ele.style.left = Math.floor((g.X -= b)) + "px"),
+													(f = 1)
+												)
+										: (f = 1)
+								)
 							: (f = 1);
 						g.ChkSpeed(g);
 						return f;
@@ -8643,30 +8919,38 @@ oCBucketheadZombie = InheritO(
 							(d, e) => {
 								$Z[d] &&
 									e.beAttacked &&
-									(e.addSpotlight(d, e, e.Ele),
-									oSym.addTask(
-										200,
-										function (g, f, i, h, k) {
-											var j = $Z[g];
-											j &&
-												(h > -736 ? (h -= 184) : (h = 0),
-												(f.style.left = h + "px"),
-												k > -736 ? (k -= 184) : (k = 0),
-												(i.style.left = k + "px"),
-												oSym.addTask(100, arguments.callee, [g, f, i, h, k]));
-										},
-										[d, e.spotlight, e.spotlight2, 0, 0]
-									),
-									oSym.addTask(
-										200,
-										(h, g) => {
-											var f;
-											$Z[g] &&
-												h.beAttacked &&
-												((f = h.EleBody), !h.isAttacking ? (f.src = h.PicArr[10]) : (h.isAttacking = 0), h.ChangeChkActsTo0(h, g, f));
-										},
-										[e, d]
-									));
+									(
+										e.addSpotlight(d, e, e.Ele),
+										oSym.addTask(
+											200,
+											function (g, f, i, h, k) {
+												var j = $Z[g];
+												j &&
+													(
+														h > -736 ? (h -= 184) : (h = 0),
+														(f.style.left = h + "px"),
+														k > -736 ? (k -= 184) : (k = 0),
+														(i.style.left = k + "px"),
+														oSym.addTask(100, arguments.callee, [g, f, i, h, k])
+													);
+											},
+											[d, e.spotlight, e.spotlight2, 0, 0]
+										),
+										oSym.addTask(
+											200,
+											(h, g) => {
+												var f;
+												$Z[g] &&
+													h.beAttacked &&
+													(
+														(f = h.EleBody),
+														!h.isAttacking ? (f.src = h.PicArr[10]) : (h.isAttacking = 0),
+														h.ChangeChkActsTo0(h, g, f)
+													);
+											},
+											[e, d]
+										)
+									);
 							},
 							[b, c]
 						);
@@ -8691,78 +8975,89 @@ oCBucketheadZombie = InheritO(
 								var g = $Z[f];
 								g &&
 									g.beAttacked &&
-									((e.src = "images/Zombies/DancingZombie/Summon2.gif"),
-									oSym.addTask(
-										10,
-										(t, s, x) => {
-											var h = $Z[t];
-											var v = h.ZX;
-											var m = h.ArDZ;
-											var n = [];
-											var k = "images/Zombies/BackupDancer/Mound.gif" + $Random + Math.random();
-											var r = 4;
-											var w = [];
-											var u = [];
-											var o = 0;
-											var q;
-											var l;
-											if (h && h.beAttacked) {
-												s.src = "images/Zombies/DancingZombie/Summon3.gif";
-												while (r--) {
-													(q = m[r]) &&
-														(!(l = q[0]) || !$Z[l]) &&
-														((u[o] = (w[o] = new oBackupDancer()).CustomBirth(q[1], q[2](v), 100, (q[0] = "Z_" + Math.random()))),
-														n.push(NewImg("", k, "z-index:" + q[3] + ";left:" + q[4](v) + "px;top:" + q[5] + "px", EDPZ)),
-														++o);
+									(
+										(e.src = "images/Zombies/DancingZombie/Summon2.gif"),
+										oSym.addTask(
+											10,
+											(t, s, x) => {
+												var h = $Z[t];
+												var v = h.ZX;
+												var m = h.ArDZ;
+												var n = [];
+												var k = "images/Zombies/BackupDancer/Mound.gif" + $Random + Math.random();
+												var r = 4;
+												var w = [];
+												var u = [];
+												var o = 0;
+												var q;
+												var l;
+												if (h && h.beAttacked) {
+													s.src = "images/Zombies/DancingZombie/Summon3.gif";
+													while (r--) {
+														(q = m[r]) &&
+															(!(l = q[0]) || !$Z[l]) &&
+															(
+																(u[o] = (w[o] = new oBackupDancer()).CustomBirth(
+																	q[1],
+																	q[2](v),
+																	100,
+																	(q[0] = "Z_" + Math.random())
+																)),
+																n.push(NewImg("", k, "z-index:" + q[3] + ";left:" + q[4](v) + "px;top:" + q[5] + "px", EDPZ)),
+																++o
+															);
+													}
+													oSym.addTask(
+														220,
+														function () {
+															var i = arguments.length;
+															while (i--) {
+																ClearChild(arguments[i]);
+															}
+														},
+														n
+													);
+													oSym.addTask(
+														110,
+														(A, y, z, i) => {
+															var B = $Z[A];
+															B &&
+																B.beAttacked &&
+																(
+																	oP.AppearUP(y, z, i),
+																	oSym.addTask(
+																		100,
+																		(D, C) => {
+																			var E = $Z[D];
+																			if (E && E.beAttacked) {
+																				return;
+																			}
+																			var j = C.length;
+																			var E;
+																			while (j--) {
+																				(E = C[j]).ChangeChkActsTo0(E, E.id, E.EleBody);
+																			}
+																		},
+																		[A, z]
+																	)
+																);
+														},
+														[t, u, w, o]
+													);
+													oSym.addTask(
+														200,
+														(y, i) => {
+															var z = $Z[y];
+															var j;
+															z && z.beAttacked && ((j = z.ChkActs), (z.ChkActs = z.ChkTmp), (z.ChkTmp = j));
+														},
+														[t, s]
+													);
 												}
-												oSym.addTask(
-													220,
-													function () {
-														var i = arguments.length;
-														while (i--) {
-															ClearChild(arguments[i]);
-														}
-													},
-													n
-												);
-												oSym.addTask(
-													110,
-													(A, y, z, i) => {
-														var B = $Z[A];
-														B &&
-															B.beAttacked &&
-															(oP.AppearUP(y, z, i),
-															oSym.addTask(
-																100,
-																(D, C) => {
-																	var E = $Z[D];
-																	if (E && E.beAttacked) {
-																		return;
-																	}
-																	var j = C.length;
-																	var E;
-																	while (j--) {
-																		(E = C[j]).ChangeChkActsTo0(E, E.id, E.EleBody);
-																	}
-																},
-																[A, z]
-															));
-													},
-													[t, u, w, o]
-												);
-												oSym.addTask(
-													200,
-													(y, i) => {
-														var z = $Z[y];
-														var j;
-														z && z.beAttacked && ((j = z.ChkActs), (z.ChkActs = z.ChkTmp), (z.ChkTmp = j));
-													},
-													[t, s]
-												);
-											}
-										},
-										[f, e]
-									));
+											},
+											[f, e]
+										)
+									);
 							},
 							[c, a]
 						);
@@ -8844,13 +9139,15 @@ oCBucketheadZombie = InheritO(
 						var c = f.HP;
 						var e = OrnNoneZombies.prototype;
 						(d = f.OrnHP -= b) < 1 &&
-							((f.HP += d),
-							(f.Ornaments = 0),
-							(f.EleBody.src = f.PicArr[[(f.NormalGif = f.OrnLostNormalGif), (f.AttackGif = f.OrnLostAttackGif)][f.isAttacking]]),
-							(f.PlayNormalballAudio = e.PlayNormalballAudio),
-							(f.PlayFireballAudio = e.PlayFireballAudio),
-							(f.PlaySlowballAudio = e.PlaySlowballAudio),
-							(f.getHit = f.getHit0 = f.getHit1 = f.getHit2 = f.getHit3 = e.getHit));
+							(
+								(f.HP += d),
+								(f.Ornaments = 0),
+								(f.EleBody.src = f.PicArr[[(f.NormalGif = f.OrnLostNormalGif), (f.AttackGif = f.OrnLostAttackGif)][f.isAttacking]]),
+								(f.PlayNormalballAudio = e.PlayNormalballAudio),
+								(f.PlayFireballAudio = e.PlayFireballAudio),
+								(f.PlaySlowballAudio = e.PlaySlowballAudio),
+								(f.getHit = f.getHit0 = f.getHit1 = f.getHit2 = f.getHit3 = e.getHit)
+							);
 						f.SetAlpha(f, f.EleBody, 50, 0.5);
 						oSym.addTask(
 							10,
@@ -9041,9 +9338,11 @@ oCBucketheadZombie = InheritO(
 										((a = -1), (g.JudgeAttack = CZombies.prototype.JudgeAttack), g.NormalAttack(g.id, p.id, p.AttackedLX))
 									: p.AttackedRX >= b &&
 										p.AttackedLX < b &&
-										((a = -1),
-										(g.JudgeAttack = CZombies.prototype.JudgeAttack),
-										(g.NormalAttack = CZombies.prototype.NormalAttack)(g.id, p.id)))
+										(
+											(a = -1),
+											(g.JudgeAttack = CZombies.prototype.JudgeAttack),
+											(g.NormalAttack = CZombies.prototype.NormalAttack)(g.id, p.id)
+										))
 							) {}
 						}
 					},
@@ -9095,46 +9394,52 @@ oCBucketheadZombie = InheritO(
 								var r;
 								h &&
 									((k = $P[j]) && k.Stature > 0
-										? ((h.AttackedRX = (h.X = (h.AttackedLX = h.ZX = q = k.AttackedRX) - h.beAttackedPointL) + h.beAttackedPointR),
-											SetStyle(i, {
-												left: h.X + "px",
-											}),
-											(n.src = "images/Zombies/PoleVaultingZombie/PoleVaultingZombieWalk.gif"),
-											SetVisible(l),
-											(h.isAttacking = 0),
-											(h.Altitude = 1),
-											(h.OSpeed = h.Speed = 1.6),
-											(h.NormalGif = 9),
-											(h.LostHeadGif = 10),
-											(h.NormalAttack = (r = CZombies.prototype).NormalAttack),
-											(h.getCrushed = r.getCrushed),
-											(h.getFreeze = r.getFreeze),
-											(h.getRaven = r.getRaven))
-										: ((h.ZX = h.AttackedLX = (h.X = (h.AttackedRX = g) - h.beAttackedPointR) + h.beAttackedPointL),
-											SetStyle(i, {
-												left: h.X + "px",
-											}),
-											(n.src = "images/Zombies/PoleVaultingZombie/PoleVaultingZombieJump2.gif" + $Random + Math.random()),
-											SetVisible(l),
-											oSym.addTask(
-												80,
-												(s, v) => {
-													var u = $Z[s];
-													var t;
-													u &&
-														((v.src = "images/Zombies/PoleVaultingZombie/PoleVaultingZombieWalk.gif"),
-														(u.isAttacking = 0),
-														(u.Altitude = 1),
-														(u.OSpeed = u.Speed = 1.6),
-														(u.NormalGif = 9),
-														(u.LostHeadGif = 10),
-														(u.NormalAttack = (t = CZombies.prototype).NormalAttack),
-														(u.getCrushed = t.getCrushed),
-														(u.getFreeze = t.getFreeze),
-														(u.getRaven = t.getRaven));
-												},
-												[m, n]
-											)));
+										? (
+												(h.AttackedRX = (h.X = (h.AttackedLX = h.ZX = q = k.AttackedRX) - h.beAttackedPointL) + h.beAttackedPointR),
+												SetStyle(i, {
+													left: h.X + "px",
+												}),
+												(n.src = "images/Zombies/PoleVaultingZombie/PoleVaultingZombieWalk.gif"),
+												SetVisible(l),
+												(h.isAttacking = 0),
+												(h.Altitude = 1),
+												(h.OSpeed = h.Speed = 1.6),
+												(h.NormalGif = 9),
+												(h.LostHeadGif = 10),
+												(h.NormalAttack = (r = CZombies.prototype).NormalAttack),
+												(h.getCrushed = r.getCrushed),
+												(h.getFreeze = r.getFreeze),
+												(h.getRaven = r.getRaven)
+											)
+										: (
+												(h.ZX = h.AttackedLX = (h.X = (h.AttackedRX = g) - h.beAttackedPointR) + h.beAttackedPointL),
+												SetStyle(i, {
+													left: h.X + "px",
+												}),
+												(n.src = "images/Zombies/PoleVaultingZombie/PoleVaultingZombieJump2.gif" + $Random + Math.random()),
+												SetVisible(l),
+												oSym.addTask(
+													80,
+													(s, v) => {
+														var u = $Z[s];
+														var t;
+														u &&
+															(
+																(v.src = "images/Zombies/PoleVaultingZombie/PoleVaultingZombieWalk.gif"),
+																(u.isAttacking = 0),
+																(u.Altitude = 1),
+																(u.OSpeed = u.Speed = 1.6),
+																(u.NormalGif = 9),
+																(u.LostHeadGif = 10),
+																(u.NormalAttack = (t = CZombies.prototype).NormalAttack),
+																(u.getCrushed = t.getCrushed),
+																(u.getFreeze = t.getFreeze),
+																(u.getRaven = t.getRaven)
+															);
+													},
+													[m, n]
+												)
+											));
 							},
 							[d, b, a, c, e]
 						);
@@ -9262,121 +9567,143 @@ oCBucketheadZombie = InheritO(
 							(h = a[c]) !== this && h.getFirePeaSputtering();
 						}
 						(f.HP -= b) < f.BreakPoint
-							? ((f.getFirePea = OrnNoneZombies.prototype.getFirePea),
-								f.GoingDie(f.PicArr[[f.LostHeadGif, f.LostHeadAttackGif][f.isAttacking]]),
-								(f.getHit = f.getHit0 = f.getHit1 = f.getHit2 = f.getHit3 = function () {}))
-							: (f.CheckOrnHP(f, f.id, f.OrnHP, b, f.PicArr, f.isAttacking, 0),
-								f.SetAlpha(f, f.EleBody, 50, 0.5),
-								oSym.addTask(
-									10,
-									(j, i) => {
-										(i = $Z[j]) && i.SetAlpha(i, i.EleBody, 100, 1);
-									},
-									[f.id]
-								));
+							? (
+									(f.getFirePea = OrnNoneZombies.prototype.getFirePea),
+									f.GoingDie(f.PicArr[[f.LostHeadGif, f.LostHeadAttackGif][f.isAttacking]]),
+									(f.getHit = f.getHit0 = f.getHit1 = f.getHit2 = f.getHit3 = function () {})
+								)
+							: (
+									f.CheckOrnHP(f, f.id, f.OrnHP, b, f.PicArr, f.isAttacking, 0),
+									f.SetAlpha(f, f.EleBody, 50, 0.5),
+									oSym.addTask(
+										10,
+										(j, i) => {
+											(i = $Z[j]) && i.SetAlpha(i, i.EleBody, 100, 1);
+										},
+										[f.id]
+									)
+								);
 					},
 					getHit0(c, a, b) {
 						b === c.WalkDirection
-							? (c.CheckOrnHP(c, c.id, c.OrnHP, a, c.PicArr, c.isAttacking, 1),
-								c.SetAlpha(c, c.EleBody, 50, 0.5),
-								oSym.addTask(
-									10,
-									(e, d) => {
-										(d = $Z[e]) && d.SetAlpha(d, d.EleBody, 100, 1);
-									},
-									[c.id]
-								))
+							? (
+									c.CheckOrnHP(c, c.id, c.OrnHP, a, c.PicArr, c.isAttacking, 1),
+									c.SetAlpha(c, c.EleBody, 50, 0.5),
+									oSym.addTask(
+										10,
+										(e, d) => {
+											(d = $Z[e]) && d.SetAlpha(d, d.EleBody, 100, 1);
+										},
+										[c.id]
+									)
+								)
 							: (c.HP -= a) < c.BreakPoint &&
-								(c.GoingDie(c.PicArr[[c.LostHeadGif, c.LostHeadAttackGif][c.isAttacking]]),
-								(c.getFirePea = OrnNoneZombies.prototype.getFirePea),
-								(c.getSnowPea = OrnNoneZombies.prototype.getSnowPea),
-								(c.getHit = c.getHit0 = c.getHit1 = c.getHit2 = c.getHit3 = function () {}));
+								(
+									c.GoingDie(c.PicArr[[c.LostHeadGif, c.LostHeadAttackGif][c.isAttacking]]),
+									(c.getFirePea = OrnNoneZombies.prototype.getFirePea),
+									(c.getSnowPea = OrnNoneZombies.prototype.getSnowPea),
+									(c.getHit = c.getHit0 = c.getHit1 = c.getHit2 = c.getHit3 = function () {})
+								);
 					},
 					getHit1(b, a) {
 						(b.HP -= a) < b.BreakPoint
-							? (b.GoingDie(b.PicArr[[b.LostHeadGif, b.LostHeadAttackGif][b.isAttacking]]),
-								(b.getFirePea = OrnNoneZombies.prototype.getFirePea),
-								(b.getSnowPea = OrnNoneZombies.prototype.getSnowPea),
-								(b.getHit = b.getHit0 = b.getHit1 = b.getHit2 = b.getHit3 = function () {}))
-							: (b.CheckOrnHP(b, b.id, b.OrnHP, a, b.PicArr, b.isAttacking, 0),
-								b.SetAlpha(b, b.EleBody, 50, 0.5),
-								oSym.addTask(
-									10,
-									(d, c) => {
-										(c = $Z[d]) && c.SetAlpha(c, c.EleBody, 100, 1);
-									},
-									[b.id]
-								));
+							? (
+									b.GoingDie(b.PicArr[[b.LostHeadGif, b.LostHeadAttackGif][b.isAttacking]]),
+									(b.getFirePea = OrnNoneZombies.prototype.getFirePea),
+									(b.getSnowPea = OrnNoneZombies.prototype.getSnowPea),
+									(b.getHit = b.getHit0 = b.getHit1 = b.getHit2 = b.getHit3 = function () {})
+								)
+							: (
+									b.CheckOrnHP(b, b.id, b.OrnHP, a, b.PicArr, b.isAttacking, 0),
+									b.SetAlpha(b, b.EleBody, 50, 0.5),
+									oSym.addTask(
+										10,
+										(d, c) => {
+											(c = $Z[d]) && c.SetAlpha(c, c.EleBody, 100, 1);
+										},
+										[b.id]
+									)
+								);
 					},
 					getHit2(b, a) {
 						(b.HP -= a) < b.BreakPoint
-							? (b.GoingDie(b.PicArr[[b.LostHeadGif, b.LostHeadAttackGif][b.isAttacking]]),
-								(b.getFirePea = OrnNoneZombies.prototype.getFirePea),
-								(b.getSnowPea = OrnNoneZombies.prototype.getSnowPea),
-								(b.getHit = b.getHit0 = b.getHit1 = b.getHit2 = b.getHit3 = function () {}))
-							: (b.SetAlpha(b, b.EleBody, 50, 0.5),
-								oSym.addTask(
-									10,
-									(d, c) => {
-										(c = $Z[d]) && c.SetAlpha(c, c.EleBody, 100, 1);
-									},
-									[b.id]
-								));
+							? (
+									b.GoingDie(b.PicArr[[b.LostHeadGif, b.LostHeadAttackGif][b.isAttacking]]),
+									(b.getFirePea = OrnNoneZombies.prototype.getFirePea),
+									(b.getSnowPea = OrnNoneZombies.prototype.getSnowPea),
+									(b.getHit = b.getHit0 = b.getHit1 = b.getHit2 = b.getHit3 = function () {})
+								)
+							: (
+									b.SetAlpha(b, b.EleBody, 50, 0.5),
+									oSym.addTask(
+										10,
+										(d, c) => {
+											(c = $Z[d]) && c.SetAlpha(c, c.EleBody, 100, 1);
+										},
+										[b.id]
+									)
+								);
 					},
 					getHit3(b, a) {
 						(b.HP -= a) < b.BreakPoint
-							? (b.GoingDie(b.PicArr[[b.LostHeadGif, b.LostHeadAttackGif][b.isAttacking]]),
-								(b.getFirePea = OrnNoneZombies.prototype.getFirePea),
-								(b.getSnowPea = OrnNoneZombies.prototype.getSnowPea),
-								(b.getHit = b.getHit0 = b.getHit1 = b.getHit2 = b.getHit3 = function () {}))
-							: (b.CheckOrnHP(b, b.id, b.OrnHP, a, b.PicArr, b.isAttacking, 0),
-								b.SetAlpha(b, b.EleBody, 50, 0.5),
-								oSym.addTask(
-									10,
-									(d, c) => {
-										(c = $Z[d]) && c.SetAlpha(c, c.EleBody, 100, 1);
-									},
-									[b.id]
-								));
+							? (
+									b.GoingDie(b.PicArr[[b.LostHeadGif, b.LostHeadAttackGif][b.isAttacking]]),
+									(b.getFirePea = OrnNoneZombies.prototype.getFirePea),
+									(b.getSnowPea = OrnNoneZombies.prototype.getSnowPea),
+									(b.getHit = b.getHit0 = b.getHit1 = b.getHit2 = b.getHit3 = function () {})
+								)
+							: (
+									b.CheckOrnHP(b, b.id, b.OrnHP, a, b.PicArr, b.isAttacking, 0),
+									b.SetAlpha(b, b.EleBody, 50, 0.5),
+									oSym.addTask(
+										10,
+										(d, c) => {
+											(c = $Z[d]) && c.SetAlpha(c, c.EleBody, 100, 1);
+										},
+										[b.id]
+									)
+								);
 					},
 					CheckOrnHP(g, h, d, c, f, b, a) {
 						var e = OrnNoneZombies.prototype;
 						(g.OrnHP = d -= c) < 1 &&
-							(a && (g.HP += d),
-							(g.ChkActs = function () {
-								return 1;
-							}),
-							(g.ChkActs1 = function () {
-								return 1;
-							}),
-							(g.EleBody.src = f[g.LostPaperGif] + $Random + Math.random()),
-							(g.Ornaments = 0),
-							(g.LostHeadGif = 8),
-							(g.LostHeadAttackGif = 9),
-							(g.getFirePea = e.getFirePea),
-							(g.getSnowPea = e.getSnowPea),
-							(g.getHit = g.getHit0 = g.getHit1 = g.getHit2 = g.getHit3 = e.getHit),
-							oSym.addTask(
-								150,
-								(m, l) => {
-									var k = $Z[m];
-									if (!k) {
-										return;
-									}
-									var j = CZombies.prototype;
-									var i = (k.OSpeed = k.LostPaperSpeed);
-									k.ChkActs = j.ChkActs;
-									k.ChkActs1 = j.ChkActs1;
-									k.Speed && (k.Speed = !k.FreeSlowTime ? i : 0.5 * i);
-									if (!k.beAttacked) {
-										return;
-									}
-									PlaySound2("newspaper_rarrgh2");
-									k.EleBody.src = l;
-									k.JudgeAttack();
-								},
-								[h, f[[(g.NormalGif = g.OrnLostNormalGif), (g.AttackGif = g.OrnLostAttackGif)][b]]]
-							));
+							(
+								a && (g.HP += d),
+								(g.ChkActs = function () {
+									return 1;
+								}),
+								(g.ChkActs1 = function () {
+									return 1;
+								}),
+								(g.EleBody.src = f[g.LostPaperGif] + $Random + Math.random()),
+								(g.Ornaments = 0),
+								(g.LostHeadGif = 8),
+								(g.LostHeadAttackGif = 9),
+								(g.getFirePea = e.getFirePea),
+								(g.getSnowPea = e.getSnowPea),
+								(g.getHit = g.getHit0 = g.getHit1 = g.getHit2 = g.getHit3 = e.getHit),
+								oSym.addTask(
+									150,
+									(m, l) => {
+										var k = $Z[m];
+										if (!k) {
+											return;
+										}
+										var j = CZombies.prototype;
+										var i = (k.OSpeed = k.LostPaperSpeed);
+										k.ChkActs = j.ChkActs;
+										k.ChkActs1 = j.ChkActs1;
+										k.Speed && (k.Speed = !k.FreeSlowTime ? i : 0.5 * i);
+										if (!k.beAttacked) {
+											return;
+										}
+										PlaySound2("newspaper_rarrgh2");
+										k.EleBody.src = l;
+										k.JudgeAttack();
+									},
+									[h, f[[(g.NormalGif = g.OrnLostNormalGif), (g.AttackGif = g.OrnLostAttackGif)][b]]]
+								)
+							);
 					},
 				});
 				var oScreenDoorZombie = InheritO(oNewspaperZombie, {
@@ -9435,41 +9762,49 @@ oCBucketheadZombie = InheritO(
 					},
 					getHit0(c, a, b) {
 						b === c.WalkDirection
-							? (c.CheckOrnHP(c, c.id, c.OrnHP, a, c.PicArr, c.isAttacking, 1),
-								c.SetAlpha(c, c.EleBody, 50, 0.5),
-								oSym.addTask(
-									10,
-									(e, d) => {
-										(d = $Z[e]) && d.SetAlpha(d, d.EleBody, 100, 1);
-									},
-									[c.id]
-								))
+							? (
+									c.CheckOrnHP(c, c.id, c.OrnHP, a, c.PicArr, c.isAttacking, 1),
+									c.SetAlpha(c, c.EleBody, 50, 0.5),
+									oSym.addTask(
+										10,
+										(e, d) => {
+											(d = $Z[e]) && d.SetAlpha(d, d.EleBody, 100, 1);
+										},
+										[c.id]
+									)
+								)
 							: (c.HP -= a) < c.BreakPoint &&
-								(c.GoingDie(c.PicArr[[c.LostHeadGif, c.LostHeadAttackGif][c.isAttacking]]),
-								(c.getHit = c.getHit0 = c.getHit1 = c.getHit2 = c.getHit3 = function () {}));
+								(
+									c.GoingDie(c.PicArr[[c.LostHeadGif, c.LostHeadAttackGif][c.isAttacking]]),
+									(c.getHit = c.getHit0 = c.getHit1 = c.getHit2 = c.getHit3 = function () {})
+								);
 					},
 					CheckOrnHP(g, h, d, c, f, b, a) {
 						var e = OrnNoneZombies.prototype;
 						(g.OrnHP = d -= c) < 1 &&
-							(a && (g.HP += d),
-							(g.Ornaments = 0),
-							(g.EleBody.src = f[[(g.NormalGif = g.OrnLostNormalGif), (g.AttackGif = g.OrnLostAttackGif)][b]]),
-							(g.LostHeadGif = 8),
-							(g.LostHeadAttackGif = 9),
-							(g.getPea = e.getPea),
-							(g.getFirePea = e.getFirePea),
-							(g.getFirePeaSputtering = e.getFirePeaSputtering),
-							(g.getSnowPea = g.getSnowPea),
-							(g.PlayNormalballAudio = e.PlayNormalballAudio),
-							(g.PlayFireballAudio = e.PlayFireballAudio),
-							(g.PlaySlowballAudio = e.PlaySlowballAudio),
-							(g.getHit = g.getHit0 = g.getHit1 = g.getHit2 = g.getHit3 = e.getHit));
+							(
+								a && (g.HP += d),
+								(g.Ornaments = 0),
+								(g.EleBody.src = f[[(g.NormalGif = g.OrnLostNormalGif), (g.AttackGif = g.OrnLostAttackGif)][b]]),
+								(g.LostHeadGif = 8),
+								(g.LostHeadAttackGif = 9),
+								(g.getPea = e.getPea),
+								(g.getFirePea = e.getFirePea),
+								(g.getFirePeaSputtering = e.getFirePeaSputtering),
+								(g.getSnowPea = g.getSnowPea),
+								(g.PlayNormalballAudio = e.PlayNormalballAudio),
+								(g.PlayFireballAudio = e.PlayFireballAudio),
+								(g.PlaySlowballAudio = e.PlaySlowballAudio),
+								(g.getHit = g.getHit0 = g.getHit1 = g.getHit2 = g.getHit3 = e.getHit)
+							);
 					},
 					getFireball(c, a, b) {
 						b !== c.WalkDirection
-							? ((c.FreeSlowTime = 0),
-								(c.Attack = 100),
-								c.Speed !== c.OSpeed ? (c.PlayNormalballAudio(), (c.Speed = c.OSpeed)) : c.PlayFireballAudio())
+							? (
+									(c.FreeSlowTime = 0),
+									(c.Attack = 100),
+									c.Speed !== c.OSpeed ? (c.PlayNormalballAudio(), (c.Speed = c.OSpeed)) : c.PlayFireballAudio()
+								)
 							: c.PlayNormalballAudio();
 					},
 					getSputtering() {},
@@ -9557,45 +9892,50 @@ oCBucketheadZombie = InheritO(
 						!(f.FreeFreezeTime || f.FreeSetbodyTime) &&
 							((f.AttackedRX -= c = f.Speed), (LX = f.ZX = f.AttackedLX -= c), (f.Ele.style.left = Math.floor((f.X -= c)) + "px"));
 						f.AttackedLX < GetX(9) &&
-							(PlaySound2("zombie_entering_water"),
-							(f.WalkStatus = 1),
-							(f.EleBody.src = f.PicArr[(f.NormalGif = f.WalkGif1)]),
-							SetHidden(f.EleShadow),
-							NewEle(
-								(a = b + "_splash"),
-								"div",
-								"position:absolute;background:url(images/interface/splash.png);left:61px;top:" +
-									(f.height - 88) +
-									"px;width:97px;height:88px;over-flow:hidden",
-								0,
-								f.Ele
-							),
-							(f.ChkActs = f.ChkActsL2),
-							ImgSpriter(
-								a,
-								b,
-								[
-									["0 0", 9, 1],
-									["-97px 0", 9, 2],
-									["-194px 0", 9, 3],
-									["-291px 0", 9, 4],
-									["-388px 0", 9, 5],
-									["-485px 0", 9, 6],
-									["-582px 0", 9, 7],
-									["-679px 0", 9, -1],
-								],
-								0,
-								(h, i) => {
-									ClearChild($(h));
-								}
-							));
+							(
+								PlaySound2("zombie_entering_water"),
+								(f.WalkStatus = 1),
+								(f.EleBody.src = f.PicArr[(f.NormalGif = f.WalkGif1)]),
+								SetHidden(f.EleShadow),
+								NewEle(
+									(a = b + "_splash"),
+									"div",
+									"position:absolute;background:url(images/interface/splash.png);left:61px;top:" +
+										(f.height - 88) +
+										"px;width:97px;height:88px;over-flow:hidden",
+									0,
+									f.Ele
+								),
+								(f.ChkActs = f.ChkActsL2),
+								ImgSpriter(
+									a,
+									b,
+									[
+										["0 0", 9, 1],
+										["-97px 0", 9, 2],
+										["-194px 0", 9, 3],
+										["-291px 0", 9, 4],
+										["-388px 0", 9, 5],
+										["-485px 0", 9, 6],
+										["-582px 0", 9, 7],
+										["-679px 0", 9, -1],
+									],
+									0,
+									(h, i) => {
+										ClearChild($(h));
+									}
+								)
+							);
 						return 1;
 					},
 					ChkActsL2(d, c, e, b) {
 						var a;
 						!(d.FreeFreezeTime || d.FreeSetbodyTime) &&
-							(d.beAttacked && !d.isAttacking && d.JudgeAttack(),
-							!d.isAttacking && ((d.AttackedRX -= a = d.Speed), (d.ZX = d.AttackedLX -= a), (d.Ele.style.left = Math.floor((d.X -= a)) + "px")));
+							(
+								d.beAttacked && !d.isAttacking && d.JudgeAttack(),
+								!d.isAttacking &&
+									((d.AttackedRX -= a = d.Speed), (d.ZX = d.AttackedLX -= a), (d.Ele.style.left = Math.floor((d.X -= a)) + "px"))
+							);
 						d.AttackedLX < GetX(0) &&
 							((d.WalkStatus = 0), (d.EleBody.src = d.PicArr[(d.NormalGif = d.WalkGif0)]), SetVisible(d.EleShadow), (d.ChkActs = d.ChkActsL3));
 						return 1;
@@ -9604,8 +9944,10 @@ oCBucketheadZombie = InheritO(
 					ChkActs1(d, c, e, b) {
 						var a;
 						!(d.FreeFreezeTime || d.FreeSetbodyTime) &&
-							(d.beAttacked && !d.isAttacking && d.JudgeAttack(),
-							!d.isAttacking && ((d.AttackedLX += a = d.Speed), (d.ZX = d.AttackedRX += a), (d.Ele.style.left = Math.ceil((d.X += a)) + "px")));
+							(
+								d.beAttacked && !d.isAttacking && d.JudgeAttack(),
+								!d.isAttacking && ((d.AttackedLX += a = d.Speed), (d.ZX = d.AttackedRX += a), (d.Ele.style.left = Math.ceil((d.X += a)) + "px"))
+							);
 						d.AttackedLX > GetX(9) &&
 							((d.WalkStatus = 0), (d.EleBody.src = d.PicArr[(d.NormalGif = d.WalkGif0)]), SetVisible(d.EleShadow), (d.ChkActs = d.ChkActs2));
 						return 1;
@@ -9614,12 +9956,14 @@ oCBucketheadZombie = InheritO(
 						var a;
 						var d;
 						!(e.FreeFreezeTime || e.FreeSetbodyTime)
-							? (e.beAttacked && !e.isAttacking && e.JudgeAttack(),
-								!e.isAttacking
-									? (e.AttackedLX += a = e.Speed) > oS.W
-										? (f.splice(b, 1), e.DisappearDie(), (d = 0))
-										: ((e.ZX = e.AttackedRX += a), (e.Ele.style.left = Math.ceil((e.X += a)) + "px"), (d = 1))
-									: (d = 1))
+							? (
+									e.beAttacked && !e.isAttacking && e.JudgeAttack(),
+									!e.isAttacking
+										? (e.AttackedLX += a = e.Speed) > oS.W
+											? (f.splice(b, 1), e.DisappearDie(), (d = 0))
+											: ((e.ZX = e.AttackedRX += a), (e.Ele.style.left = Math.ceil((e.X += a)) + "px"), (d = 1))
+										: (d = 1)
+								)
 							: (d = 1);
 						return d;
 					},
@@ -9806,26 +10150,30 @@ oCBucketheadZombie = InheritO(
 					},
 					Jump(a) {
 						a.beAttacked &&
-							(PlaySound2("zombie_entering_water"),
-							(a.Altitude = 2),
-							SetHidden(a.EleShadow),
-							(a.EleBody.src = a.PicArr[8]),
-							oSym.addTask(
-								160,
-								(c, b) => {
-									$Z[c] &&
-										b.beAttacked &&
-										((b.WalkStatus = 1),
-										(b.Altitude = 0),
-										(b.OSpeed = b.Speed = 2),
-										(b.EleBody.src = b.PicArr[(b.NormalGif = b.WalkGif1)]),
-										(b.ChkActs = b.ChkActsL2));
-								},
-								[a.id, a]
-							),
-							(a.ChkActs = function () {
-								return 1;
-							}));
+							(
+								PlaySound2("zombie_entering_water"),
+								(a.Altitude = 2),
+								SetHidden(a.EleShadow),
+								(a.EleBody.src = a.PicArr[8]),
+								oSym.addTask(
+									160,
+									(c, b) => {
+										$Z[c] &&
+											b.beAttacked &&
+											(
+												(b.WalkStatus = 1),
+												(b.Altitude = 0),
+												(b.OSpeed = b.Speed = 2),
+												(b.EleBody.src = b.PicArr[(b.NormalGif = b.WalkGif1)]),
+												(b.ChkActs = b.ChkActsL2)
+											);
+									},
+									[a.id, a]
+								),
+								(a.ChkActs = function () {
+									return 1;
+								})
+							);
 					},
 					ChkActsL1(d, c, e, b) {
 						if (d.JumpTime <= 0) {
@@ -9841,15 +10189,19 @@ oCBucketheadZombie = InheritO(
 						var a;
 						!(d.FreeFreezeTime || d.FreeSetbodyTime) &&
 							(d.AttackedLX > GetX(0)
-								? (d.beAttacked && !d.isAttacking && d.JudgeAttack(),
-									!d.isAttacking &&
-										((d.AttackedRX -= a = d.Speed), (d.ZX = d.AttackedLX -= a), (d.Ele.style.left = Math.floor((d.X -= a)) + "px")))
+								? (
+										d.beAttacked && !d.isAttacking && d.JudgeAttack(),
+										!d.isAttacking &&
+											((d.AttackedRX -= a = d.Speed), (d.ZX = d.AttackedLX -= a), (d.Ele.style.left = Math.floor((d.X -= a)) + "px"))
+									)
 								: d.beAttacked &&
-									((d.WalkStatus = 0),
-									(d.Altitude = 1),
-									(d.EleBody.src = d.PicArr[(d.NormalGif = d.WalkGif0)]),
-									SetVisible(d.EleShadow),
-									(d.ChkActs = d.ChkActsL3)));
+									(
+										(d.WalkStatus = 0),
+										(d.Altitude = 1),
+										(d.EleBody.src = d.PicArr[(d.NormalGif = d.WalkGif0)]),
+										SetVisible(d.EleShadow),
+										(d.ChkActs = d.ChkActsL3)
+									));
 						return 1;
 					},
 					JudgeAttack() {
@@ -9862,26 +10214,32 @@ oCBucketheadZombie = InheritO(
 						var f = e.id;
 						(a = e.JudgeLR(e, c, d, b, g) || e.JudgeSR(e, c, d, b, g))
 							? !e.isAttacking
-								? ((e.isAttacking = 1),
-									(e.EleBody.src = e.PicArr[9]),
-									oSym.addTask(
-										50,
-										(i, h) => {
-											$Z[i] && h.beAttacked && ((h.EleBody.src = h.PicArr[h.AttackGif]), (h.Altitude = 1), h.NormalAttack(a[0], a[1]));
-										},
-										[f, e]
-									))
+								? (
+										(e.isAttacking = 1),
+										(e.EleBody.src = e.PicArr[9]),
+										oSym.addTask(
+											50,
+											(i, h) => {
+												$Z[i] &&
+													h.beAttacked &&
+													((h.EleBody.src = h.PicArr[h.AttackGif]), (h.Altitude = 1), h.NormalAttack(a[0], a[1]));
+											},
+											[f, e]
+										)
+									)
 								: e.NormalAttack(a[0], a[1])
 							: e.isAttacking &&
-								((e.EleBody.src = e.PicArr[10]),
-								(e.Altitude = 0),
-								oSym.addTask(
-									70,
-									(i, h) => {
-										$Z[i] && h.beAttacked && ((h.isAttacking = 0), (h.EleBody.src = h.PicArr[h.NormalGif]));
-									},
-									[f, e]
-								));
+								(
+									(e.EleBody.src = e.PicArr[10]),
+									(e.Altitude = 0),
+									oSym.addTask(
+										70,
+										(i, h) => {
+											$Z[i] && h.beAttacked && ((h.isAttacking = 0), (h.EleBody.src = h.PicArr[h.NormalGif]));
+										},
+										[f, e]
+									)
+								);
 					},
 					NormalAttack(b, a) {
 						oSym.addTask(
@@ -9901,32 +10259,36 @@ oCBucketheadZombie = InheritO(
 						var a;
 						b && b.beAttacked && b.AttackedLX < 900 && b.Altitude < 2
 							? !c.isAttacking
-								? ((c.isAttacking = 1),
-									(c.EleBody.src = c.PicArr[9]),
-									(a = b.id),
-									!b.isAttacking && b.AttackZombie2(b, a, d),
-									oSym.addTask(
-										50,
-										(g, h, f, e) => {
-											$Z[h] &&
-												g.beAttacked &&
-												($Z[e] && f.beAttacked
-													? ((g.EleBody.src = g.PicArr[g.AttackGif]), (g.Altitude = 1), g.AttackZombie(h, e))
-													: g.JudgeAttackH());
-										},
-										[c, d, b, a]
-									))
+								? (
+										(c.isAttacking = 1),
+										(c.EleBody.src = c.PicArr[9]),
+										(a = b.id),
+										!b.isAttacking && b.AttackZombie2(b, a, d),
+										oSym.addTask(
+											50,
+											(g, h, f, e) => {
+												$Z[h] &&
+													g.beAttacked &&
+													($Z[e] && f.beAttacked
+														? ((g.EleBody.src = g.PicArr[g.AttackGif]), (g.Altitude = 1), g.AttackZombie(h, e))
+														: g.JudgeAttackH());
+											},
+											[c, d, b, a]
+										)
+									)
 								: c.AttackZombie(d, a)
 							: c.isAttacking &&
-								((c.EleBody.src = c.PicArr[10]),
-								(c.Altitude = 0),
-								oSym.addTask(
-									70,
-									(f, e) => {
-										$Z[f] && e.beAttacked && ((e.isAttacking = 0), (e.EleBody.src = e.PicArr[e.NormalGif]));
-									},
-									[d, c]
-								));
+								(
+									(c.EleBody.src = c.PicArr[10]),
+									(c.Altitude = 0),
+									oSym.addTask(
+										70,
+										(f, e) => {
+											$Z[f] && e.beAttacked && ((e.isAttacking = 0), (e.EleBody.src = e.PicArr[e.NormalGif]));
+										},
+										[d, c]
+									)
+								);
 					},
 					AttackZombie2(c, b, a) {
 						c.isAttacking = 1;
@@ -9937,38 +10299,46 @@ oCBucketheadZombie = InheritO(
 								$Z[e] &&
 									g.beAttacked &&
 									((f = $Z[d]) && f.beAttacked
-										? ((g.EleBody.src = g.PicArr[g.AttackGif]),
-											(g.Altitude = 1),
-											oSym.addTask(
-												10,
-												function (k, i, j, h) {
-													$Z[i] &&
-														k.beAttacked &&
-														!k.FreeFreezeTime &&
-														!k.FreeSetbodyTime &&
-														($Z[h] && j.beAttacked
-															? (j.getHit0(j, 10, 0), oSym.addTask(10, arguments.callee, [k, i, j, h]))
-															: ((k.EleBody.src = k.PicArr[10] + Math.random()),
-																(k.Altitude = 0),
-																oSym.addTask(
-																	70,
-																	(l, m) => {
-																		$Z[l] && m.beAttacked && ((m.isAttacking = 0), (m.EleBody.src = m.PicArr[m.NormalGif]));
-																	},
-																	[i, k]
-																)));
-												},
-												[g, e, f, d]
-											))
-										: ((g.EleBody.src = g.PicArr[10] + Math.random()),
-											(g.Altitude = 0),
-											oSym.addTask(
-												70,
-												(h, i) => {
-													$Z[h] && i.beAttacked && ((i.isAttacking = 0), (i.EleBody.src = i.PicArr[i.NormalGif]));
-												},
-												[e, g]
-											)));
+										? (
+												(g.EleBody.src = g.PicArr[g.AttackGif]),
+												(g.Altitude = 1),
+												oSym.addTask(
+													10,
+													function (k, i, j, h) {
+														$Z[i] &&
+															k.beAttacked &&
+															!k.FreeFreezeTime &&
+															!k.FreeSetbodyTime &&
+															($Z[h] && j.beAttacked
+																? (j.getHit0(j, 10, 0), oSym.addTask(10, arguments.callee, [k, i, j, h]))
+																: (
+																		(k.EleBody.src = k.PicArr[10] + Math.random()),
+																		(k.Altitude = 0),
+																		oSym.addTask(
+																			70,
+																			(l, m) => {
+																				$Z[l] &&
+																					m.beAttacked &&
+																					((m.isAttacking = 0), (m.EleBody.src = m.PicArr[m.NormalGif]));
+																			},
+																			[i, k]
+																		)
+																	));
+													},
+													[g, e, f, d]
+												)
+											)
+										: (
+												(g.EleBody.src = g.PicArr[10] + Math.random()),
+												(g.Altitude = 0),
+												oSym.addTask(
+													70,
+													(h, i) => {
+														$Z[h] && i.beAttacked && ((i.isAttacking = 0), (i.EleBody.src = i.PicArr[i.NormalGif]));
+													},
+													[e, g]
+												)
+											));
 							},
 							[c, b, a]
 						);
@@ -10324,21 +10694,23 @@ oCBucketheadZombie = InheritO(
 							h.EleShadow = c.firstChild;
 							h.EleBody = c.childNodes[1];
 							!b[d]
-								? ((f = NewEle(
-										"dIceCar" + d,
-										"div",
-										"position:absolute;z-index:1;left:145px;top:" + (GetY(d) - 65) + "px;width:800px;height:72px",
-										0,
-										EDPZ
-									)),
-									NewImg(
-										"",
-										"images/interface/blank.png",
-										"position:absolute;clip:rect(0,auto,auto,800px);width:800px;height:72px;left:5px;background:url(images/Zombies/Zomboni/ice.png) repeat-x",
-										f
-									),
-									NewImg("", "images/Zombies/Zomboni/ice_cap.png", "position:absolute;display:none;left:0", f),
-									(b[d] = [1, 11, h.AttackedLX]))
+								? (
+										(f = NewEle(
+											"dIceCar" + d,
+											"div",
+											"position:absolute;z-index:1;left:145px;top:" + (GetY(d) - 65) + "px;width:800px;height:72px",
+											0,
+											EDPZ
+										)),
+										NewImg(
+											"",
+											"images/interface/blank.png",
+											"position:absolute;clip:rect(0,auto,auto,800px);width:800px;height:72px;left:5px;background:url(images/Zombies/Zomboni/ice.png) repeat-x",
+											f
+										),
+										NewImg("", "images/Zombies/Zomboni/ice_cap.png", "position:absolute;display:none;left:0", f),
+										(b[d] = [1, 11, h.AttackedLX])
+									)
 								: ++b[d][0];
 							g
 								? oSym.addTask(
@@ -10385,18 +10757,22 @@ oCBucketheadZombie = InheritO(
 							e.JudgeAttack();
 							(r = e.AttackedRX -= b = e.Speed) < -50
 								? (q.splice(k, 1), e.DisappearDie(), (m = 0))
-								: (r < 100 &&
-										!e.PointZombie &&
-										((e.PointZombie = 1),
-										!oS.CardKind && (StopMusic(), PlaySound2("losemusic", false)),
-										e.ChangeR({
-											R: j,
-											ar: [oS.R - 1],
-											CustomTop: 400 - e.height + e.GetDY(),
-										})),
-									(e.ZX = e.AttackedLX -= b),
-									(e.Ele.style.left = Math.floor((e.X -= b)) + "px"),
-									(m = 1));
+								: (
+										r < 100 &&
+											!e.PointZombie &&
+											(
+												(e.PointZombie = 1),
+												!oS.CardKind && (StopMusic(), PlaySound2("losemusic", false)),
+												e.ChangeR({
+													R: j,
+													ar: [oS.R - 1],
+													CustomTop: 400 - e.height + e.GetDY(),
+												})
+											),
+										(e.ZX = e.AttackedLX -= b),
+										(e.Ele.style.left = Math.floor((e.X -= b)) + "px"),
+										(m = 1)
+									);
 							d = e.X;
 							h = d + 250;
 							f = d + 100;
@@ -10636,32 +11012,36 @@ oCBucketheadZombie = InheritO(
 					},
 					Jump(a) {
 						a.beAttacked &&
-							(PlaySound2("zombie_entering_water"),
-							(a.Altitude = 2),
-							SetHidden(a.EleShadow),
-							(a.EleBody.src = a.PicArr[8]),
-							oSym.addTask(
-								240,
-								(d, b) => {
-									var c;
-									$Z[d] &&
-										b.beAttacked &&
-										((b.WalkStatus = 1),
-										(b.Altitude = 1),
-										(b.OSpeed = b.Speed = 10.8),
-										SetStyle(b.Ele, {
-											left: (c = b.X -= 140) + "px",
-										}),
-										(b.AttackedLX = c + (b.beAttackedPointL = 185)),
-										(b.AttackedRX = c + (b.beAttackedPointR = 265)),
-										(b.EleBody.src = b.PicArr[(b.NormalGif = b.WalkGif1)]),
-										(b.ChkActs = b.ChkActsL2));
-								},
-								[a.id, a]
-							),
-							(a.ChkActs = function () {
-								return 1;
-							}));
+							(
+								PlaySound2("zombie_entering_water"),
+								(a.Altitude = 2),
+								SetHidden(a.EleShadow),
+								(a.EleBody.src = a.PicArr[8]),
+								oSym.addTask(
+									240,
+									(d, b) => {
+										var c;
+										$Z[d] &&
+											b.beAttacked &&
+											(
+												(b.WalkStatus = 1),
+												(b.Altitude = 1),
+												(b.OSpeed = b.Speed = 10.8),
+												SetStyle(b.Ele, {
+													left: (c = b.X -= 140) + "px",
+												}),
+												(b.AttackedLX = c + (b.beAttackedPointL = 185)),
+												(b.AttackedRX = c + (b.beAttackedPointR = 265)),
+												(b.EleBody.src = b.PicArr[(b.NormalGif = b.WalkGif1)]),
+												(b.ChkActs = b.ChkActsL2)
+											);
+									},
+									[a.id, a]
+								),
+								(a.ChkActs = function () {
+									return 1;
+								})
+							);
 					},
 					ChkActsL1(d, c, e, b) {
 						if (d.JumpTime <= 0) {
@@ -10714,9 +11094,11 @@ oCBucketheadZombie = InheritO(
 										((a = -1), (f.JudgeAttack = CZombies.prototype.JudgeAttack), f.NormalAttack(f.id, p.id, p.AttackedLX))
 									: p.AttackedRX >= b &&
 										p.AttackedLX < b &&
-										((a = -1),
-										(f.JudgeAttack = CZombies.prototype.JudgeAttack),
-										(f.NormalAttack = CZombies.prototype.NormalAttack)(f.id, p.id)))
+										(
+											(a = -1),
+											(f.JudgeAttack = CZombies.prototype.JudgeAttack),
+											(f.NormalAttack = CZombies.prototype.NormalAttack)(f.id, p.id)
+										))
 							) {}
 						}
 					},
@@ -10760,28 +11142,32 @@ oCBucketheadZombie = InheritO(
 								};
 								h &&
 									((k = $P[j]) && k.Stature > 0
-										? ((h.AttackedRX =
-												(h.X = (h.AttackedLX = h.ZX = r = k.AttackedRX) - (h.beAttackedPointL = 45)) + (h.beAttackedPointR = 100)),
-											SetStyle(i, {
-												left: h.X + "px",
-											}),
-											(h.EleShadow.style.left = "45px"),
-											n())
-										: ((h.ZX = h.AttackedLX = (h.X = (h.AttackedRX = g) - (h.beAttackedPointR = 100)) + (h.beAttackedPointL = 45)),
-											SetStyle(i, {
-												left: h.X + "px",
-											}),
-											(h.EleShadow.style.left = "45px"),
-											(q.src = h.PicArr[13] + Math.random()),
-											oSym.addTask(
-												170,
-												(t, w) => {
-													var v = $Z[t];
-													var u;
-													v && n();
-												},
-												[m, q]
-											)));
+										? (
+												(h.AttackedRX =
+													(h.X = (h.AttackedLX = h.ZX = r = k.AttackedRX) - (h.beAttackedPointL = 45)) + (h.beAttackedPointR = 100)),
+												SetStyle(i, {
+													left: h.X + "px",
+												}),
+												(h.EleShadow.style.left = "45px"),
+												n()
+											)
+										: (
+												(h.ZX = h.AttackedLX = (h.X = (h.AttackedRX = g) - (h.beAttackedPointR = 100)) + (h.beAttackedPointL = 45)),
+												SetStyle(i, {
+													left: h.X + "px",
+												}),
+												(h.EleShadow.style.left = "45px"),
+												(q.src = h.PicArr[13] + Math.random()),
+												oSym.addTask(
+													170,
+													(t, w) => {
+														var v = $Z[t];
+														var u;
+														v && n();
+													},
+													[m, q]
+												)
+											));
 							},
 							[d, b, a, c, e]
 						);
@@ -10935,10 +11321,12 @@ oCBucketheadZombie = InheritO(
 							var c;
 							d && d.beAttacked && d.AttackedLX < oS.W && d.Altitude === 1
 								? !e.isAttacking
-									? ((e.isAttacking = 1),
-										(e.EleBody.src = e.PicArr[e.AttackGif]),
-										e.AttackZombie(f, (c = d.id)),
-										!d.isAttacking && d.AttackZombie2(d, c, f))
+									? (
+											(e.isAttacking = 1),
+											(e.EleBody.src = e.PicArr[e.AttackGif]),
+											e.AttackZombie(f, (c = d.id)),
+											!d.isAttacking && d.AttackZombie2(d, c, f)
+										)
 									: e.AttackZombie(f, d.id, 1)
 								: e.isAttacking && (e.isAttacking = 0);
 						};
@@ -10958,62 +11346,66 @@ oCBucketheadZombie = InheritO(
 							50,
 							(c) => {
 								$Z[c] &&
-									((a.Status = 0),
-									!--oGd.$JackinTheBox && StopSound2("jackinthebox"),
-									PlaySound2("jack_surprise"),
-									oSym.addTask(
-										90,
-										(f) => {
-											var e = $Z[f];
-											var d;
-											e &&
-												((d = NewImg(
-													"",
-													"images/interface/blank.png",
-													"width:306px;height:300px;left:" + (e.X - 16) + "px;top:" + (e.pixelTop - 90) + "px;z-index:20"
-												)),
-												PlaySound2("explosion"),
-												(d.src = e.PicArr[8] + Math.random()),
-												EDPZ.appendChild(d),
-												oSym.addTask(70, ClearChild, [d]),
-												e.PZ
-													? (function (k, g) {
-															var q = Math.max(1, k - 1);
-															var o = Math.min(oS.R, k + 1);
-															var n = Math.max(1, g - 1);
-															var h = Math.min(oS.C, g + 1);
-															var r = oGd.$;
-															var l;
-															var j = "";
-															var m;
-															do {
-																g = n;
-																do {
-																	j = q + "_" + g + "_";
-																	for (l = 0; l < 4; l++) {
-																		(m = r[j + l]) && m.BoomDie();
-																	}
-																} while (g++ < h);
-															} while (q++ < o);
-														})(e.R, GetC(e.ZX))
-													: (function (j, l) {
-															var m = j - 120;
-															var o = j + 120;
-															var h = Math.max(1, l - 1);
-															var g = Math.min(oS.R, l + 1);
-															var n;
-															var k;
-															do {
-																k = (n = oZ.getArZ(m, o, h)).length;
-																while (k--) {
-																	n[k].ExplosionDie();
-																}
-															} while (h++ < g);
-														})(e.ZX, e.R),
-												e.DisappearDie());
-										},
-										[c]
-									));
+									(
+										(a.Status = 0),
+										!--oGd.$JackinTheBox && StopSound2("jackinthebox"),
+										PlaySound2("jack_surprise"),
+										oSym.addTask(
+											90,
+											(f) => {
+												var e = $Z[f];
+												var d;
+												e &&
+													(
+														(d = NewImg(
+															"",
+															"images/interface/blank.png",
+															"width:306px;height:300px;left:" + (e.X - 16) + "px;top:" + (e.pixelTop - 90) + "px;z-index:20"
+														)),
+														PlaySound2("explosion"),
+														(d.src = e.PicArr[8] + Math.random()),
+														EDPZ.appendChild(d),
+														oSym.addTask(70, ClearChild, [d]),
+														e.PZ
+															? (function (k, g) {
+																	var q = Math.max(1, k - 1);
+																	var o = Math.min(oS.R, k + 1);
+																	var n = Math.max(1, g - 1);
+																	var h = Math.min(oS.C, g + 1);
+																	var r = oGd.$;
+																	var l;
+																	var j = "";
+																	var m;
+																	do {
+																		g = n;
+																		do {
+																			j = q + "_" + g + "_";
+																			for (l = 0; l < 4; l++) {
+																				(m = r[j + l]) && m.BoomDie();
+																			}
+																		} while (g++ < h);
+																	} while (q++ < o);
+																})(e.R, GetC(e.ZX))
+															: (function (j, l) {
+																	var m = j - 120;
+																	var o = j + 120;
+																	var h = Math.max(1, l - 1);
+																	var g = Math.min(oS.R, l + 1);
+																	var n;
+																	var k;
+																	do {
+																		k = (n = oZ.getArZ(m, o, h)).length;
+																		while (k--) {
+																			n[k].ExplosionDie();
+																		}
+																	} while (h++ < g);
+																})(e.ZX, e.R),
+														e.DisappearDie()
+													);
+											},
+											[c]
+										)
+									);
 							},
 							[b]
 						);
@@ -11155,18 +11547,22 @@ oCBucketheadZombie = InheritO(
 						!(f.FreeFreezeTime || f.FreeSetbodyTime)
 							? (a = f.AttackedRX -= b = f.Speed) < -50
 								? (g.splice(c, 1), f.DisappearDie(), (e = 0))
-								: (a < 100 &&
-										!f.PointZombie &&
-										((f.PointZombie = 1),
-										!oS.CardKind && (StopMusic(), PlaySound2("losemusic", false)),
-										f.ChangeR({
-											R: d,
-											ar: [oS.R - 1],
-											CustomTop: 400 - f.height + f.GetDY(),
-										})),
-									(f.ZX = f.AttackedLX -= b),
-									(f.Ele.style.left = Math.floor((f.X -= b)) + "px"),
-									(e = 1))
+								: (
+										a < 100 &&
+											!f.PointZombie &&
+											(
+												(f.PointZombie = 1),
+												!oS.CardKind && (StopMusic(), PlaySound2("losemusic", false)),
+												f.ChangeR({
+													R: d,
+													ar: [oS.R - 1],
+													CustomTop: 400 - f.height + f.GetDY(),
+												})
+											),
+										(f.ZX = f.AttackedLX -= b),
+										(f.Ele.style.left = Math.floor((f.X -= b)) + "px"),
+										(e = 1)
+									)
 							: (e = 1);
 						return e;
 					},
@@ -11412,13 +11808,15 @@ oDiggerZombie = InheritO(OrnNoneZombies, {
 		// WD: 方向，1右0左
 		a.isUp = 1; //a.Ifgc=0;
 		(a.beAttacked &&
-			((a.WalkDirection = WD),
-			(a.BoomDieGif = 12),
-			PlaySound2("zombie_entering_water"),
-			(a.Altitude = 4),
-			SetVisible(a.EleShadow),
-			(a.EleBody.src = a.PicArr[a.UpGif]),
-			(a.OSpeed = a.Speed = 0)),
+			(
+				(a.WalkDirection = WD),
+				(a.BoomDieGif = 12),
+				PlaySound2("zombie_entering_water"),
+				(a.Altitude = 4),
+				SetVisible(a.EleShadow),
+				(a.EleBody.src = a.PicArr[a.UpGif]),
+				(a.OSpeed = a.Speed = 0)
+			),
 			(a.ChkActs = function () {
 				return 1;
 			})); // 跳起来
@@ -11426,12 +11824,14 @@ oDiggerZombie = InheritO(OrnNoneZombies, {
 			100,
 			(c, b) => {
 				WD
-					? ((b.AttackGif = b.AttackGif_Up0),
-						(b.AttackedRX += 30),
-						(b.beAttackedPointL = 70),
-						(b.beAttackedPointR = 130),
-						(b.Ele.lastChild.style.left = "40px"),
-						(b.JudgeAttack = b.JudgeAttack_Up1))
+					? (
+							(b.AttackGif = b.AttackGif_Up0),
+							(b.AttackedRX += 30),
+							(b.beAttackedPointL = 70),
+							(b.beAttackedPointR = 130),
+							(b.Ele.lastChild.style.left = "40px"),
+							(b.JudgeAttack = b.JudgeAttack_Up1)
+						)
 					: (b.AttackGif = b.AttackGif_Up1); // GIF
 				$Z[c] &&
 					b.beAttacked &&
@@ -11462,23 +11862,29 @@ oDiggerZombie = InheritO(OrnNoneZombies, {
 		var a;
 		var e;
 		!(f.FreeFreezeTime || f.FreeSetbodyTime)
-			? (f.beAttacked && !f.isAttacking && f.JudgeAttack_Dig(),
-				!f.isAttacking
-					? (a = f.AttackedRX -= b = f.Speed) < -50
-						? (g.splice(c, 1), f.DisappearDie(), (e = 0))
-						: (a < 80 &&
-								!f.PointZombie &&
-								((f.PointZombie = 1),
-								!oS.CardKind && (StopMusic(), PlaySound2("losemusic", false)),
-								f.ChangeR({
-									R: d,
-									ar: [oS.R - 1],
-									CustomTop: 400 - f.height + f.GetDY(),
-								})),
-							(f.ZX = f.AttackedLX -= b),
-							(f.Ele.style.left = Math.floor((f.X -= b)) + "px"),
-							(e = 1))
-					: (e = 1))
+			? (
+					f.beAttacked && !f.isAttacking && f.JudgeAttack_Dig(),
+					!f.isAttacking
+						? (a = f.AttackedRX -= b = f.Speed) < -50
+							? (g.splice(c, 1), f.DisappearDie(), (e = 0))
+							: (
+									a < 80 &&
+										!f.PointZombie &&
+										(
+											(f.PointZombie = 1),
+											!oS.CardKind && (StopMusic(), PlaySound2("losemusic", false)),
+											f.ChangeR({
+												R: d,
+												ar: [oS.R - 1],
+												CustomTop: 400 - f.height + f.GetDY(),
+											})
+										),
+									(f.ZX = f.AttackedLX -= b),
+									(f.Ele.style.left = Math.floor((f.X -= b)) + "px"),
+									(e = 1)
+								)
+						: (e = 1)
+				)
 			: (e = 1);
 		return e;
 	},
@@ -11635,13 +12041,15 @@ oDiggerZombie = InheritO(OrnNoneZombies, {
 		// WD: 方向，1右0左
 		a.isUp = 1; //a.Ifgc=0;
 		(a.beAttacked &&
-			((a.WalkDirection = WD),
-			(a.BoomDieGif = 12),
-			PlaySound2("zombie_entering_water"),
-			(a.Altitude = 4),
-			SetVisible(a.EleShadow),
-			(a.EleBody.src = a.PicArr[a.UpGif]),
-			(a.OSpeed = a.Speed = 0)),
+			(
+				(a.WalkDirection = WD),
+				(a.BoomDieGif = 12),
+				PlaySound2("zombie_entering_water"),
+				(a.Altitude = 4),
+				SetVisible(a.EleShadow),
+				(a.EleBody.src = a.PicArr[a.UpGif]),
+				(a.OSpeed = a.Speed = 0)
+			),
 			(a.ChkActs = function () {
 				return 1;
 			})); // 跳起来
@@ -11649,12 +12057,14 @@ oDiggerZombie = InheritO(OrnNoneZombies, {
 			100,
 			(c, b) => {
 				WD
-					? ((b.AttackGif = b.AttackGif_Up0),
-						(b.AttackedRX += 30),
-						(b.beAttackedPointL = 70),
-						(b.beAttackedPointR = 130),
-						(b.Ele.lastChild.style.left = "40px"),
-						(b.JudgeAttack = b.JudgeAttack_Up1))
+					? (
+							(b.AttackGif = b.AttackGif_Up0),
+							(b.AttackedRX += 30),
+							(b.beAttackedPointL = 70),
+							(b.beAttackedPointR = 130),
+							(b.Ele.lastChild.style.left = "40px"),
+							(b.JudgeAttack = b.JudgeAttack_Up1)
+						)
 					: (b.AttackGif = b.AttackGif_Up1); // GIF
 				$Z[c] &&
 					b.beAttacked &&
@@ -11685,23 +12095,29 @@ oDiggerZombie = InheritO(OrnNoneZombies, {
 		var a;
 		var e;
 		!(f.FreeFreezeTime || f.FreeSetbodyTime)
-			? (f.beAttacked && !f.isAttacking && f.JudgeAttack_Dig(),
-				!f.isAttacking
-					? (a = f.AttackedRX -= b = f.Speed) < -50
-						? (g.splice(c, 1), f.DisappearDie(), (e = 0))
-						: (a < 80 &&
-								!f.PointZombie &&
-								((f.PointZombie = 1),
-								!oS.CardKind && (StopMusic(), PlaySound2("losemusic", false)),
-								f.ChangeR({
-									R: d,
-									ar: [oS.R - 1],
-									CustomTop: 400 - f.height + f.GetDY(),
-								})),
-							(f.ZX = f.AttackedLX -= b),
-							(f.Ele.style.left = Math.floor((f.X -= b)) + "px"),
-							(e = 1))
-					: (e = 1))
+			? (
+					f.beAttacked && !f.isAttacking && f.JudgeAttack_Dig(),
+					!f.isAttacking
+						? (a = f.AttackedRX -= b = f.Speed) < -50
+							? (g.splice(c, 1), f.DisappearDie(), (e = 0))
+							: (
+									a < 80 &&
+										!f.PointZombie &&
+										(
+											(f.PointZombie = 1),
+											!oS.CardKind && (StopMusic(), PlaySound2("losemusic", false)),
+											f.ChangeR({
+												R: d,
+												ar: [oS.R - 1],
+												CustomTop: 400 - f.height + f.GetDY(),
+											})
+										),
+									(f.ZX = f.AttackedLX -= b),
+									(f.Ele.style.left = Math.floor((f.X -= b)) + "px"),
+									(e = 1)
+								)
+						: (e = 1)
+				)
 			: (e = 1);
 		return e;
 	},

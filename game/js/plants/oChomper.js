@@ -47,15 +47,17 @@ export var oChomper = InheritO(CPlants, {
 							g &&
 								((h = $Z[f]) && h.beAttacked && h.PZ
 									? ($(e).childNodes[1].src = h.getRaven(e, h)
-											? (oSym.addTask(
-													4200,
-													(i) => {
-														var j = $P[i];
-														j && ((j.canTrigger = 1), ($(i).childNodes[1].src = "images/Plants/Chomper/Chomper.gif"));
-													},
-													[e]
-												),
-												"images/Plants/Chomper/ChomperDigest.gif")
+											? (
+													oSym.addTask(
+														4200,
+														(i) => {
+															var j = $P[i];
+															j && ((j.canTrigger = 1), ($(i).childNodes[1].src = "images/Plants/Chomper/Chomper.gif"));
+														},
+														[e]
+													),
+													"images/Plants/Chomper/ChomperDigest.gif"
+												)
 											: ((g.canTrigger = 1), "images/Plants/Chomper/Chomper.gif"))
 									: oSym.addTask(
 											18,

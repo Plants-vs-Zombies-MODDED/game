@@ -83,22 +83,26 @@ export var oSpikeweed = InheritO(CPlants, {
 		var f;
 		i.PZ &&
 			!g[c] &&
-			((a = i.AttackedLX),
-			(b = i.AttackedRX),
-			(e = this.AttackedLX),
-			(f = this.AttackedRX),
-			(a <= f && a >= e) || (b <= f && b >= e) || (a <= e && b >= f)) &&
+			(
+				(a = i.AttackedLX),
+				(b = i.AttackedRX),
+				(e = this.AttackedLX),
+				(f = this.AttackedRX),
+				(a <= f && a >= e) || (b <= f && b >= e) || (a <= e && b >= f)
+			) &&
 			this.AttackCheck2(i) &&
-			((g[c] = 1),
-			this.NormalAttack(c),
-			oSym.addTask(
-				100,
-				(d, j) => {
-					var k = $P[d];
-					k && delete k.ArZ[j];
-				},
-				[this.id, c]
-			));
+			(
+				(g[c] = 1),
+				this.NormalAttack(c),
+				oSym.addTask(
+					100,
+					(d, j) => {
+						var k = $P[d];
+						k && delete k.ArZ[j];
+					},
+					[this.id, c]
+				)
+			);
 	},
 	AttackCheck2(a) {
 		return a.Altitude === 1 && a.beAttacked;

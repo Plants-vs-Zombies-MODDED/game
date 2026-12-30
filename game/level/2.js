@@ -74,84 +74,90 @@ oS.Init(
 				});
 				e < 990
 					? oSym.addTask(3, arguments.callee, [e, h, b, d, c, g, a, f])
-					: (ClearChild($("SodRoll_1"), $("SodRoll_2"), $("SodRollCap_1"), $("SodRollCap_2")),
-						(function () {
-							StopMusic();
-							PlayMusic((oS.LoadMusic = oS.StartGameMusic));
-							oS.InitLawnMower();
-							SetVisible($("dFlagMeter"), $("dTop"));
-							PrepareGrowPlants(() => {
-								NewEle("DivTeachBar", "div", 0, 0, EDAll);
-								oP.Monitor({
-									ar: [0],
-									f(l) {
-										var m = oS.C + 1;
-										switch (l) {
-											case 0:
-												innerText($("DivTeachBar"), "Sunflowers are an extremely important plant!");
-												NewImg("PointerUD", "images/interface/PointerUP.gif", "top:120px;left:50px", EDAll);
-												oSym.addTask(10, arguments.callee, [++l]);
-												break;
-											case 1:
-												var j = oGd.$;
-												var i;
-												for (i in j) {
-													if (j[i].EName === "oSunFlower") {
-														innerText($("DivTeachBar"), "Try to plant at least 3 of them!");
-														oSym.addTask(10, arguments.callee, [++l]).addTask(
-															2500,
-															() => {
-																oP.AddZombiesFlag();
-																SetVisible($("dFlagMeterContent"));
-															},
-															[]
-														);
-														return;
+					: (
+							ClearChild($("SodRoll_1"), $("SodRoll_2"), $("SodRollCap_1"), $("SodRollCap_2")),
+							(function () {
+								StopMusic();
+								PlayMusic((oS.LoadMusic = oS.StartGameMusic));
+								oS.InitLawnMower();
+								SetVisible($("dFlagMeter"), $("dTop"));
+								PrepareGrowPlants(() => {
+									NewEle("DivTeachBar", "div", 0, 0, EDAll);
+									oP.Monitor({
+										ar: [0],
+										f(l) {
+											var m = oS.C + 1;
+											switch (l) {
+												case 0:
+													innerText($("DivTeachBar"), "Sunflowers are an extremely important plant!");
+													NewImg("PointerUD", "images/interface/PointerUP.gif", "top:120px;left:50px", EDAll);
+													oSym.addTask(10, arguments.callee, [++l]);
+													break;
+												case 1:
+													var j = oGd.$;
+													var i;
+													for (i in j) {
+														if (j[i].EName === "oSunFlower") {
+															innerText($("DivTeachBar"), "Try to plant at least 3 of them!");
+															oSym.addTask(10, arguments.callee, [++l]).addTask(
+																2500,
+																() => {
+																	oP.AddZombiesFlag();
+																	SetVisible($("dFlagMeterContent"));
+																},
+																[]
+															);
+															return;
+														}
 													}
-												}
-												oSym.addTask(10, arguments.callee, [l]);
-												break;
-											case 2:
-												var j = oGd.$;
-												var i;
-												var k = 0;
-												for (i in j) {
-													j[i].EName === "oSunFlower" && ++k;
-												}
-												k > 1 &&
-													(innerHTML(
-														$("DivTeachBar"),
-														"Planting at least 3 sunflowers improves your<br>chances of surviving a zombie attack!"
-													),
-													++l);
-												oSym.addTask(10, arguments.callee, [l]);
-												break;
-											default:
-												var j = oGd.$;
-												var i;
-												var k = 0;
-												for (i in j) {
-													j[i].EName === "oSunFlower" && ++k;
-												}
-												k > 2
-													? (innerHTML(
-															$("DivTeachBar"),
-															"Planting sunflowers will improve your<br>chances of surviving the zombie attack!"
-														),
-														SetStyle($("PointerUD"), {
-															left: "50px",
-															top: "60px",
-														}),
-														oSym.addTask(500, SetNone, [$("PointerUD"), $("DivTeachBar")]))
-													: oSym.addTask(10, arguments.callee, [3]);
-										}
-										return l;
-									},
+													oSym.addTask(10, arguments.callee, [l]);
+													break;
+												case 2:
+													var j = oGd.$;
+													var i;
+													var k = 0;
+													for (i in j) {
+														j[i].EName === "oSunFlower" && ++k;
+													}
+													k > 1 &&
+														(
+															innerHTML(
+																$("DivTeachBar"),
+																"Planting at least 3 sunflowers improves your<br>chances of surviving a zombie attack!"
+															),
+															++l
+														);
+													oSym.addTask(10, arguments.callee, [l]);
+													break;
+												default:
+													var j = oGd.$;
+													var i;
+													var k = 0;
+													for (i in j) {
+														j[i].EName === "oSunFlower" && ++k;
+													}
+													k > 2
+														? (
+																innerHTML(
+																	$("DivTeachBar"),
+																	"Planting sunflowers will improve your<br>chances of surviving the zombie attack!"
+																),
+																SetStyle($("PointerUD"), {
+																	left: "50px",
+																	top: "60px",
+																}),
+																oSym.addTask(500, SetNone, [$("PointerUD"), $("DivTeachBar")])
+															)
+														: oSym.addTask(10, arguments.callee, [3]);
+											}
+											return l;
+										},
+									});
+									BeginCool();
+									AutoProduceSun(25);
 								});
-								BeginCool();
-								AutoProduceSun(25);
-							});
-						})());
+							})()
+						);
 			})(283, 122, 68, 117, 73, 71, 211, 431);
 		},
 	},

@@ -23,12 +23,14 @@ export var oPoolCleaner = InheritO(oLawnCleaner, {
 			}
 			k > c
 				? b.Die()
-				: ((b.pixelRight += 10),
-					(b.AttackedLX = k += 10),
-					(b.AttackedRX = j += 10),
-					(g.style.left = (b.pixelLeft += 10) + "px"),
-					oSym.addTask(1, moveClean, [b, c, k, j, e, g]),
-					[this]);
+				: (
+						(b.pixelRight += 10),
+						(b.AttackedLX = k += 10),
+						(b.AttackedRX = j += 10),
+						(g.style.left = (b.pixelLeft += 10) + "px"),
+						oSym.addTask(1, moveClean, [b, c, k, j, e, g]),
+						[this]
+					);
 		};
 		moveClean(a, oS.W, a.AttackedLX, a.AttackedRX, a.R, $(a.id));
 	},

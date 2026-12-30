@@ -207,11 +207,13 @@ export var oStarfruit = InheritO(CPlants, {
 					j(oZ.getZ0(n, l), 7, i) &&
 						((n += 4) > 900 || (k -= 3) < -15
 							? ClearChild(i)
-							: (SetStyle(i, {
-									left: (m += 4) + "px",
-									top: k + "px",
-								}),
-								oSym.addTask(1, moveItem4, [n, GetR(k + 15), m, k, i, j])));
+							: (
+									SetStyle(i, {
+										left: (m += 4) + "px",
+										top: k + "px",
+									}),
+									oSym.addTask(1, moveItem4, [n, GetR(k + 15), m, k, i, j])
+								));
 				},
 				[
 					f,
@@ -245,11 +247,13 @@ export var oStarfruit = InheritO(CPlants, {
 					j(oZ.getZ0(n, l), 1, i) &&
 						((n += 4) > 900 || (k += 3) > 600
 							? ClearChild(i)
-							: (SetStyle(i, {
-									left: (m += 4) + "px",
-									top: k + "px",
-								}),
-								oSym.addTask(1, moveItem5, [n, GetR(k + 15), m, k, i, j])));
+							: (
+									SetStyle(i, {
+										left: (m += 4) + "px",
+										top: k + "px",
+									}),
+									oSym.addTask(1, moveItem5, [n, GetR(k + 15), m, k, i, j])
+								));
 				},
 				[
 					f,

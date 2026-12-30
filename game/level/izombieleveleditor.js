@@ -725,15 +725,17 @@
 			var h = j.coolTime;
 			var a;
 			j.CanGrow(k, e, b) &&
-				(CustomSpecial(g, e, b, 1),
-				oSym.addTask(20, SetHidden, [
-					SetStyle($("imgGrowSoil"), {
-						left: d - 30 + "px",
-						top: c - 40 + "px",
-						zIndex: 3 * e,
-						visibility: "visible",
-					}),
-				]));
+				(
+					CustomSpecial(g, e, b, 1),
+					oSym.addTask(20, SetHidden, [
+						SetStyle($("imgGrowSoil"), {
+							left: d - 30 + "px",
+							top: c - 40 + "px",
+							zIndex: 3 * e,
+							visibility: "visible",
+						}),
+					])
+				);
 			CancelPlant(); // 无冷却
 		},
 		ViewPlantTitle(a) {

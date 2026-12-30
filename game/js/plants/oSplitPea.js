@@ -77,14 +77,16 @@ export var oSplitPea = InheritO(oPeashooter, {
 		var d = this;
 		var e;
 		var a = c
-			? (oSym.addTask(
-					15,
-					(f) => {
-						$P[f] && b(1);
-					},
-					[d.id]
-				),
-				d.AttackedRX - 16)
+			? (
+					oSym.addTask(
+						15,
+						(f) => {
+							$P[f] && b(1);
+						},
+						[d.id]
+					),
+					d.AttackedRX - 16
+				)
 			: d.AttackedLX - 40;
 		var b = function () {
 			EditEle(
@@ -109,17 +111,19 @@ export var oSplitPea = InheritO(oPeashooter, {
 				var g = oZ["getZ" + f](q, l);
 				p === 0 && j[l + "_" + h] && n !== h && (PlaySound2("firepea"), (p = 1), (k = 40), (n = h), (m.src = "images/Plants/PB" + p + f + ".png"));
 				g && g.Altitude === 1
-					? (g[
-							{
-								"-1": "getSnowPea",
-								0: "getPea",
-								1: "getFirePea",
-							}[p]
-						](g, k, f),
-						(SetStyle(m, {
-							left: r + 28 + "px",
-						}).src = ["images/Plants/PeaBulletHit.gif", "images/Plants/FireBulletHit.webp"][m]),
-						oSym.addTask(10, ClearChild, [m]))
+					? (
+							g[
+								{
+									"-1": "getSnowPea",
+									0: "getPea",
+									1: "getFirePea",
+								}[p]
+							](g, k, f),
+							(SetStyle(m, {
+								left: r + 28 + "px",
+							}).src = ["images/Plants/PeaBulletHit.gif", "images/Plants/FireBulletHit.webp"][m]),
+							oSym.addTask(10, ClearChild, [m])
+						)
 					: (q += o = !f ? 5 : -5) < oS.W && q > 100
 						? ((m.style.left = (r += o) + "px"), oSym.addTask(1, moveBullet, [i, m, k, f, q, l, p, n, r, j]))
 						: ClearChild(m);

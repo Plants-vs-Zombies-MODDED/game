@@ -50,26 +50,28 @@ oS.Init(
 				});
 				e < 990
 					? oSym.addTask(3, arguments.callee, [e, h, b, d, c, g, a, f])
-					: (ClearChild($("SodRoll_1"), $("SodRoll_2"), $("SodRollCap_1"), $("SodRollCap_2")),
-						(function () {
-							StopMusic();
-							PlayMusic((oS.LoadMusic = oS.StartGameMusic));
-							oS.InitLawnMower();
-							PrepareGrowPlants(() => {
-								oP.Monitor();
-								BeginCool();
-								SetVisible($("dFlagMeter"), $("dTop"));
-								AutoProduceSun(25);
-								oSym.addTask(
-									1500,
-									() => {
-										oP.AddZombiesFlag();
-										SetVisible($("dFlagMeterContent"));
-									},
-									[]
-								);
-							});
-						})());
+					: (
+							ClearChild($("SodRoll_1"), $("SodRoll_2"), $("SodRollCap_1"), $("SodRollCap_2")),
+							(function () {
+								StopMusic();
+								PlayMusic((oS.LoadMusic = oS.StartGameMusic));
+								oS.InitLawnMower();
+								PrepareGrowPlants(() => {
+									oP.Monitor();
+									BeginCool();
+									SetVisible($("dFlagMeter"), $("dTop"));
+									AutoProduceSun(25);
+									oSym.addTask(
+										1500,
+										() => {
+											oP.AddZombiesFlag();
+											SetVisible($("dFlagMeterContent"));
+										},
+										[]
+									);
+								});
+							})()
+						);
 			})(283, 122, 68, 117, 73, 71, 131, 511);
 		},
 	},

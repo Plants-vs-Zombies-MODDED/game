@@ -79,17 +79,19 @@ export var oSeedThreepeater = InheritO(oPeashooter, {
 					var f = oZ["getZ" + e](p, k);
 					o === 0 && i[k + "_" + g] && m !== g && (PlaySound2("firepea"), (o = 1), (j = 40), (m = g), (l.src = "images/Plants/PB" + o + e + ".png"));
 					f && f.Altitude === 1
-						? (f[
-								{
-									"-1": "getSnowPea",
-									0: "getPea",
-									1: "getFirePea",
-								}[o]
-							](f, j, e),
-							(SetStyle(l, {
-								left: q + 28 + "px",
-							}).src = ["images/Plants/PeaBulletHit.gif", "images/Plants/FireBulletHit.webp"][o]),
-							oSym.addTask(10, ClearChild, [l]))
+						? (
+								f[
+									{
+										"-1": "getSnowPea",
+										0: "getPea",
+										1: "getFirePea",
+									}[o]
+								](f, j, e),
+								(SetStyle(l, {
+									left: q + 28 + "px",
+								}).src = ["images/Plants/PeaBulletHit.gif", "images/Plants/FireBulletHit.webp"][o]),
+								oSym.addTask(10, ClearChild, [l])
+							)
 						: (p += n = !e ? 5 : -5) < oS.W && p > 100
 							? ((l.style.left = (q += n) + "px"), oSym.addTask(1, moveItem1, [h, l, j, e, p, k, o, m, q, i]))
 							: ClearChild(l);

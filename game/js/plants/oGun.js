@@ -76,11 +76,13 @@ export var oGun = InheritO(oPuffShroom, {
 			var i = GetC(e);
 			var h = oZ.getZ0(e, f);
 			h && h.Altitude === 1
-				? (h.getPea(h, 20, 0),
-					(SetStyle(d, {
-						left: g + 38 + "px",
-					}).src = "images/Plants/gun/ShroomBulletHit.gif"),
-					oSym.addTask(10, ClearChild, [d]))
+				? (
+						h.getPea(h, 20, 0),
+						(SetStyle(d, {
+							left: g + 38 + "px",
+						}).src = "images/Plants/gun/ShroomBulletHit.gif"),
+						oSym.addTask(10, ClearChild, [d])
+					)
 				: (e += 5) < oS.W
 					? ((d.style.left = (g += 5) + "px"), oSym.addTask(1, moveBullet, [j, d, e, f, g]))
 					: ClearChild(d);

@@ -36,12 +36,14 @@ export var oSeedPotatoMine = InheritO(CPlants, {
 	BirthStyle(d, e, c, b, a) {
 		c.childNodes[1].src = !a
 			? "images/Plants/PotatoMine/PotatoMineNotReady.gif"
-			: (~(function () {
-					d.Status = 1;
-					d.canTrigger = 1;
-					d.getHurt = d.getHurt2;
-				})(),
-				"images/Plants/PotatoMine/PotatoMine.gif");
+			: (
+					~(function () {
+						d.Status = 1;
+						d.canTrigger = 1;
+						d.getHurt = d.getHurt2;
+					})(),
+					"images/Plants/PotatoMine/PotatoMine.gif"
+				);
 		EditEle(
 			c,
 			{

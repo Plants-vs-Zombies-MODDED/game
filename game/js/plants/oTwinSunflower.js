@@ -53,23 +53,25 @@ BirthStyle: function (c, e, b, a) {
 		var b = GetX(a.C);
 		const produceLoop = function (f, d, c, e, recurse) {
 			$P[f] &&
-				(a.ChangePosition($(f), 0),
-				oSym.addTask(
-					100,
-					(k, h, g, j, i) => {
-						(AppearSun(Math.floor(h + Math.random() * 21), j, 25, 0),
-							AppearSun(Math.floor(g + Math.random() * 21), j, 25, 0),
-							oSym.addTask(
-								100,
-								(l) => {
-									$P[l] && a.ChangePosition($(l), 0);
-								},
-								[k]
-							),
-							oSym.addTask(2400, i, [k, h, g, j]));
-					},
-					[f, d, c, e, recurse]
-				));
+				(
+					a.ChangePosition($(f), 0),
+					oSym.addTask(
+						100,
+						(k, h, g, j, i) => {
+							(AppearSun(Math.floor(h + Math.random() * 21), j, 25, 0),
+								AppearSun(Math.floor(g + Math.random() * 21), j, 25, 0),
+								oSym.addTask(
+									100,
+									(l) => {
+										$P[l] && a.ChangePosition($(l), 0);
+									},
+									[k]
+								),
+								oSym.addTask(2400, i, [k, h, g, j]));
+						},
+						[f, d, c, e, recurse]
+					)
+				);
 		};
 		oSym.addTask(500, produceLoop, [a.id, b - 40, b - 20, GetY(a.R), produceLoop]);
 	},

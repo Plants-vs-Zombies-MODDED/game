@@ -143,17 +143,19 @@ oS.Init({
 			var b = $("JSProcess");
 			var c = $("dProcess2");
 			b
-				? ($User.Browser.IE
-						? (b.onreadystatechange = function () {
-								b.readyState === "loaded" && ClearChild(b);
-							})
-						: (b.onload = function () {
-								ClearChild(b);
-							}),
-					(b.onerror = function () {
-						ClearChild(this);
-					}),
-					(b.src = "" + Math.random()))
+				? (
+						$User.Browser.IE
+							? (b.onreadystatechange = function () {
+									b.readyState === "loaded" && ClearChild(b);
+								})
+							: (b.onload = function () {
+									ClearChild(b);
+								}),
+						(b.onerror = function () {
+							ClearChild(this);
+						}),
+						(b.src = "" + Math.random())
+					)
 				: console.log("Version", oS.Version); /*$("").innerHTML = 4/* oS.Version */
 		})();
 		$("dServer") && SetBlock($("dServer"));

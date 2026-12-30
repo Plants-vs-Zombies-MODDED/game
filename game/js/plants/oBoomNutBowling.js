@@ -54,21 +54,25 @@ export var oBoomNutBowling = InheritO(oNutBowling, {
 			} else {
 				b > q
 					? s.Die()
-					: ((l = GetC((s.pixelRight += 2))),
-						(s.AttackedLX = b += 2),
-						(s.AttackedRX = c += 2),
-						SetStyle(m, {
-							left: (s.pixelLeft += 2) + "px",
-						}),
-						l !== p &&
-							((s.C = l),
-							oGd.del({
-								R: v,
-								C: p,
-								PKind: 1,
+					: (
+							(l = GetC((s.pixelRight += 2))),
+							(s.AttackedLX = b += 2),
+							(s.AttackedRX = c += 2),
+							SetStyle(m, {
+								left: (s.pixelLeft += 2) + "px",
 							}),
-							oGd.add(s, v + "_" + l + "_1")),
-						oSym.addTask(1, moveNut, [s, q, s.AttackedLX, s.AttackedRX, m]));
+							l !== p &&
+								(
+									(s.C = l),
+									oGd.del({
+										R: v,
+										C: p,
+										PKind: 1,
+									}),
+									oGd.add(s, v + "_" + l + "_1")
+								),
+							oSym.addTask(1, moveNut, [s, q, s.AttackedLX, s.AttackedRX, m])
+						);
 			}
 		};
 		moveNut(a, oS.W, a.AttackedLX, a.AttackedRX, $(a.id));

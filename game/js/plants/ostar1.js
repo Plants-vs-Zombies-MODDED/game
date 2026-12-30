@@ -30,19 +30,23 @@ export var ostar1 = InheritO(oNutBowling, {
 			}
 			n > c
 				? b.Die()
-				: ((j = GetC((b.pixelRight += 2))),
-					(b.AttackedLX = n += 2),
-					(b.AttackedRX = m += 2),
-					(g.style.left = (b.pixelLeft += 2) + "px"),
-					j !== h &&
-						((b.C = j),
-						oGd.del({
-							R: l,
-							C: h,
-							PKind: 1,
-						}),
-						oGd.add(b, l + "_" + j + "_1")),
-					oSym.addTask(1, moveNut, [b, c, n, m, e, g]));
+				: (
+						(j = GetC((b.pixelRight += 2))),
+						(b.AttackedLX = n += 2),
+						(b.AttackedRX = m += 2),
+						(g.style.left = (b.pixelLeft += 2) + "px"),
+						j !== h &&
+							(
+								(b.C = j),
+								oGd.del({
+									R: l,
+									C: h,
+									PKind: 1,
+								}),
+								oGd.add(b, l + "_" + j + "_1")
+							),
+						oSym.addTask(1, moveNut, [b, c, n, m, e, g])
+					);
 		};
 		moveNut(a, oS.W, a.AttackedLX, a.AttackedRX, a.R, $(a.id));
 	},

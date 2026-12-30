@@ -36,15 +36,17 @@ return c && c.EName == "oChomper"
 							g &&
 								((h = $Z[f]) && h.beAttacked && h.PZ
 									? ($(e).childNodes[1].src = h.getRaven(e, h)
-											? (oSym.addTask(
-													2100,
-													(i) => {
-														var j = $P[i];
-														j && ((j.canTrigger = 1), ($(i).childNodes[1].src = "images/Plants/BigChomper/Chomper.gif"));
-													},
-													[e]
-												),
-												"images/Plants/BigChomper/ChomperDigest.gif")
+											? (
+													oSym.addTask(
+														2100,
+														(i) => {
+															var j = $P[i];
+															j && ((j.canTrigger = 1), ($(i).childNodes[1].src = "images/Plants/BigChomper/Chomper.gif"));
+														},
+														[e]
+													),
+													"images/Plants/BigChomper/ChomperDigest.gif"
+												)
 											: ((g.canTrigger = 1), "images/Plants/BigChomper/Chomper.gif"))
 									: oSym.addTask(
 											9,

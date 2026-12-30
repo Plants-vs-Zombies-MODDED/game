@@ -30,22 +30,24 @@ export var oSunShroom = InheritO(oFumeShroom, {
 	BirthStyle(c, d, b, a) {
 		oS.DKind
 			? ((c.canTrigger = 0), (c.Sleep = 1), (b.childNodes[1].src = "images/Plants/SunShroom/SunShroomSleep.gif"))
-			: (oSym.addTask(
-					600,
-					(h, g, f) => {
-						var e = $P[h];
-						e && e.ProduceSun(e, g, f);
-					},
-					[d, GetX(c.C) - 40, GetY(c.R)]
-				),
-				oSym.addTask(
-					12e3,
-					(f) => {
-						var e = $P[f];
-						e && ((e.Sleep = 0), ($(f).childNodes[1].src = "images/Plants/SunShroom/SunShroom.gif"), (e.Status = 1));
-					},
-					[d]
-				));
+			: (
+					oSym.addTask(
+						600,
+						(h, g, f) => {
+							var e = $P[h];
+							e && e.ProduceSun(e, g, f);
+						},
+						[d, GetX(c.C) - 40, GetY(c.R)]
+					),
+					oSym.addTask(
+						12e3,
+						(f) => {
+							var e = $P[f];
+							e && ((e.Sleep = 0), ($(f).childNodes[1].src = "images/Plants/SunShroom/SunShroom.gif"), (e.Status = 1));
+						},
+						[d]
+					)
+				);
 		EditEle(
 			b,
 			{

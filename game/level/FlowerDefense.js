@@ -140,41 +140,47 @@ oS.Init(
 				!--u.NumZombies &&
 					(i < u.FlagNum
 						? ((u.ReadyFlag = ++i), oSym.addTask(500, u.FlagPrgs, []))
-						: (NewEle(
-								"DivA",
-								"div",
-								"position:absolute;width:900px;height:600px;background:#FFF;filter:alpha(opacity=0);opacity:0;z-index:255",
-								0,
-								EDAll
-							),
-							u.FlagToEnd(),
-							$User.isAuthorWebsite &&
-								$User.Visitor.UserName !== "游客" &&
-								(ClearChild($("JSPVZAjax")),
-								f.SaveLvl &&
-									NewEle(
-										"JSPVZAjax",
-										"script",
-										0,
-										{
-											src: "asp/UserSave.asp?Lvl=" + (s = oS.LvlEName) + "&T=" + (oSym.Now - oS.StartTime),
-											type: "text/javascript",
-										},
-										document.body
-									)),
-							f.SaveLvlCallBack &&
-								f.SaveLvlCallBack({
-									UserName: f.UserName,
-									SunNum: oS.SunNum,
-									Lvl: s,
-									T: oSym.Now - oS.StartTime,
-								}),
-							!isNaN(Math.floor(s)) &&
-								((t = $("dAdventure")),
-								($User.Visitor.Progress = ++s),
-								(t.firstChild.innerHTML = Math.ceil(s / 10)),
-								(t.childNodes[1].innerHTML = (s -= Math.floor(s / 10) * 10) ? s : s + 1)),
-							PauseGame($("dMenu0"), 1)));
+						: (
+								NewEle(
+									"DivA",
+									"div",
+									"position:absolute;width:900px;height:600px;background:#FFF;filter:alpha(opacity=0);opacity:0;z-index:255",
+									0,
+									EDAll
+								),
+								u.FlagToEnd(),
+								$User.isAuthorWebsite &&
+									$User.Visitor.UserName !== "游客" &&
+									(
+										ClearChild($("JSPVZAjax")),
+										f.SaveLvl &&
+											NewEle(
+												"JSPVZAjax",
+												"script",
+												0,
+												{
+													src: "asp/UserSave.asp?Lvl=" + (s = oS.LvlEName) + "&T=" + (oSym.Now - oS.StartTime),
+													type: "text/javascript",
+												},
+												document.body
+											)
+									),
+								f.SaveLvlCallBack &&
+									f.SaveLvlCallBack({
+										UserName: f.UserName,
+										SunNum: oS.SunNum,
+										Lvl: s,
+										T: oSym.Now - oS.StartTime,
+									}),
+								!isNaN(Math.floor(s)) &&
+									(
+										(t = $("dAdventure")),
+										($User.Visitor.Progress = ++s),
+										(t.firstChild.innerHTML = Math.ceil(s / 10)),
+										(t.childNodes[1].innerHTML = (s -= Math.floor(s / 10) * 10) ? s : s + 1)
+									),
+								PauseGame($("dMenu0"), 1)
+							));
 			};
 		},
 		LoadAccess(start_game) {

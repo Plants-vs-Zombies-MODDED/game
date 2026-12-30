@@ -81,24 +81,28 @@ export var oNutBowling = InheritO(CPlants, {
 				}
 				q > y
 					? z.Die()
-					: ((i = GetC((z.pixelRight += 2))),
-						(z.AttackedLX = q += 2),
-						(z.AttackedRX = r += 2),
-						(w = GetR((z.pixelBottom += e * 2))),
-						SetStyle(x, {
-							left: (z.pixelLeft = p += 2) + "px",
-							top: (z.pixelTop += e * 2) + "px",
-						}),
-						w !== a && ((z.R = w), (t = true), !z.CanAttack && (z.CanAttack = 1)),
-						i !== l && ((z.C = i), (t = true)),
-						t &&
-							(oGd.del({
-								R: a,
-								C: l,
-								PKind: 1,
+					: (
+							(i = GetC((z.pixelRight += 2))),
+							(z.AttackedLX = q += 2),
+							(z.AttackedRX = r += 2),
+							(w = GetR((z.pixelBottom += e * 2))),
+							SetStyle(x, {
+								left: (z.pixelLeft = p += 2) + "px",
+								top: (z.pixelTop += e * 2) + "px",
 							}),
-							oGd.add(z, w + "_" + i + "_1")),
-						oSym.addTask(1, moveNut, [z, y, z.AttackedLX, z.AttackedRX, z.pixelLeft, x, e, g, b]));
+							w !== a && ((z.R = w), (t = true), !z.CanAttack && (z.CanAttack = 1)),
+							i !== l && ((z.C = i), (t = true)),
+							t &&
+								(
+									oGd.del({
+										R: a,
+										C: l,
+										PKind: 1,
+									}),
+									oGd.add(z, w + "_" + i + "_1")
+								),
+							oSym.addTask(1, moveNut, [z, y, z.AttackedLX, z.AttackedRX, z.pixelLeft, x, e, g, b])
+						);
 			}
 		};
 		moveNut(c, oS.W, c.AttackedLX, c.AttackedRX, c.pixelLeft, d, 0, GetY1Y2(1)[0], 600);
