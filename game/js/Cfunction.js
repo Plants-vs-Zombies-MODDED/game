@@ -518,7 +518,7 @@ var oS = {
 
 		SetHidden($("dFlagMeterContent"), dFlagMeter);
 		$("dFlagMeter").style.top = "calc(50vh + 250px)";
-		$("sFlagMeterTitleF").innerHTML = $("dFlagMeterTitleB").innerHTML = config.LevelName;
+		$("sFlagMeterTitleF").innerText = $("dFlagMeterTitleB").innerText = config.LevelName;
 		$("imgFlagHead").style.left = "139px";
 		$("imgFlagMeterFull").style.clip = "rect(0,auto,auto,157px)";
 
